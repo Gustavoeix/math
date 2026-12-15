@@ -1,0 +1,13 @@
+// Generated from exact rational arithmetic.
+struct Coeff { unsigned long long min_p,n,d; };
+constexpr Coeff coeffs[] = {
+{3ULL,0ULL,1ULL},
+{7ULL,1ULL,1ULL},
+{31ULL,3ULL,1ULL},
+{211ULL,139ULL,23ULL},
+{2311ULL,1097ULL,109ULL},
+{30031ULL,37377ULL,2449ULL},
+{510511ULL,197641ULL,9157ULL},
+{9699691ULL,17998691ULL,610847ULL},
+{223092871ULL,241742169ULL,6216433ULL},
+};

@@ -1,0 +1,44 @@
++ lean --version
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
++ lake --version
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
++ lake --packages=../local.json build
+ℹ [1029/1030] Built Proof
+info: ././././Proof.lean:152:0: 'Hussain.tau_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:153:0: 'Hussain.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:154:0: 'Hussain.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:155:0: 'Hussain.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:156:0: 'Hussain.comparison' depends on axioms: [propext]
+info: ././././Proof.lean:157:0: 'Hussain.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
++ lake --packages=../local.json env lean Spec.lean
++ lake --packages=../local.json env lean Proof.lean
+'Hussain.tau_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hussain.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hussain.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hussain.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hussain.comparison' depends on axioms: [propext]
+'Hussain.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake --packages=../local.json env ../checker/.lake/build/bin/lean4checker Spec Proof
++ set +x
+All commands completed successfully.
+
+Second build with local path dependencies
++ lake build
+✔ [1028/1030] Built Spec
+ℹ [1029/1030] Built Proof
+info: ././././Proof.lean:152:0: 'Hussain.tau_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:153:0: 'Hussain.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:154:0: 'Hussain.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:155:0: 'Hussain.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:156:0: 'Hussain.comparison' depends on axioms: [propext]
+info: ././././Proof.lean:157:0: 'Hussain.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
++ lake env lean Proof.lean
+'Hussain.tau_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hussain.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hussain.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hussain.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hussain.comparison' depends on axioms: [propext]
+'Hussain.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env checker/.lake/build/bin/lean4checker Spec Proof

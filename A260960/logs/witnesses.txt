@@ -1,0 +1,1 @@
+317284 records passed checkWitness (soundness assumes prime p)

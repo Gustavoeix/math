@@ -1,0 +1,109 @@
++ lean --version
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
++ lake --version
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
++ lake build
+ℹ [1175/1176] Replayed Proof
+info: ././././Proof.lean:184:0: 'Sun.autocorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:185:0: 'Sun.total_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:186:0: 'Sun.medium_coefficients' depends on axioms: [propext]
+info: ././././Proof.lean:187:0: 'Sun.medium_stop' depends on axioms: [propext]
+info: ././././Proof.lean:188:0: 'Sun.taylor8' depends on axioms: [propext]
+info: ././././Proof.lean:189:0: 'Sun.odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:190:0: 'Sun.exact_bins' depends on axioms: [propext]
+info: ././././Proof.lean:191:0: 'Sun.primorial_stop' depends on axioms: [propext]
+info: ././././Proof.lean:192:0: 'Sun.threshold' depends on axioms: [propext]
+info: ././././Proof.lean:193:0: 'Sun.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:194:0: 'Sun.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:195:0: 'Sun.small_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:196:0: 'Sun.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:197:0: 'Sun.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:198:0: 'Sun.mpow_ok' depends on axioms: [propext, Quot.sound]
+info: ././././Proof.lean:199:0: 'Sun.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:200:0: 'Sun.scale' depends on axioms: [propext]
+info: ././././Proof.lean:201:0: 'Sun.odd_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:202:0: 'Sun.cast_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:203:0: 'Sun.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:204:0: 'Sun.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:205:0: 'Sun.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:206:0: 'Sun.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:207:0: 'Sun.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:208:0: 'Sun.small_of_nr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:209:0: 'Sun.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:210:0: 'Sun.from_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:211:0: 'Sun.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:212:0: 'Sun.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:213:0: 'Sun.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:214:0: 'Sun.rational_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:215:0: 'Sun.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:216:0: 'Sun.coefficient_identity' depends on axioms: [propext]
+info: ././././Proof.lean:217:0: 'Sun.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:218:0: 'Sun.wheel_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:219:0: 'Sun.cap_mono' depends on axioms: [propext]
+info: ././././Proof.lean:220:0: 'Sun.weaken' depends on axioms: [propext]
+info: ././././Proof.lean:221:0: 'Sun.apply_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:222:0: 'Sun.in_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:223:0: 'Sun.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:224:0: 'Sun.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:225:0: 'Sun.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
++ lake env lean Spec.lean
++ lake env lean Proof.lean
+'Sun.autocorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.total_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.medium_coefficients' depends on axioms: [propext]
+'Sun.medium_stop' depends on axioms: [propext]
+'Sun.taylor8' depends on axioms: [propext]
+'Sun.odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.exact_bins' depends on axioms: [propext]
+'Sun.primorial_stop' depends on axioms: [propext]
+'Sun.threshold' depends on axioms: [propext]
+'Sun.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.small_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.mpow_ok' depends on axioms: [propext, Quot.sound]
+'Sun.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.scale' depends on axioms: [propext]
+'Sun.odd_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.cast_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.small_of_nr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.from_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.rational_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.coefficient_identity' depends on axioms: [propext]
+'Sun.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.wheel_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.cap_mono' depends on axioms: [propext]
+'Sun.weaken' depends on axioms: [propext]
+'Sun.apply_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.in_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean Main.lean
++ lake env ../checker/.lake/build/bin/lean4checker -v Spec Lemmas Certificates Proof
+replaying Proof
+replaying Certificates.Intervals
+replaying Certificates.Tail
+replaying Certificates.Witness
+replaying Certificates.Extras
+replaying Certificates.Prefix
+replaying Lemmas.Bridge
+replaying Lemmas.Sieve
+replaying Lemmas.Algebra
+replaying Lemmas.Wheel
+replaying Lemmas.Factors
+replaying Spec
++ set +x
+Project build, Lean elaboration and kernel replay exited successfully.
