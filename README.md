@@ -1,6 +1,5 @@
-# Projetos de teoria dos números em Lean 4
+# Number Theory
 
-Gustavo Souza Gonçalves
 
 ## Paper Showcase
 
