@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{3em}
+\title{A classification of integers with exactly three repeated remainder ratios}
+\author{Gustavo Souza Gonçalves}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+For positive $k$, let $R(k)$ be the set of values occurring at least twice among $(2k\bmod m)/m$ for $1\le m\le k$. We establish the classification proposed in OEIS A390100 by divisor-pair certificates and a finite covering of integers with small prime factors.
+\end{abstract}
+\section*{Statement}
+\begin{theorem}
+The integers $k$ for which $|R(k)|=3$ are exactly
+\[
+ \{20,25,28,32,40,44,45,52\}
+ \cup\{3p:p\text{ prime},\ p>7\}.
+\]
+\end{theorem}
+\section*{Two elementary lemmas}
+\begin{lemma}
+If $k\mid K$, then $R(k)\subseteq R(K)$. For $k\ge2$, zero belongs to $R(k)$.
+\end{lemma}
+\begin{proof}
+Multiply each denominator witnessing a repeated value by $K/k$. The remainder ratio is unchanged and the denominators remain distinct and at most $K$. For zero use denominators 1 and 2.
+\end{proof}
+\begin{lemma}
+Let $0<a<b$ and $\gcd(a,b)=1$. The ratio $a/b$ occurs precisely at $m=bd$, where $d\mid2k$, $bd\le k$, and $2k/d\equiv a\pmod b$.
+\end{lemma}
+\begin{proof}
+Equality of reduced fractions forces $m=bd$ and $2k\bmod m=ad$. This is equivalent to $2k=d(bq+a)$ with $q\ge0$. The converse is immediate.
+\end{proof}
+\section*{Primes and small multiples}
+For $k=p$ with prime $p\ge17$, the only possible divisors in the second lemma are 1 and 2, whose quotient difference is $p$. No $b\ge2$ with $b\le p/2$ divides $p$. Hence $R(p)=\{0\}$.
+
+For $k=2p$ the divisors without $p$ are $1,2,4$, with quotients $4p,2p,p$. The divisor $p$ can occur only with $b=2$, giving zero. The quotient differences are $2p,3p,p$. Denominators divisible by $p$ give no nonzero reduced ratio, and $b=2$ for difference $2p$ gives zero. Only $b=3$ for difference $3p$ survives; the denominator bound holds. Thus $|R(2p)|=2$.
+
+For $k=3p$, $p\ge11$, the divisors without $p$ are $1,2,3,6$, giving quotients $6p,3p,2p,p$. The divisor $p$ gives quotient 6 and $b\le3$, yielding no reduced nonzero value. The six pair differences are $3p,4p,5p,p,2p,p$. Denominators containing $p$ give no nonzero reduced value; $b=3$ for $3p$ and $b=2,4$ for $4p$ fail the coprimality condition. The surviving pairs give $b=5$ and $b=2$. Both denominator bounds hold since $p\ge11$. Therefore
+\[
+ R(3p)=\{0,1/2,(p\bmod5)/5\}.
+\]
+\section*{Exclusion by divisibility}
+For $k=uv$ with primes $5\le u\le v$, $v\ge7$, the pair $(d,e)=(2,2u)$ at $b=2$ gives $1/2$. At $b=3$, choose pairs $(1,u),(2,2u)$ if $u\equiv1\pmod3$, or $(1,2u),(2,u)$ otherwise. They give both nonzero thirds, so $|R(k)|\ge4$.
+
+For $p\ge17$ prime, the following pairs yield three distinct nonzero repeats in each case:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$k$ & $b$ & $(d,e)$\\
+\midrule
+$4p$ & $3,3,7$ & $(1,4),(2,8),(1,8)$\\
+$6p$ & $2,5,5$ & $(4,12),(1,6),(2,12)$\\
+$9p$ & $2,4,5$ & $(2,6),(2,18),(1,6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair satisfies the divisor, denominator and reduced residue conditions of Lemma 2. Equal denominators in the table have distinct residues.
+
+If $p\ge17$ divides $k$ and $k/p$ is not 1, 2 or 3, then either $k/p$ has a prime factor at least 5 or it is divisible by 4, 6 or 9. Lemma 1 and these witnesses exclude $k$.
+\section*{The remaining smooth integers}
+For integers with all prime factors at most 13, use the set
+\begin{multline*}
+ B=\{64,81,125,49,121,169,35,55,65,77,91,143,\\
+42,66,78,63,99,117,56,88,104,50,75,60,80,90,135,48,54,72\}.
+\end{multline*}
+The finite checker verifies that $|R(b)|\ge4$ for every $b\in B$. If none divides $k$, the exponents of $2,3,5,7,11,13$ are bounded by $5,3,2,1,1,1$, respectively. Checking all 576 exponent vectors shows that every integer above 52 in this finite box has a divisor in $B$. Thus no 13-smooth integer above 52 has exactly three repeats. A direct exact check through 52 gives
+\[
+20,25,28,32,33,39,40,44,45,51,52.
+\]
+The values 33, 39 and 51 are already of the form $3p$. This completes the classification, without extrapolation from a bounded search.
+
+\section*{Verification status}
+This manuscript reconstructs the supplied argument. The finite checker is executable but does not constitute a Lean proof. No independent peer review or priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., A390100, \url{https://oeis.org/A390100}.
+\bibitem{related} OEIS Foundation Inc., A389863, \url{https://oeis.org/A389863}.
+\end{thebibliography}
+\end{document}

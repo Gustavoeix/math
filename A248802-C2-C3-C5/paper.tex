@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{3em}
+\title{Least prime factors in three exponential families of OEIS A248802}
+\author{Gustavo Souza Gonçalves}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We determine the least prime factors of $2^{2^k+2}+3$ in three arithmetic families of exponents. Two classifications strengthen conjectures 2 and 3 in OEIS A248802. A third identifies an additional exceptional residue class in conjecture 5 and yields an explicit counterexample. The argument uses finite deterministic modular orbits.
+\end{abstract}
+\section*{Statement}
+Let $a(k)$ denote the least prime factor of $2^{2^k+2}+3$.
+\begin{theorem}
+For every $n\ge0$,
+\[
+ a(36n+16)=\begin{cases}67&n\equiv1\pmod5,\\271&\text{otherwise},\end{cases}
+\]
+\[
+ a(84n+22)=\begin{cases}67&n\equiv0\pmod5,\\523&\text{otherwise}.\end{cases}
+\]
+Moreover,
+\[
+ a(138n+6)=\begin{cases}
+67&n\equiv2\pmod5,\\
+1399&n\not\equiv2\pmod5,\ n\equiv22\pmod{29},\\
+1669&\text{otherwise}.
+\end{cases}
+\]
+\end{theorem}
+The first two statements imply the corresponding conjectures of \cite{oeis}; the literal fifth conjecture, asserting 1669 outside the class $2\bmod5$, is false.
+\section*{Finite modular orbits}
+Fix nonnegative integers $A,B$ and an odd prime $p$. For $N_i=2^{2^{Ai+B}+2}+3$ define
+\[
+ z_0=2^B\bmod(p-1),\qquad b=2^A\bmod(p-1),
+ \qquad z_{i+1}=bz_i\bmod(p-1).
+\]
+Induction proves $z_i\equiv2^{Ai+B}\pmod{p-1}$. Fermat's little theorem yields
+\[
+ p\mid N_i\quad\Longleftrightarrow\quad 2^{z_i+2}+3\equiv0\pmod p.
+\]
+The orbit has at most $p-1$ states. On the first repetition $z_j=z_s$, induction gives $z_{j+t}=z_{s+t}$ for all $t\ge0$. Examining every state before repetition therefore gives the complete divisibility predicate, including any preperiod. Invertibility of the transition is unnecessary.
+
+As an independent recurrence, set $y_0=2^{2^B}\bmod p$ and $y_{i+1}=y_i^{2^A}\bmod p$, testing $4y_i+3\equiv0\pmod p$. Comparing the two predicates through the longer preperiod and one common period proves equality at every index. The primes up to the relevant bound are enumerated by trial division and independently by a sieve. Since $N_i$ is odd, 2 cannot divide it.
+\section*{The exact finite certificates}
+For the three parameter triples $(A,B,Q)$, where $Q$ is an upper bound on the least prime factor, the complete list of primes $p\le Q$ whose orbits have a hit is as follows. Every listed orbit has preperiod zero.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$A$ & $B$ & $p$ & Period & Hit index\\
+\midrule
+36&16&67&5&1\\
+36&16&271&1&0\\
+84&22&67&5&0\\
+84&22&523&1&0\\
+138&6&67&5&2\\
+138&6&1399&29&22\\
+138&6&1669&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checker examines all odd primes through 271, 523 and 1669 respectively and compares both recurrences. Each final prime divides at every index, so the least prime factor is the smallest listed prime whose hit predicate holds. This proves all three formulas with no upper bound on $n$.
+
+In particular $n=51$ is permitted by the fifth conjecture and lies in the extra class $22\bmod29$, giving $a(7044)=1399<1669$. The congruences $2^{7044}\equiv670\pmod{1398}$ and $2^{672}\equiv-3\pmod{1399}$ also certify the contradiction directly. As noted in the supplied research, the counterexample follows as well from the previously known fourth conjecture; priority for the counterexample is not asserted. The additional result is the full classification. Related modular techniques appear in \cite{related,adam}.
+
+\section*{Verification status}
+This manuscript reconstructs the supplied argument. The finite checker is executable but does not constitute a Lean proof. No independent peer review or priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., A248802, conjectures of Chai Wah Wu, \url{https://oeis.org/A248802}.
+\bibitem{related} Related modular methods, arXiv:2605.22763, \url{https://arxiv.org/abs/2605.22763}.
+\bibitem{adam} Related modular methods, arXiv:2608.11941v1, Appendix A.1, \url{https://arxiv.org/abs/2608.11941v1}.
+\end{thebibliography}
+\end{document}

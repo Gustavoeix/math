@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{3em}
+\title{A periodic classification for the seventh conjecture of OEIS A248802}
+\author{Gustavo Souza Gonçalves}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+The seventh conjecture of OEIS A248802 concerns the least prime factor of $2^{2^{300n+68}+2}+3$. We obtain the exact classification: 1399 for $n\equiv19\pmod{29}$ and 2251 otherwise. The proof reduces divisibility by every smaller prime to a complete finite modular orbit.
+\end{abstract}
+\section*{Statement}
+Let $a(k)$ denote the least prime factor of $2^{2^k+2}+3$. The seventh conjecture of Chai Wah Wu \cite{oeis} asserts $a(300n+68)=2251$ whenever $n\ge0$ is not congruent to 19 modulo 29.
+\begin{theorem}
+For every $n\ge0$,
+\[
+ a(300n+68)=\begin{cases}
+1399,&n\equiv19\pmod{29},\\
+2251,&n\not\equiv19\pmod{29}.
+\end{cases}
+\]
+\end{theorem}
+\section*{Finite modular orbits}
+Fix nonnegative integers $A,B$ and an odd prime $p$. For $N_i=2^{2^{Ai+B}+2}+3$ define
+\[
+ z_0=2^B\bmod(p-1),\qquad b=2^A\bmod(p-1),
+ \qquad z_{i+1}=bz_i\bmod(p-1).
+\]
+Induction proves $z_i\equiv2^{Ai+B}\pmod{p-1}$. Fermat's little theorem yields
+\[
+ p\mid N_i\quad\Longleftrightarrow\quad 2^{z_i+2}+3\equiv0\pmod p.
+\]
+The orbit has at most $p-1$ states. On the first repetition $z_j=z_s$, induction gives $z_{j+t}=z_{s+t}$ for all $t\ge0$. Examining every state before repetition therefore gives the complete divisibility predicate, including any preperiod. Invertibility of the transition is unnecessary.
+
+As an independent recurrence, set $y_0=2^{2^B}\bmod p$ and $y_{i+1}=y_i^{2^A}\bmod p$, testing $4y_i+3\equiv0\pmod p$. Comparing the two predicates through the longer preperiod and one common period proves equality at every index. The primes up to the relevant bound are enumerated by trial division and independently by a sieve. Since $N_i$ is odd, 2 cannot divide it.
+\section*{Complete finite enumeration}
+Specialize to $(A,B,Q)=(300,68,2251)$. There are 335 primes up to 2251, of which 334 are odd. The supplied certificate reports 7195 states in the first recurrence and 7112 in the second. The complete list of nonempty hit predicates is
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Prime & Preperiod & Period & Hit index\\
+\midrule
+1399&0&29&19\\
+2251&0&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The executable finite check reconstructs the enumeration, including all preperiods and complete periods, and verifies equality of the two predicates. Since 2251 is prime and always divides, and no smaller prime divides except 1399 at precisely the stated indices, taking the least divisor gives the claimed formula for every $n$.
+
+The reduction to modular orbits is a classical method used for related conjectures in \cite{related,adam}. This argument concerns the seventh conjecture, not the entire collection of conjectures attached to A248802.
+
+\section*{Verification status}
+This manuscript reconstructs the supplied argument. The finite checker is executable but does not constitute a Lean proof. No independent peer review or priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., A248802, conjectures of Chai Wah Wu, \url{https://oeis.org/A248802}.
+\bibitem{related} Related modular methods, arXiv:2605.22763, \url{https://arxiv.org/abs/2605.22763}.
+\bibitem{adam} Related modular methods, arXiv:2608.11941v1, Appendix A.1, \url{https://arxiv.org/abs/2608.11941v1}.
+\end{thebibliography}
+\end{document}
