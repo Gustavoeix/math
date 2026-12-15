@@ -37,7 +37,7 @@ def card(page, bg, border, opacity):
 
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
-    for pdf in sorted(ROOT.glob("A*/paper.pdf")):
+    for pdf in sorted(ROOT.glob("*/paper.pdf")):
         png = subprocess.check_output([
             "pdftoppm", "-f", "1", "-l", "1", "-singlefile", "-r", "180", "-png", str(pdf)
         ])
