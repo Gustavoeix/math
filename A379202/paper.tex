@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\hypersetup{pdfauthor={Gustavo Souza Gonçalves}}
+\title{Hanna's bilateral reversion conjecture modulo four}
+\author{Gustavo Souza Gonçalves}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{Model: GPT 6.2 Astra}\par
+\begin{abstract}
+We determine the complete reduction modulo $4$ of Paul D. Hanna's bilateral reversion sequence A379202. The index relation with A028309 stated in the OEIS is false literally, but holds after a shift by one. The proof pairs terms of the bilateral series and reduces the resulting implicit equation in the ring of formal power series.
+\end{abstract}
+
+\section*{Statement}
+Let $a(n)$ be the sequence A379202, with generating function $A(x)=\sum_{n\ge1}a(n)x^n$ defined by the bilateral reversion equation of \cite{hanna}:
+\begin{equation}\label{implicit}
+ A=xF(A),\qquad F(T)=T\sum_{v\in\Z}T^v(T^v+2)^{v+1}.
+\end{equation}
+Let $b(k)$ denote A028309, indexed from zero. The printed observation in \cite{hanna} asserts $a(b(k))\equiv2\pmod4$ for $k\ge4$. The values $b(5)=6$ and $a(6)=6432$ already refute it. The following theorem gives the corrected relation and its converse.
+
+\begin{theorem}\label{main}
+In $(\Z/4\Z)[[x]]$,
+\begin{equation}\label{res}
+ A(x)=x+2\sum_{j\ge2}\left(x^{j^2+1}+x^{j^2-j+2}\right).
+\end{equation}
+Equivalently, $a(1)=1$, and for $n\ge2$,
+\[
+ a(n)\equiv\begin{cases}
+ 2\pmod4,& n=b(k)-1\text{ for some }k\ge4,\\
+ 0\pmod4,&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+\section*{Pairing the bilateral series}
+The contribution $v=-1$ to $F(T)$ is $1$. Pairing the contributions $v=m-1$ and $v=-m-1$, for $m\ge1$, transforms \eqref{implicit} into
+\begin{equation}\label{paired}
+ F(T)=1+\sum_{m\ge1}\left[T^m(T^{m-1}+2)^m+
+ T^{m^2}(1+2T^{m+1})^{-m}\right].
+\end{equation}
+Indeed, rewriting $T^{-m-1}+2$ as $T^{-m-1}(1+2T^{m+1})$ gives the second summand. Its inverse power is an integer formal series, and the two terms have orders at least $m$ and $m^2$. Thus \eqref{paired} defines an element of $1+T\Z[[T]]$ without any analytic convergence assumption. The relation $A=xF(A)$ has a unique solution in $x\Z[[x]]$, by recursive determination of its coefficients.
+
+\begin{lemma}\label{pairmod}
+Modulo $4$ the paired terms in \eqref{paired} satisfy
+\begin{align*}
+ T^m(T^{m-1}+2)^m&\equiv T^{m^2}+2mT^{m^2-m+1},\\
+ T^{m^2}(1+2T^{m+1})^{-m}&\equiv T^{m^2}-2mT^{m^2+m+1}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+In either binomial expansion, all terms containing at least two factors of $2$ vanish modulo $4$. Keeping the constant and linear terms gives the stated expressions, including $m=1$.
+\end{proof}
+
+\section*{Determination of the support}
+\begin{proof}[Proof of Theorem \ref{main}]
+Lemma \ref{pairmod} first yields $F\equiv1\pmod2$, so that $A\equiv x\pmod2$. The nonconstant terms of $F$ all have even coefficients. Consequently substituting $x$ for $A$ in those terms is valid modulo $4$, giving
+\begin{align*}
+ A(x)\equiv x&+2\sum_{m\ge1}x^{m^2+1}\\
+ &+2\sum_{\substack{m\ge1\\m\text{ odd}}}\left(x^{m^2-m+2}+x^{m^2+m+2}\right)\pmod4.
+\end{align*}
+The two terms of degree $2$ cancel. In the last sum the first exponent corresponds to $j=m$ (odd) and the second to $j=m+1$ (even). After deleting the degree-$2$ term this produces $j^2-j+2$ for every $j\ge2$ exactly once. This gives \eqref{res}.
+
+The two exponent families are strictly increasing and disjoint: for $j\ge2$,
+\[
+ (j-1)^2<j^2-j+1<j^2,
+\]
+so $j^2-j+1$ is not a square. No coefficient $2$ in \eqref{res} is therefore cancelled by another one. The formula in \cite{molien}, valid for $k\ge3$, is
+\[
+ b(k)=\frac{2k^2-4k+21+3(-1)^k}{8}.
+\]
+Separating even and odd $k$ gives $b(2j)=j^2-j+3$ and $b(2j+1)=j^2+2$. Subtracting one gives precisely the two exponent families in \eqref{res}. Finally $a(1)=F(0)=1$.
+\end{proof}
+
+\section*{Checks and scope}
+The supplied checks use Lagrange inversion for the first 100 coefficients and a direct modular fixed-point recurrence for the first 300 coefficients. The support through $100$ is
+\[
+ 4,5,8,10,14,17,22,26,32,37,44,50,58,65,74,82,92.
+\]
+These computations are corroborative, not premises of the proof. The related parity result in \cite{related} does not address the full mod-four observation. The explicit counterexample is visible in the published sequence data, so priority for noticing it is not asserted.
+
+\par\medskip
+\noindent\textit{Verification status.} The model designation is supplied by the author. Lean formalization has not been confirmed in the public repository; no independent peer review or priority claim is asserted.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{hanna} P. D. Hanna, OEIS A379202, \url{https://oeis.org/A379202}.
+\bibitem{molien} OEIS Foundation Inc., \emph{A028309}, \url{https://oeis.org/A028309}.
+\bibitem{related} trureturing, \emph{Hanna's bilateral reversion parity conjecture}, \url{https://www.trureturing.org/research/hanna-bilateral-reversion-parity/}.
+
+\end{thebibliography}
+\end{document}
