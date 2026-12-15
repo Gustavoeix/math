@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{3em}
+\title{A Randi\'c-index bound for the Laplacian rank and the second adjacency eigenvalue}
+\author{Gustavo Souza Gonçalves}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We give an argument for the first conjecture in Table 1 of Cazenave's spectral graph theory report: $\operatorname{rank}(L)\le R^2-\lambda_2$ for connected simple graphs. The proof uses the negative square-energy theorem of Liu, Tang and Zhang, a refined degree-weight estimate, and an exact finite verification of the graphs on at most five vertices.
+\end{abstract}
+\section*{Statement and spectral estimates}
+Let $G$ be a finite simple connected graph on $n\ge2$ vertices, with $m$ edges, degrees $d_v$, adjacency matrix $A$, and Laplacian $L$. Write $\rho=\lambda_1\ge\lambda_2=t\ge\cdots\ge\lambda_n$ for its adjacency eigenvalues and
+\[
+ R=\sum_{uv\in E(G)}(d_ud_v)^{-1/2},\qquad
+ q=n-1=\operatorname{rank}(L).
+\]
+\begin{theorem}
+Using the negative square-energy theorem of Liu, Tang and Zhang \cite{ltz}, one has $R^2\ge q+t$.
+\end{theorem}
+The target is Table 1, row 1 in \cite{caz}. The cited theorem establishes $s^-=\sum_{\lambda_i<0}\lambda_i^2\ge q$. For $t\ge1$, the trace identity $\operatorname{tr}(A^2)=2m$ gives $\rho^2+t^2+q\le2m$. By Favaron--Mahéo--Saclé \cite[Theorem 2]{caz}, $m\le\rho R$. Put $h=q+t^2$. Since $2m-h\ge\rho^2>0$,
+\[
+ R^2\ge\frac{m^2}{2m-h}
+ =h+\frac{(m-h)^2}{2m-h}\ge q+t^2\ge q+t.
+\]
+For $t\le0$, the classical bound $R\ge\sqrt{n-1}$ suffices; it also follows from the next argument.
+\section*{A refined degree-weight estimate}
+\begin{lemma}
+If $n\ge6$ and $G$ is not a star, then $R\ge\sqrt n$.
+\end{lemma}
+\begin{proof}
+Write $D$ for the maximum degree, $w(uv)=1/d_u+1/d_v$, and $f_i=\sqrt{iD}/(i+D)$ for $i=1,2$ and $D\ge2$. The weights sum to $n$. Since $x/(1+x^2)$ decreases for $x\ge1$, the contribution of an edge to $R$ is at least $w(uv)f_1$, and at least $w(uv)f_2$ if both degrees are at least 2. Thus, with $W$ the sum of the latter edge weights,
+\[
+ R\ge nf_1+W(f_2-f_1).
+\]
+Here $f_2\ge f_1$. The case $D=1$ is $K_2$; otherwise $D\le n-1$ gives $R\ge\sqrt{n-1}$. If $D\le n-3$, then
+\[
+ R\ge\frac{n\sqrt{n-3}}{n-2}\ge\sqrt n.
+\]
+For $D\ge9$ put $g(D)=\sqrt D(f_2-f_1)=\sqrt2 D/(D+2)-D/(D+1)$. Using $\sqrt2>141/100$, the claim $g(D)>1/4$ follows after clearing denominators from
+\[
+16D^2-134D-50=16(D-9)^2+154(D-9)+40>0.
+\]
+
+If $D=n-1$, choose a universal vertex. In the induced graph on the other vertices let $j$ count nonisolated vertices. Since the graph is not a star, $j\ge2$, and all neighbors of these $j$ vertices have degree at least 2, so $W\ge j$. For $D\ge9$ this gives $R\ge\sqrt D+1/(2\sqrt D)>\sqrt{D+1}$. For $5\le D\le8$ and $j\ge3$, use the lower bound $(n-3)f_1+3f_2$. For $j=2$, the only extra edge joins those two vertices and
+\[
+ R=(D-2)/\sqrt D+2/\sqrt{2D}+1/2.
+\]
+Both bounds exceed $\sqrt n$ in the stated four cases, as checked by exact rational lower bounds on radicals.
+
+If $D=n-2$, a vertex $v$ of degree $D$ has a unique nonneighbor $z$. Connectedness gives a common neighbor $u$ of $z,v$. At most one neighbor of $u$ is a leaf, since every other vertex is adjacent to $v$. Therefore $u$ contributes at least $1/2$ to $W$ and $v$ at least $1/D$. Also $W\ge2/D$ from the edge $uv$. For $D\ge9$,
+\[
+ R\ge B+\frac1{2D\sqrt D},\qquad B=\frac{(D+2)\sqrt D}{D+1}.
+\]
+Since $n=D+2$, $n-B^2=n/(D+1)^2$ and $B\ge\sqrt D$,
+\[
+ \sqrt n-B\le\frac{D+2}{2\sqrt D(D+1)^2}
+ <\frac1{2D\sqrt D}.
+\]
+For $4\le D\le8$ use $(n-w)f_1+wf_2$ with $w=1/2+1/D$; the five scalar comparisons again follow from exact rational lower bounds. This proves the lemma.
+\end{proof}
+When $0<t<1$ and $n\ge6$, $G$ cannot be a star, whose second adjacency eigenvalue is zero (or negative for $K_2$). The lemma gives $R^2\ge n>q+t$.
+\section*{Graphs on at most five vertices}
+Enumerate every edge subset of the labelled complete graph for $2\le n\le5$ and retain connected graphs. Stars satisfy the inequality by their explicit spectra. For each other graph, compute $r_0\le R$ by using the lower bound
+\[
+ \sqrt{x}\ge\frac{\lfloor\sqrt{\lfloor 10^{18}x\rfloor}\rfloor}{10^9}
+\]
+on each edge contribution. Set $c=r_0^2-q$ and expand $\det((X+c)I-A)$ with rational coefficients. The finite check verifies at most one change of sign after zeros are omitted. By Descartes' rule, at most one eigenvalue, counted with multiplicity, exceeds $c$. Hence $t\le c\le R^2-q$.
+
+The supplied finite certificate enumerates 771 connected labelled graphs, of which 13 are stars and 758 require the polynomial test. The accompanying checker covers these graphs and the thirteen small scalar comparisons in the lemma. Together with the spectral cases it completes the argument relative to \cite{ltz}.
+\section*{Verification status}
+The negative square-energy theorem is a cited external preprint result, not independently reproved here. The finite enumeration is reproducible through \texttt{verify.py}. No Lean certification, independent peer review or priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{caz} T. Cazenave, \emph{Lemmas and Conjectures in Spectral Graph Theory}, arXiv:2611.03879v2 (5 Dec. 2026), \url{https://arxiv.org/html/2611.03879v2}.
+\bibitem{ltz} Y. Liu, Q. Tang and S. Zhang, \emph{The positive and negative square-energy conjecture}, arXiv:2607.18031 (2026), \url{https://arxiv.org/abs/2607.18031}.
+\bibitem{weights} Related edge-weight bound, Corollary 2.2, \url{https://adam-journal.eu/index.php/ADAM/article/download/1759/1620}.
+\end{thebibliography}
+\end{document}
