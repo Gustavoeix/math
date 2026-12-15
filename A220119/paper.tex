@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{3em}
+\title{A constant-term representation for Chapoton's binomial sum}
+\author{Gustavo Souza Gonçalves}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We derive the constant-term representation conjectured by F. Chapoton in OEIS A220119. Sequential coefficient extraction reduces the identity to two finite binomial sums, identified by Whipple's terminating balanced $\,{}_4F_3(1)$ transformation.
+\end{abstract}
+\section*{The identity}
+For $n\ge0$ put
+\[
+ S_n=\sum_{j,k=0}^n\binom nj^2\binom nk^2
+ \binom{n+j}{n}\binom{n+k}{n}\binom{j+k}{n},
+\]
+with binomial coefficients zero outside their usual range, and set
+\[
+ P=\frac{(1+c)(1+c+d)(1+a)(1+a+c+d+e)
+ (1+a+b)(1+a+b+c+d+e)}{abcde}.
+\]
+\begin{theorem}
+For all $n\ge0$, $\operatorname{CT}P^n=S_n$.
+\end{theorem}
+This addresses the constant-term clause of \cite{oeis}, not the distinct divisibility conjecture.
+\section*{Coefficient extraction}
+Write $U=1+a$, $V=1+c$, $W=V+d$, $T=a+W+e$. The constant term is
+\[
+ [a^nb^nc^nd^ne^n]\, U^nV^nW^nT^n(U+b)^n(T+b)^n.
+\]
+Extracting $b^n$ gives $\sum_{j=0}^n\binom nj^2 U^{2n-j}V^nW^nT^{n+j}$. Extraction of $e^n$ introduces $\binom{n+j}{n}$ and replaces $T^{n+j}$ by $(a+W)^j$. Expand this last power as $\sum_{k=0}^j\binom jk a^{j-k}W^k$. The subsequent extractions of $d^n,c^n,a^n$ give respectively $\binom{n+k}{n}V^k$, $\binom{n+k}{n}$ and $\binom{2n-j}{n-j+k}$. Thus
+\begin{align*}
+ \operatorname{CT}P^n&=\sum_{j=0}^n\binom nj^2\binom{n+j}{n} R(n,j),\\
+ R(n,j)&=\sum_{k=0}^j\binom jk\binom{n+k}{n}^2\binom{2n-j}{n-j+k}.
+\end{align*}
+The sum $S_n$ has the same outer factors and inner sum
+\[
+ L(n,j)=\sum_{k=0}^n\binom nk^2\binom{n+k}{n}\binom{j+k}{n}.
+\]
+\section*{The hypergeometric transformation}
+Let $(u)_r$ denote the rising factorial. In $L$ replace $k$ by $n-r$; terms $r>j$ vanish. Expanding the factorial ratios gives
+\begin{align*}
+L(n,j)&=\binom{2n}{n}\binom{n+j}{n}
+ {}_4F_3\left(\begin{matrix}-j,-n,-n,-n\\1,-2n,-n-j\end{matrix};1\right),\\
+R(n,j)&=\binom{2n-j}{n}
+ {}_4F_3\left(\begin{matrix}-j,-n,n+1,n+1\\1,1,n-j+1\end{matrix};1\right).
+\end{align*}
+Whipple's balanced transformation \cite{ks,doha}, with $D+E+F=1-J+A+B+C$, reads
+\begin{align*}
+ &{}_4F_3\left(\begin{matrix}-J,A,B,C\\D,E,F\end{matrix};1\right)\\
+ &\quad=\frac{(E-A)_J(F-A)_J}{(E)_J(F)_J}
+ {}_4F_3\left(\begin{matrix}-J,A,D-B,D-C\\
+ D,1+A-E-J,1+A-F-J\end{matrix};1\right).
+\end{align*}
+Choose $J=j$, $A=B=C=-n$, $D=1$, $E=-2n$, $F=-n-j$. Both sides of the balance equation equal $1-3n-j$. For $n\ge1$ and $0\le j\le n$, every denominator rising factorial through index $j$ is nonzero, so the terminating rational identity is valid at these parameters. The multiplier satisfies
+\[
+ \binom{2n}{n}\binom{n+j}{n}
+ \frac{(-n)_j(-j)_j}{(-2n)_j(-n-j)_j}
+ =\binom{2n-j}{n}
+\]
+by direct factorial cancellation. Consequently $L(n,j)=R(n,j)$. The case $n=0$ is immediate, as both expressions equal one. This proves the asserted constant-term identity.
+
+The exact binomial check accompanying this manuscript is supplementary to the universal argument. No new hypergeometric transformation is claimed.
+
+\section*{Verification status}
+The mathematical argument and finite checker are reconstructed from the supplied research materials. No Lean certification, independent peer review or priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., A220119, constant-term conjecture of F. Chapoton, \url{https://oeis.org/A220119}.
+\bibitem{ks} R. Koekoek, P. A. Lesky and R. F. Swarttouw, \emph{Hypergeometric Orthogonal Polynomials and Their $q$-Analogues}, Springer (2010), Eq. (1.7.6), \url{https://doi.org/10.1007/978-3-642-05014-5}.
+\bibitem{doha} E. H. Doha and W. M. Abd-Elhameed, Rocky Mountain J. Math. 46 (2016), Theorem 4.3, \url{https://doi.org/10.1216/RMJ-2016-46-2-443}.
+\end{thebibliography}
+\end{document}
