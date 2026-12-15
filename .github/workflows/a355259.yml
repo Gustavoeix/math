@@ -1,0 +1,44 @@
+name: Verify A355259
+on:
+  push:
+    paths: ['A355259/**', '.github/workflows/a355259.yml']
+  pull_request:
+    paths: ['A355259/**', '.github/workflows/a355259.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: "2"
+    defaults:
+      run:
+        working-directory: A355259
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: A355259
+          build: "true"
+          use-mathlib-cache: "true"
+          leanchecker: "true"
+          leanchecker-args: "Spec Proof"
+      - name: Compile and audit theorems
+        shell: bash
+        run: |
+          set -eo pipefail
+          lean --version | tee audit.txt
+          lake build 2>&1 | tee -a audit.txt
+          lake env lean -DwarningAsError=true Proof.lean 2>&1 | tee -a audit.txt
+          grep -F "'Tebni.tebni' depends on axioms" audit.txt
+          if grep -E 'sorryAx|ofReduceBool' audit.txt; then exit 1; fi
+      - name: Reproduce the supplementary certificate
+        run: |
+          python3 original/verify.py > reproduced.json
+          cmp original/certificate.json reproduced.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-A355259
+          path: A355259/audit.txt

@@ -1,0 +1,77 @@
+Local build using cached source paths for locked dependencies.
++ lean --version
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
++ lake --version
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
++ lake build
+ℹ [1289/1290] Replayed Proof
+info: ././././Proof.lean:235:0: 'Tebni.geo_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:236:0: 'Tebni.normalized_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:237:0: 'Tebni.log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:238:0: 'Tebni.ratio_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:239:0: 'Tebni.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:240:0: 'Tebni.ratio_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:241:0: 'Tebni.logarithmic_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:242:0: 'Tebni.log_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:243:0: 'Tebni.log_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:244:0: 'Tebni.inverse_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:245:0: 'Tebni.binomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:246:0: 'Tebni.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:247:0: 'Tebni.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:248:0: 'Tebni.integer_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:249:0: 'Tebni.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:250:0: 'Tebni.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:251:0: 'Tebni.top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:252:0: 'Tebni.degree_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:253:0: 'Tebni.nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:254:0: 'Tebni.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:255:0: 'Tebni.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:256:0: 'Tebni.p_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:257:0: 'Tebni.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:258:0: 'Tebni.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:259:0: 'Tebni.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:260:0: 'Tebni.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:261:0: 'Tebni.zero_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:262:0: 'Tebni.zero_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Proof.lean:263:0: 'Tebni.tebni' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
++ lake env lean -DwarningAsError=true Spec.lean
++ lake env lean -DwarningAsError=true Proof.lean
+'Tebni.geo_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.normalized_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.log_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.ratio_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.ratio_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.logarithmic_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.log_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.log_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.inverse_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.binomial_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.integer_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.top_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.degree_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.p_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.zero_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.zero_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tebni.tebni' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env ../checker/.lake/build/bin/lean4checker -v Spec Proof
+replaying Proof
+replaying Spec
++ python3 original/verify.py
++ cat ../reproduced-teb.json
+{"status": "PASS", "orders": 31, "points": 3131, "published_rows": 9, "interpolation_orders": 31, "edge_zero": true, "arithmetic": "exact integers and Fraction"}
++ cmp original/certificate.json ../reproduced-teb.json
++ set +x
+All commands exited successfully.

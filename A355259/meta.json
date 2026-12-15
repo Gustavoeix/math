@@ -1,0 +1,22 @@
+{
+  "title": "Tebni’s polynomial-column conjecture",
+  "author": "Gustavo Souza Gonçalves",
+  "conjecture_attribution": "Mélika Tebni",
+  "research_model": "GPT 6.2 Astra",
+  "oeis": [
+    "A355259",
+    "A355257"
+  ],
+  "status": "Fully verified unconditional theorem",
+  "theorem": "Tebni.tebni",
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_audits": 29,
+  "lean4checker": "v4.19.0",
+  "native_decide": false
+}
