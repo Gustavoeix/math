@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{Propper's Reverse-Concatenation Conjecture and Complete Residue Coverage}
+\author{Gustavo Souza Gonçalves}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+Let $C_k$ be the decimal concatenation $k(k-1)\cdots1$. We prove Ryan Propper's conjecture in OEIS A077183 that every prime greater than $5$ divides some $C_k$. More strongly, every residue modulo such a prime is attained infinitely often. The proof uses a weighted geometric sum on sufficiently long blocks of integers of equal decimal length.
+\end{abstract}
+\section*{The conjecture}
+For $k\ge1$ let $C_k$ be the integer formed by concatenating $k,k-1,\ldots,1$ in decimal notation, and set $C_0=0$. In OEIS A077183 \cite{oeis}, $a(n)$ is the least positive $k$ for which the $n$th prime divides $C_k$, or zero if none exists. Propper's conjecture, dated 29 July 2005 in the supplied research record, is that $a(n)>0$ for every $n>3$.
+\begin{theorem}
+For every prime $p>5$ and every residue $r$ modulo $p$, infinitely many positive integers $k$ satisfy $C_k\equiv r\pmod p$. For $p=3$, infinitely many $C_k$ are divisible by $3$. Neither $2$ nor $5$ divides any $C_k$.
+\end{theorem}
+\section*{Fixed-length decimal blocks}
+\begin{proof}
+Fix a prime $p>5$. Choose an arbitrarily large integer $d\equiv1\pmod{p-1}$, and put $L=10^{d-1}$ and $B=10^d$ in $\mathbb F_p$. Fermat's little theorem gives $B=10\ne0,1$. Let $t$ be its multiplicative order, so $1<t\le p-1$ and $B^t=1$. We may choose $d$ sufficiently large that $(p-1)t\le9L$.
+
+Let $D$ be the number of decimal digits of $C_{L-1}$, taking $D=0$ for $L=1$, and set $H=10^D$ in $\mathbb F_p$. Every integer from $L$ to $10L-1$ has $d$ digits. Prepending $h$ such integers to $C_{L-1}$ gives, for $0\le h\le9L$,
+\[
+C_{L-1+h}\equiv C_{L-1}
+ +H\sum_{i=0}^{h-1}(L+i)B^i\pmod p.
+\]
+In $\mathbb F_p$, put $S=\sum_{i=0}^{t-1}B^i$ and $W=\sum_{i=0}^{t-1}iB^i$. The geometric sum gives $S=0$. Furthermore,
+\[
+(B-1)W=(t-1)B^t-\sum_{i=1}^{t-1}B^i=t.
+\]
+Consequently $W=t/(B-1)\ne0$. For $0\le j\le p-2$, subtract the expressions for $h=(j+1)t$ and $h=jt$:
+\begin{align*}
+C_{L-1+(j+1)t}-C_{L-1+jt}
+&\equiv H\sum_{i=0}^{t-1}(L+jt+i)B^{jt+i}\\
+&=H((L+jt)S+W)=HW.
+\end{align*}
+The $p$ sampled terms with indices $L-1+jt$ for $0\le j\le p-1$ thus form an arithmetic progression modulo $p$ with nonzero common difference. Every residue occurs exactly once among them. All indices fit in the prescribed block. Since $d$ can be arbitrarily large, each residue occurs at unbounded indices.
+
+For $p=3$, decimal place values are all $1$ modulo $3$, so $C_k\equiv k(k+1)/2\pmod3$; this vanishes for $k\equiv0,2\pmod3$. Finally $C_k$ ends in the digit $1$, excluding $2$ and $5$.
+\end{proof}
+\section*{Consequences and verification}
+Taking $r=0$ proves the original conjecture. The proof is independent of the bounded arithmetic diagnostics included in the research archive. No assertion about the least index beyond its existence is needed.
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS research archive. The manuscript has not undergone independent peer review or Lean certification. Priority and the current open status before this research have not been independently established.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{oeis} OEIS Foundation Inc., A077183, conjecture attributed to R. Propper, \url{https://oeis.org/A077183}.
+\end{thebibliography}
+\end{document}

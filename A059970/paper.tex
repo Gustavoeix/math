@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{Two Nim-Factorial Conjectures via Additive Subspace Polynomials}
+\author{Gustavo Souza Gonçalves}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We establish two conjectures in OEIS A059970 concerning the product of consecutive finite nimbers. If $F(N)=1\otimes2\otimes\cdots\otimes N$ denotes the nim-factorial, then $F(2^n-1)=1$ and $F(2^n+2^{n-1}-1)=2$ for every $n\ge1$. The argument uses the classical quadratic tower of nimber fields and the iterates of the additive polynomial $X^2+X$.
+\end{abstract}
+\section*{Nimber arithmetic and the conjectures}
+All algebraic operations below are in the field of finite nimbers, except integer indexing, bounds and the binary labels $e_j=2^j$. In particular, field addition is bitwise exclusive-or. Define
+\[
+V_j=\{0,1,\ldots,2^j-1\},\qquad
+L_j(X)=\prod_{v\in V_j}(X+v).
+\]
+The space $V_j$ is the $\mathbb F_2$-span of $e_0,\ldots,e_{j-1}$, with $V_0=\{0\}$ and $L_0(X)=X$.
+\begin{theorem}
+For every positive integer $n$, the nim-factorial satisfies
+\[
+F(2^n-1)=1,\qquad F(2^n+2^{n-1}-1)=2.
+\]
+\end{theorem}
+\section*{The quadratic tower}
+We use the standard finite-nimber multiplication rules \cite{conway,mult}. If $m$ is a positive power of $2$ and $q=2^m$, then $V_m$ is the field of order $q$, $V_{2m}$ is its quadratic extension, and $\alpha=e_m$ satisfies $\alpha^2+\alpha=e_{m-1}$. For $z\in V_m$, the nim product $\alpha z$ is the ordinary binary shift $qz$. The two roots of the quadratic are $\alpha$ and $\alpha+1$; since $\alpha$ lies outside $V_m$, Frobenius interchanges them and $\alpha^q=\alpha+1$.
+\begin{lemma}\label{cosets}
+For $0\le k<m$, $L_{m+k}(X)=L_k(X^q+X)$.
+\end{lemma}
+\begin{proof}
+The binary labels decompose $V_{m+k}$ into the disjoint additive cosets $\alpha y+V_m$, indexed by $y\in V_k$. Using $\prod_{z\in V_m}(Z+z)=Z^q+Z$ and $y^q=y$,
+\[
+\prod_{z\in V_m}(X+\alpha y+z)=X^q+X+y.
+\]
+Taking the product over $y\in V_k$ proves the identity.
+\end{proof}
+\begin{lemma}\label{full}
+For every $n\ge0$, $L_n(e_n)=1$. Moreover $L_n=T^{\circ n}$, where $T(X)=X^2+X$ and the superscript denotes iteration under composition.
+\end{lemma}
+\begin{proof}
+The first claim holds for $n=0$. For $n\ge1$ let $m$ be the largest power of $2$ not exceeding $n$ and write $n=m+k$ with $0\le k<m$. The shift rule gives $e_n=\alpha e_k$ and hence $e_n^q+e_n=e_k$. Lemma \ref{cosets} yields $L_n(e_n)=L_k(e_k)=1$ by strong induction.
+
+For the second claim, $L_0(X)=X$ is additive. If $L_n$ is additive, the disjoint union $V_{n+1}=V_n\cup(e_n+V_n)$ gives
+\begin{align*}
+L_{n+1}(X)&=L_n(X)L_n(X+e_n)\\
+&=L_n(X)^2+L_n(X)=T(L_n(X)).
+\end{align*}
+The last expression is additive in characteristic two. Induction proves the composition formula.
+\end{proof}
+\section*{The half-block evaluation}
+\begin{lemma}
+For every $n\ge1$, $R_n=L_{n-1}(e_n)=2$.
+\end{lemma}
+\begin{proof}
+The base case is $R_1=L_0(2)=2$. For $n>1$, again write $n=m+k$ as above. If $k\ge1$, Lemma \ref{cosets} gives
+\[
+R_n=L_{k-1}(e_n^q+e_n)=L_{k-1}(e_k)=R_k.
+\]
+If $k=0$, the standard quadratic rule gives $T(e_n)=e_{n-1}$. Lemma \ref{full} implies
+\[
+R_n=T^{\circ(n-1)}(e_n)
+=T^{\circ(n-2)}(e_{n-1})=R_{n-1}.
+\]
+Each reduction decreases the positive index, completing strong induction.
+\end{proof}
+\begin{proof}[Proof of the theorem]
+The block $[2^n,2^{n+1}-1]$ has nim-product $L_n(e_n)=1$ by Lemma \ref{full}. Starting from $F(1)=1$ proves the first identity. The half-block $[2^n,2^n+2^{n-1}-1]$ has product $R_n=2$; multiplying by $F(2^n-1)=1$ proves the second.
+\end{proof}
+\section*{Scope and verification}
+The theorem addresses the two stated identities in OEIS A059970 \cite{oeis}; it does not assert that only Mersenne indices have nim-factorial $1$. The mathematical dependency is the established finite-nimber field construction, not a computational conjecture. The precise date of the conjecture comments is not established by the research record.
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS research archive. The manuscript has not undergone independent peer review or Lean certification. Priority and the current open status before this research have not been independently established.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{oeis} J. W. Layman, OEIS A059970, \url{https://oeis.org/A059970}.
+\bibitem{mult} OEIS Foundation Inc., A051775 (nim multiplication), \url{https://oeis.org/A051775}.
+\bibitem{conway} J. H. Conway, \emph{On Numbers and Games}, section on nim arithmetic.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{A Counterexample to Sun's Generalized Lucas Monotonicity Conjecture}
+\author{Gustavo Souza Gonçalves}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We disprove the generalized Lucas clause of Zhi-Wei Sun's Conjecture 3.1 in \emph{Conjectures involving arithmetical sequences}. For $A=3$ and $B=-1000$, the consecutive root ratios satisfy $R_5<1<R_6$, contradicting the proposed monotonicity from index $4$. The same argument gives an infinite family of counterexamples with $A=3$ and $B\le-1000$.
+\end{abstract}
+\section*{The conjecture}
+Let $u_0=0$, $u_1=1$, and $u_{n+1}=Au_n-Bu_{n-1}$. Sun's Conjecture 3.1 \cite{sun}, in its generalized Lucas clause, asserts that for integers $A>1$ and $B\ne0$ satisfying $A^2>4B$ and $(A>2\text{ or } B\ge-9)$, the ratios
+\[
+R_n=\frac{u_{n+1}^{1/(n+1)}}{u_n^{1/n}}
+\]
+are strictly decreasing for $n\ge4$ with limit $1$.
+\begin{theorem}
+The generalized Lucas clause is false. For every integer $M\ge1000$, the choice $A=3$, $B=-M$ satisfies the hypotheses and gives $R_5<1<R_6$.
+\end{theorem}
+\section*{An explicit counterexample}
+Choose $A=3$ and $B=-1000$. The hypotheses hold, and all positive-index terms are positive by induction. Direct recurrence yields
+\[
+\begin{array}{c|rrrr}
+n&4&5&6&7\\ \hline
+u_n&6027&1027081&9108243&1054405729
+\end{array}
+\]
+In particular $u_5>10^6$, $u_6<10^7$, and $u_7>10^9$. Therefore
+\[
+u_6^5<10^{35}<10^{36}<u_5^6,\qquad
+u_6^7<10^{49}<10^{54}<u_7^6.
+\]
+Taking positive roots gives $R_5<1<R_6$, a strict increase at indices covered by the conjecture.
+\section*{An infinite family}
+\begin{proof}[Proof of the theorem]
+For any integer $M\ge1000$, set $A=3$ and $B=-M$. All hypotheses hold through $A>2$; the recurrence has positive terms for $n\ge1$. Expanding gives
+\begin{align*}
+u_5&=M^2+27M+81,\\
+u_6&=9M^2+108M+243,\\
+u_7&=M^3+54M^2+405M+729.
+\end{align*}
+For $M\ge1000$, these imply $u_5>M^2$, $u_6<15M^2$, and $u_7>M^3$. Since $M^2>15^5$ and $M^4>15^7$,
+\[
+u_6^5<15^5M^{10}<M^{12}<u_5^6,
+\]
+and
+\[
+u_6^7<15^7M^{14}<M^{18}<u_7^6.
+\]
+Thus $R_5<1<R_6$ throughout the family.
+\end{proof}
+\begin{remark}
+A smaller exact witness is $A=3$, $B=-26$. Here $(u_5,u_6,u_7)=(1459,9135,65339)$, and the integer inequality
+\[
+9135^{70}<1459^{42}\,65339^{30}
+\]
+is equivalent to $R_5<R_6$ after raising to the positive power $210$. This is checked by the accompanying script; no global minimality is asserted.
+\end{remark}
+\section*{Relation to previous results}
+Hou, Sun and Wen \cite{hsw} establish eventual monotonicity with limit $1$ in the general real-discriminant setting, and the index $4$ for Fibonacci. The present counterexample concerns the uniform starting index claimed in the generalized Lucas clause and is compatible with eventual monotonicity. The Fibonacci assertions of Conjecture 3.1 are not challenged.
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS research archive. The manuscript has not undergone independent peer review or Lean certification. Priority and the current open status before this research have not been independently established.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{sun} Z.-W. Sun, Conjectures involving arithmetical sequences, in \emph{Number Theory: Arithmetic in Shangri-La}, World Scientific, 2013, pp. 244--258; arXiv:1208.2683v9, \url{https://arxiv.org/abs/1208.2683}.
+\bibitem{hsw} Q.-H. Hou, Z.-W. Sun and H. Wen, On monotonicity of some combinatorial sequences, \emph{Publ. Math. Debrecen} 85 (2014), 285--295, \url{https://doi.org/10.5486/PMD.2014.5817}.
+\end{thebibliography}
+\end{document}

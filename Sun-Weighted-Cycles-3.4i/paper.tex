@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{A Counterexample to Sun's Weighted Circular-Ordering Conjecture}
+\author{Gustavo Souza Gonçalves}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We disprove clause (i) of Zhi-Wei Sun's Conjecture 3.4 in \emph{Some new problems in additive combinatorics}. The set $\{0,1,2,3,4\}\subseteq\mathbb Z/7\mathbb Z$ admits no circular ordering with pairwise distinct weighted labels $a_i+2a_{i+1}$. An exhaustive table of 24 rotation-normalized cycles gives a complete finite disproof. Affine invariance extends the obstruction to every five-element subset of $\mathbb Z/7\mathbb Z$ and to infinitely many finite abelian groups.
+\end{abstract}
+\section*{The conjecture}
+Let $A$ be a finite subset of an additive abelian group $G$ with $|A|=n>3$. Clause (i) of Sun's Conjecture 3.4 \cite{sun}, dated 20 September 2013, asserts that if $G$ is finite and $3\nmid|G|$, then $A$ admits a circular ordering $a_1,\ldots,a_n$ for which all $n$ labels $a_i+2a_{i+1}$ are pairwise distinct (indices taken cyclically).
+\begin{theorem}
+The conjectured clause is false for $G=\mathbb Z/7\mathbb Z$ and $A=\{0,1,2,3,4\}$.
+\end{theorem}
+\section*{A complete finite disproof}
+\begin{proof}
+The hypotheses hold since $|A|=5>3$ and $3\nmid7$. Rotate a candidate ordering so that the initial term is $0$; rotation preserves pairwise distinctness of the labels. There are precisely $4!=24$ remaining permutations. Reversal is not identified because the weights are asymmetric.
+
+The following table records the five labels modulo $7$ for every possible tail, together with a repeated residue. Each row fails the distinctness requirement.
+\begin{center}
+\small
+\begin{tabular}{ccc@{\qquad}ccc}
+\toprule
+Tail & Labels & Repeat & Tail & Labels & Repeat\\
+\midrule
+1234&25144&4&3124&65534&5\\
+1243&25333&3&3142&65212&2\\
+1324&20034&0&3214&60424&4\\
+1342&20412&2&3241&60361&6\\
+1423&22113&2&3412&64652&6\\
+1432&22302&2&3421&64141&4\\
+2134&44044&4&4123&16513&1\\
+2143&44233&4&4132&16002&0\\
+2314&41524&4&4213&11403&1\\
+2341&41461&4&4231&11151&1\\
+2413&43603&3&4312&13552&5\\
+2431&43351&3&4321&13041&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the tail $1234$ gives the circular ordering $(0,1,2,3,4)$ and the label vector $(2,5,1,4,4)$. The table is exhaustive, so no admissible ordering exists.
+\end{proof}
+\section*{Affine invariance and extensions}
+\begin{theorem}
+Every five-element subset of $\mathbb Z/7\mathbb Z$ is a counterexample. More generally, every finite abelian group $G$ with $7\mid|G|$ and $3\nmid|G|$ contains a five-element counterexample.
+\end{theorem}
+\begin{proof}
+Let the complement of a five-element subset be $\{u,v\}$ with $u\ne v$. The affine bijection
+\[
+T(x)=(v-u)^{-1}(x-u)+5
+\]
+sends $u$ to $5$ and $v$ to $6$, hence sends the subset onto $\{0,1,2,3,4\}$. For a general affine map $T(x)=cx+d$, $c\ne0$, the transformed label is
+\[
+T(x)+2T(y)=c(x+2y)+3d.
+\]
+Distinctness is preserved in both directions. The preceding theorem therefore excludes every five-element subset.
+
+For the group extension, Cauchy's theorem supplies an element $g$ of order $7$. The injective homomorphism $x\mapsto xg$ preserves all label equalities, so $\{0,g,2g,3g,4g\}$ is a counterexample in $G$.
+\end{proof}
+\section*{Scope and verification}
+The finite table can be checked using modular addition alone. The accompanying checker enumerates all 24 tails and all 21 five-element subsets of the cyclic group of order seven. Only clause (i) is addressed; no conclusion about clause (ii) or groups of order not divisible by seven is claimed.
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS research archive. The manuscript has not undergone independent peer review or Lean certification. Priority and the current open status before this research have not been independently established.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{sun} Z.-W. Sun, Some new problems in additive combinatorics, \emph{Nanjing Univ. J. Math. Biquarterly} 36 (2019), 134--155; arXiv:1309.1679v9, \url{https://arxiv.org/abs/1309.1679}.
+\end{thebibliography}
+\end{document}

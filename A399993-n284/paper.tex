@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{A Smaller-Index Counterexample to Hussain's Minimum-Square Conjecture}
+\author{Gustavo Souza Gonçalves}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We give a further counterexample to the formula for the least middle square in OEIS A399993. At $n=284$ the conjectured value is $95\,406\,854\,400$, whereas an admissible progression has middle term $85\,100\,558\,400$. A finite classification of multiplicative partitions proves the constrained minimum without relying on a search over integers. This supplements the previously formalized counterexample at $n=365$.
+\end{abstract}
+\section*{The conjecture}
+Write $\tau(N)$ for the number of positive divisors of $N$. In OEIS A399993 \cite{oeis}, $a(n)$ is the least middle term of a strictly increasing arithmetic progression of three positive squares, each with $6n-3$ divisors. The proposed formula is $a(n)=169m(n)^2$, where
+\[
+m(n)=\min\{m\ge1:\gcd(m,7\cdot13\cdot17)=1,\ \tau(m^2)=2n-1\}.
+\]
+The construction is based on $7^2+17^2=2\cdot13^2$.
+\begin{theorem}
+At $n=284$, $m(n)=23760$ and
+\[
+a(284)\le85\,100\,558\,400<95\,406\,854\,400.
+\]
+Consequently the conjectured formula is false.
+\end{theorem}
+\section*{The constrained minimum}
+\begin{lemma}
+The least positive integer $m$ coprime to $7\cdot13\cdot17$ with $\tau(m^2)=567$ is $23760$.
+\end{lemma}
+\begin{proof}
+Write $m=\prod_i p_i^{e_i}$, with distinct primes and $e_i\ge1$. Then $\tau(m^2)=\prod_i(2e_i+1)=567=3^4\cdot7$. For any fixed multiplicative partition of $567$ into factors at least $3$, the least root uses the smallest allowed primes $2,3,5,11,19$ in order of decreasing exponent. Replacing a used prime by a smaller unused allowed prime decreases the root; swapping exponents $e>f$ on primes $p>q$ multiplies it by $(q/p)^{e-f}<1$.
+
+All partitions arise by assigning the factor $7$ together with zero to four factors $3$ to one group and partitioning the remaining factors $3$. If a factor is at least $63$, the associated exponent is at least $31$, and the root exceeds $2^{31}>23760$ (or is equal to the lower bound $2^{31}$, which also suffices). The remaining partitions give:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Factors & Minimum root\\
+\midrule
+$(3,3,7,9)$ & $23760$\\
+$(3,3,3,3,7)$ & $25080$\\
+$(7,9,9)$ & $162000$\\
+$(3,3,3,21)$ & $168960$\\
+$(3,9,21)$ & $414720$\\
+$(3,7,27)$ & $1105920$\\
+$(21,27)$ & $483729408$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The excluded partitions are $(3,3,63),(9,63),(7,81),(3,189),(567)$. The minimum is therefore $23760=2^4 3^3 5\cdot11$.
+\end{proof}
+\section*{The counterexample}
+\begin{proof}[Proof of the theorem]
+Since $2\cdot284-1=567$, the lemma gives the predicted value $(13\cdot23760)^2=95\,406\,854\,400$. Instead use $7^2+23^2=2\cdot17^2$ and
+\[
+M=17160=2^3\cdot3\cdot5\cdot11\cdot13.
+\]
+Here $\gcd(M,7\cdot17\cdot23)=1$ and $\tau(M^2)=7\cdot3^4=567$. Thus $\tau((qM)^2)=1701=6\cdot284-3$ for $q\in\{7,17,23\}$. The three squares form a strictly increasing arithmetic progression; its middle square is $(17M)^2=85\,100\,558\,400$, strictly below the prediction.
+\end{proof}
+\section*{Scope and verification}
+The exact value of $a(284)$ and the least failing index are not claimed. The preceding manuscript at $n=365$ \cite{prior} has its own Lean verification; that status is not inherited by this supplementary argument. The present proof is elementary, with a separate finite arithmetic checker.
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS research archive. The manuscript has not undergone independent peer review or Lean certification. Priority and the current open status before this research have not been independently established.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{oeis} S. Hussain, OEIS A399993, \url{https://oeis.org/A399993}.
+\bibitem{prior} G. S. Gonçalves, A counterexample to Hussain's minimum-square conjecture, \url{https://github.com/Gustavoeix/math/tree/main/A399993}.
+\end{thebibliography}
+\end{document}

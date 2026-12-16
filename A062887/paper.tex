@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{Irvine's Odd-Digit Divisibility Conjecture}
+\author{Gustavo Souza Gonçalves}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We prove the conjecture attributed to Sean A. Irvine in OEIS A062887. An odd positive integer $M$ has a multiple whose decimal digits are odd and descend by $2$ modulo $10$ if and only if $125\nmid M$. When $M=5^e u$ with $\gcd(u,10)=1$ and $e\le2$, we construct such a multiple of at most $5u$ digits and show that infinitely many exist.
+\end{abstract}
+\section*{The conjecture}
+Call a positive integer admissible if all its decimal digits are odd and every digit after the first is the preceding digit minus $2$ modulo $10$. For $M=2n+1$ with $n\ge0$, the question in OEIS A062887 \cite{oeis} concerns the existence of an admissible multiple, with sequence value zero when no such multiple exists. The conjecture is attributed to Sean A. Irvine and dated 14 April 2023 in the research record.
+\begin{theorem}
+An admissible multiple of an odd positive integer $M$ exists if and only if $125\nmid M$. If $M=5^e u$, where $\gcd(u,10)=1$ and $e\le2$, then there is an admissible multiple with at most $5u$ digits, and infinitely many admissible multiples exist.
+\end{theorem}
+\section*{The obstruction at 125}
+\begin{proof}[Necessity]
+The only possible final three-digit strings are
+\[
+197,\quad975,\quad753,\quad531,\quad319.
+\]
+Their respective residues modulo $125$ are $72,100,3,31,69$, none zero. Since $125$ divides $1000$, a longer admissible integer has the same residue as its final three digits. An admissible integer with fewer than three digits is positive and smaller than $125$. Thus no admissible integer is divisible by $125$.
+\end{proof}
+\section*{A periodic decimal construction}
+\begin{proof}[Sufficiency and length bound]
+Let $W=31975$ and $B=10^5$. The word $W$ is admissible, and its terminal digit $5$ is followed by the initial digit $3$ at every junction between two copies. Consequently
+\[
+W R_q,\qquad R_q=\sum_{i=0}^{q-1}B^i,\quad q\ge1,
+\]
+is admissible and has $5q$ digits. Also $25\mid W$.
+
+If $125\nmid M$, write $M=5^e u$ with $e\in\{0,1,2\}$ and $\gcd(u,10)=1$. Among the $u+1$ residues $R_0=0,R_1,\ldots,R_u$ modulo $u$, two are equal. For suitable $0\le i<j\le u$,
+\[
+0\equiv R_j-R_i=B^iR_{j-i}\pmod u.
+\]
+Since $B$ is invertible modulo $u$, we obtain $u\mid R_q$ for $q=j-i\in[1,u]$. Together with $5^e\mid W$, this gives $M\mid WR_q$. The resulting admissible word has length $5q\le5u$.
+
+For any positive integer $s$, concatenate $s$ copies of this word. The resulting integer is
+\[
+WR_q\sum_{\ell=0}^{s-1}B^{q\ell},
+\]
+so it remains divisible by $M$ and admissible at every junction. The lengths are unbounded, proving infinitude.
+\end{proof}
+\section*{Consequences}
+The zero indices are precisely $n\equiv62\pmod{125}$, because $125\mid2n+1$ is equivalent to this congruence. The proof employs the classical geometric-sum pigeonhole argument and does not require the bounded modular tests. The 2001 date of the sequence itself should not be confused with the 2023 conjecture date.
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS research archive. The manuscript has not undergone independent peer review or Lean certification. Priority and the current open status before this research have not been independently established.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{oeis} OEIS Foundation Inc., A062887, \url{https://oeis.org/A062887}.
+\end{thebibliography}
+\end{document}
