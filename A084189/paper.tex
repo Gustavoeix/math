@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{Earls's Palindromic Semiprime Conjecture and a Leading-Digit Bound}
+\author{Gustavo Souza Gonçalves}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We establish the conjecture recorded in OEIS A084189 that the minimum digit among the palindromic prime factors of a decimal palindromic semiprime never exceeds $3$. In arbitrary base $b$ we prove a stronger leading-digit bound, with the exceptional cases involving $b+1$ stated explicitly.
+\end{abstract}
+\section*{The conjecture}
+Let $p,q$ be decimal palindromic primes such that their product $pq$ is also a palindrome; repeated factors are allowed. Jason Earls's conjecture of 20 June 2003 in OEIS A084189 \cite{oeis}, with the semiprime definition in A046376 \cite{semiprimes}, states that the minimum of all decimal digits of the two factors is at most $3$.
+\begin{lemma}
+In any integer base $b\ge2$, every even-length palindrome is divisible by $b+1$. Hence an even-length prime palindrome must equal $b+1$.
+\end{lemma}
+\begin{proof}
+Let the length $L$ be even and the digits be $d_i=d_{L-1-i}$. Modulo $b+1$, we have $b\equiv-1$, so the terms in each pair $d_ib^i$ and $d_{L-1-i}b^{L-1-i}$ cancel: their exponents have opposite parity. The conclusion for primes follows immediately.
+\end{proof}
+\section*{A leading-digit inequality in arbitrary base}
+For a positive integer $u$ let $d_b(u)$ denote its leading digit in base $b$.
+\begin{theorem}
+Let $b\ge2$, and let $p,q$ be base-$b$ palindromic primes. Assume that $pq$ is a base-$b$ palindrome and
+\[
+b+1\notin\{p,q,pq\}.
+\]
+Then $d_b(p)d_b(q)<b$.
+\end{theorem}
+\begin{proof}
+By the lemma, the lengths $r,s$ of $p,q$ are odd. Since the only divisors greater than one of $pq$ are $p,q,pq$ (with duplicates removed if $p=q$), the hypotheses imply $b+1\nmid pq$. The lemma shows that the length of $pq$ is odd.
+
+On the other hand, if $d_b(p)d_b(q)\ge b$, then
+\[
+pq\ge d_b(p)d_b(q)b^{r+s-2}\ge b^{r+s-1}.
+\]
+Since $p<b^r$ and $q<b^s$, we also have $pq<b^{r+s}$. Thus $pq$ has exactly $r+s$ digits, an even number. This contradiction proves the inequality.
+\end{proof}
+\section*{The decimal bound and sharpness}
+\begin{theorem}
+The minimum decimal digit among the two palindromic prime factors of a palindromic semiprime is at most $3$.
+\end{theorem}
+\begin{proof}
+If either factor is $11$, the minimum digit is at most $1$. Otherwise $11$ divides neither prime and cannot divide the product. Apply the preceding theorem with $b=10$ to get $d_{10}(p)d_{10}(q)<10$. If both leading digits were at least $4$, their product would be at least $16$. Hence one leading digit, and therefore the minimum of all digits, is at most $3$.
+\end{proof}
+The original bound is sharp: $p=q=3$, with $pq=9$. The leading-digit bound is sharp even for distinct primes: $3\cdot313=939$. The exceptional product condition in the arbitrary-base theorem cannot be dropped in general: in base $3$, $2\cdot2=11_3=b+1$, and the leading digits have product $4\ge3$.
+\section*{Verification and scope}
+The supplied verifier was executed successfully, testing 15164 pairs of palindromic primes up to 20000 in bases $2$ through $20$, including 700 palindromic products. It excludes the 143 exceptional cases as specified in the theorem. The proof is independent of these finite tests. A related result for A084352, reported in the archive as using the same even-length obstruction, is credited in \cite{related}. No priority claim is made.
+
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS 4.1 research archive. No independent peer review or Lean certification has been performed. Literature and attribution statements follow the archive and have not been independently rechecked for priority.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{oeis} OEIS Foundation Inc., A084189, \url{https://oeis.org/A084189}.
+\bibitem{semiprimes} OEIS Foundation Inc., A046376, \url{https://oeis.org/A046376}.
+\bibitem{related} Related result for A084352, LeftToSolve, \url{https://lefttosolve.com/p/oeis-a084352}.
+\end{thebibliography}
+\end{document}

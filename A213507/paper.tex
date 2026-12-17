@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{Antiperiodicity and Nondivisibility of Catalan-Weighted Permutations}
+\author{Gustavo Souza Gonçalves}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We give a direct proof of prime antiperiodicity for the Catalan-weighted permutation sequence in OEIS A213507. An exact finite certificate then establishes the recorded nondivisibility claim for eleven primes and classifies all primes up to $500$ that divide no term. The prime shift is a special case of a stronger congruence already credited to Peter Bala in the sequence record.
+\end{abstract}
+\section*{The problem}
+For $j\ge1$ put $C_j=(j+1)^{-1}\binom{2j}{j}$. Define $a_n$ by
+\[
+\sum_{n\ge0}a_n\frac{x^n}{n!}
+=\exp\left(\sum_{j\ge1} C_j\frac{x^j}{j}\right).
+\]
+The conjecture recorded in A213507 \cite{oeis} states that no term is divisible by any prime in
+\[
+\mathcal P=\{2,5,13,29,31,37,41,43,53,71,97\}.
+\]
+The supplied archive notes that the OEIS record also credits Peter Bala with a stronger shift congruence dated 16 August 2026 \cite{internal}; we do not claim priority for the prime congruence or the resulting resolution.
+\begin{theorem}
+For every prime $p$ and every $n\ge0$,
+\[
+a_{n+p}\equiv-a_n\pmod p.
+\]
+Consequently $p$ divides some term if and only if it divides one among $a_0,\ldots,a_{p-1}$.
+\end{theorem}
+\section*{A prime-cycle action}
+\begin{proof}
+Formal differentiation gives $a_0=1$ and
+\[
+a_n=\sum_{k=1}^n\binom{n-1}{k-1}(k-1)!\,C_k\,a_{n-k}.
+\]
+This proves integrality and counts permutations of $n$ labels with one of $C_k$ colors independently assigned to each cycle of length $k$: choose the other labels on the cycle containing label $1$, order them, color that cycle, and count the remaining permutation.
+
+For prime $p$, conjugate such colored permutations of $p$ labels by the cycle $g=(1\,2\,\cdots\,p)$, transporting colors. Orbits have size $1$ or $p$. A fixed underlying permutation commutes with $g$ and is therefore a power of $g$: its value at $1$ determines its value at every $g^j(1)$. The identity has $p$ singleton cycles and $C_1=1$ gives exactly one coloring. Each of the $p-1$ nonidentity powers is a single $p$-cycle with $C_p$ fixed colorings. Hence
+\[
+a_p\equiv1+(p-1)C_p\pmod p.
+\]
+The coefficient of $x^p$ in $(1+x)^{2p}\equiv(1+x^p)^2\pmod p$ gives $\binom{2p}{p}\equiv2$, and $p+1\equiv1$, so $C_p\equiv2\pmod p$. It follows that $a_p\equiv-1\pmod p$, including $p=2$.
+
+For $k>p$, the factorial $(k-1)!$ in the recurrence vanishes modulo $p$. For $1\le k\le p$, the polynomial $\binom{t}{k-1}$ is well defined modulo $p$ and depends only on $t\bmod p$. Suppose the shift congruence holds for $0\le j<n$. In the recurrence for $a_{n+p}$ keep only $k\le p$. When $k>n$, the coefficient $\binom{n+p-1}{k-1}\equiv\binom{n-1}{k-1}=0$. For the remaining $k\le\min(n,p)$, the induction hypothesis gives $a_{n+p-k}\equiv-a_{n-k}$. Thus the recurrence reduces to $-a_n$ modulo $p$. Induction proves the assertion. Writing $n=qp+r$ with $0\le r<p$ gives $a_n\equiv(-1)^qa_r\pmod p$, establishing the final equivalence.
+\end{proof}
+\section*{An exact finite certificate}
+\begin{theorem}
+No prime in $\mathcal P$ divides any $a_n$.
+\end{theorem}
+\begin{proof}
+The accompanying Python verifier computes the first $p$ residues using the integral recurrence, and checks all of them for nonzero values for each $p\in\mathcal P$. This comprises exactly $\sum_{p\in\mathcal P}p=422$ residues. It independently computes the integers $a_0,\ldots,a_{96}$ and compares their residues with the modular recurrence. The verifier was executed successfully on the supplied archive. Together with the preceding theorem, these finite exact checks imply the conclusion for every index.
+\end{proof}
+\section*{Classification up to 500}
+The same verifier checks all 95 primes up to $500$. The primes in this range dividing no term are
+\[
+\begin{gathered}
+2,5,13,29,31,37,41,43,53,71,97,107,109,137,151,\\
+163,167,179,181,191,197,239,251,263,269,281,293,307,\\
+347,349,353,367,373,379,389,397,409,419,433,443,457,467,491.
+\end{gathered}
+\]
+No assertion is made about infinitely many such primes. The reduction is deductive; the eleven-prime conclusion and the classification up to $500$ use the executable finite certificate.
+
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS 4.1 research archive. No independent peer review or Lean certification has been performed. Literature and attribution statements follow the archive and have not been independently rechecked for priority.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{oeis} OEIS Foundation Inc., A213507, \url{https://oeis.org/A213507}.
+\bibitem{internal} OEIS A213507, internal format, \url{https://oeis.org/A213507/internal}.
+\end{thebibliography}
+\end{document}

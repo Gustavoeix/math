@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{A Counterexample and Exact Repair of Murthy's Concatenation Conjecture}
+\author{Gustavo Souza Gonçalves}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We disprove the literal fixed-width concatenation conjecture recorded in OEIS A082250 by a counterexample valid in both forward and reverse order. An affine representation gives a necessary and sufficient condition for any shift to preserve divisibility, and a complete classification of divisible starting positions. The special case in which the divisor equals the block length remains true.
+\end{abstract}
+\section*{The conjecture and a counterexample}
+Amarnath Murthy's conjecture of 11 April 2003 in OEIS A082250 \cite{oeis} asserts that if a concatenation of $k$ consecutive $r$-digit integers is divisible by $n$, then the concatenation of the next $k$ integers is also divisible by $n$, provided the digit length is unchanged. Both forward and reverse concatenation are included. We interpret $n,k,r$ as independent positive integers, with all $2k$ constituents having $r$ digits.
+\begin{theorem}
+Under this literal quantification the conjecture is false in both orders.
+\end{theorem}
+\begin{proof}
+Take $n=3$, $k=r=2$ and starting integer $10$. The two forward words are $1011$ and $1213$, whereas the reverse words are $1110$ and $1312$. Their residues are
+\[
+\begin{array}{c|cc}
+&\text{first block}&\text{next block}\\\hline
+\text{forward}&1011\equiv0&1213\equiv1\\
+\text{reverse}&1110\equiv0&1312\equiv1
+\end{array}\qquad(\bmod 3).
+\]
+All constituents $10,11,12,13$ have two digits. Thus both implications fail.
+\end{proof}
+\section*{An exact shift criterion}
+Let $B=10^r$ and define
+\[
+S=\sum_{i=0}^{k-1}B^i,\quad
+A_f=\sum_{i=0}^{k-1}iB^{k-1-i},\quad
+A_r=\sum_{i=0}^{k-1}iB^i.
+\]
+\begin{theorem}
+For any valid starting position $x$ the forward and reverse concatenations satisfy $F(x)=Sx+A_f$ and $R(x)=Sx+A_r$. If the starting word is divisible by $n$, then a shift $t$ that preserves the digit width gives another divisible word if and only if
+\[
+n\mid tS\quad\Longleftrightarrow\quad \frac{n}{\gcd(n,S)}\mid t.
+\]
+In particular, the next disjoint block preserves divisibility exactly when $n\mid kS$.
+\end{theorem}
+\begin{proof}
+Expanding each base-$B$ word gives the displayed affine formulas. Subtraction yields $F(x+t)-F(x)=R(x+t)-R(x)=tS$. Conditional on divisibility at $x$, this proves the first equivalence. Dividing $n$ and $S$ by their greatest common divisor proves the second.
+\end{proof}
+If $n=k$, the shift condition is automatic. In particular, the counterexample does not refute the specialization $n=k$ suggested by the surrounding OEIS example. Necessity is conditional on a divisible starting block and a valid shifted block, rather than an assertion about vacuous implications.
+\section*{Classification of starting positions}
+\begin{theorem}
+For either order, let $A$ denote the corresponding constant and $g=\gcd(n,S)$. Integer solutions to $Sx+A\equiv0\pmod n$ exist precisely when $g\mid A$. In that case they form one residue class modulo $n/g$; the valid starting positions are exactly its intersection with
+\[
+10^{r-1}\le x\le10^r-k.
+\]
+\end{theorem}
+\begin{proof}
+Divisibility by $g$ is necessary. If it holds, division gives $(S/g)x\equiv-A/g\pmod{n/g}$. The coefficient is invertible when $n/g>1$; when $n/g=1$ every integer is a solution. The digit bounds ensure that $x$ through $x+k-1$ have exactly $r$ digits. A solvable congruence need not have a representative in this interval.
+\end{proof}
+\section*{Verification and scope}
+The supplied finite verifier was executed successfully and checked both explicit counterexamples and 29920 diagnostic cases. The affine argument establishes the universal criterion independently. The statement is refuted only under the literal independent-divisor interpretation; priority is not claimed.
+
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS 4.1 research archive. No independent peer review or Lean certification has been performed. Literature and attribution statements follow the archive and have not been independently rechecked for priority.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{oeis} OEIS Foundation Inc., A082250, \url{https://oeis.org/A082250}.
+\bibitem{related} OEIS Foundation Inc., A082247, \url{https://oeis.org/A082247}.
+\end{thebibliography}
+\end{document}
