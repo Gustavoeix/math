@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{First Hitting Times of a Quadratic Irrational Sign Sum}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We determine exactly when the partial sums associated with $\sqrt2-1$ first attain each positive integer. The answer alternates between Pell and companion Pell numbers. The proof works by evaluating the sum at the ends of its constant-sign blocks.
+\end{abstract}
+
+\section*{Records and Pell numbers}
+Set $\alpha=\sqrt2-1$, $\beta=1+\sqrt2=1/\alpha$ and
+\[
+S(m)=\sum_{k=1}^m(-1)^{\lfloor k\alpha\rfloor},\qquad
+Q_h+P_h\sqrt2=\beta^h.
+\]
+We address the first-occurrence conjecture in \cite{A084068,A348295}.
+\begin{theorem}
+For $h\ge1$ the least $m$ with $S(m)=h$ is $t_h=Q_h$ for odd $h$ and $t_h=P_h$ for even $h$. In particular $S$ is unbounded above.
+\end{theorem}
+Multiplication by $\beta$ gives $Q_{h+1}=Q_h+2P_h$ and $P_{h+1}=Q_h+P_h$. Thus the first terms are $1,2,7,12,41,70$ and the alternating rules are $t_{2j}=2t_{2j-1}-t_{2j-2}$ and $t_{2j+1}=4t_{2j}-t_{2j-1}$ with $t_0=0$.
+\section*{A shorter copy of the same sum}
+Let $B_j=\lfloor j\beta\rfloor=2j+\lfloor j\alpha\rfloor$. On $B_{j-1}<k\le B_j$ the sign is $(-1)^{j-1}$. Every block has length two plus an extra unit when $\lfloor j\alpha\rfloor$ increases. The $l$th extra unit occurs at $j=\lfloor l\beta\rfloor+1$. Its sign is $(-1)^{\lfloor l\alpha\rfloor}$. Consequently
+\[
+S(B_j)=2(j\bmod 2)+S(\lfloor j\alpha\rfloor).
+\]
+\newpage
+\begin{proof}
+The first two levels occur at 1 and 2. For $h\ge3$, suppose the result holds at $h-2$ and put $m=t_{h-2}$. Choose $j=Q_{h-1}$ for odd $h$ and $j=P_{h-1}$ otherwise. In both cases $j$ is odd since $Q_i$ is odd and $P_i\equiv i\pmod2$. Conjugating $\beta$ to $-\alpha$ gives
+\[
+j\alpha-m=(1+\alpha^2)\alpha^{h-2}
+\begin{cases}1/2&h\text{ odd},\\1/(2\sqrt2)&h\text{ even}.\end{cases}
+\]
+This lies strictly between zero and $\alpha$. Thus $j$ is the first block index for which $\lfloor j\alpha\rfloor=m$. Every earlier peak lies below $h$ by the block identity and the unit steps of $S$. The current block rises strictly to $h$. Its endpoint is $2j+m=t_h$ by the common recurrence $U_i=2U_{i-1}+U_{i-2}$ for $P,Q$.
+\end{proof}
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A084068} OEIS Foundation Inc., A084068, \url{https://oeis.org/A084068}.
+\bibitem{A348295} OEIS Foundation Inc., A348295, \url{https://oeis.org/A348295}.
+
+\end{thebibliography}
+\end{document}

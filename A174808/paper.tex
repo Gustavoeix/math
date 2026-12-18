@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{A Quadratic Substitution in the Large Schröder Series}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+For A174808, the transformation uses the weights $\binom{k}{n-k}$. We derive a recurrence of order 5 from the ordinary generating function. The proof computes the complete polynomial of initial terms, so it also determines the valid starting index.
+\end{abstract}
+\section*{Sequence and conjecture}
+For A174808, the transformation uses the weights $\binom{k}{n-k}$. The sequence begins
+\[
+\quad 1,2,8,34,162,820,4338,23694,132612,\ldots
+\]
+For $S=1+xS+xS^2$, the substitution $F=S(x+x^2)$ follows by expanding $(x+x^2)^k$. Solving the quadratic at this argument gives the expression below.
+We use the generating function in the OEIS entry \cite{A174808} as our starting identity. R. J. Mathar's  recurrence is the statement under study. Write $F(x)=\sum_{n\ge0}a_nx^n$.
+\begin{theorem}
+For every integer $n\ge 5$, the proposed identity is
+\[
+\sum_{j=0}^{5}P_j(n)a_{n-j}=0,
+\]
+where the coefficients in order are
+\begin{align*}
+P_{0}(n)&=n + 1 \\
+P_{1}(n)&=4 - 5 n \\
+P_{2}(n)&=13 - 11 n \\
+P_{3}(n)&=3 - 3 n \\
+P_{4}(n)&=3 n - 12 \\
+P_{5}(n)&=n - 5
+\end{align*}
+\end{theorem}
+\section*{Algebraic form}
+Taking each square root with constant term one and rationalizing the denominator gives
+\[
+F=U+\sum_{i=1}^{1}V_i\sqrt{D_i},\qquad U=- \frac{x^{2} + x - 1}{2 x (x + 1)}.
+\]
+\[
+V_1=- \frac{1}{2 x (x + 1)},\qquad D_1=- 6 x^{2} - 6 x + (x^{2} + x)^{2} + 1.
+\]
+
+Individual summands may have poles at zero. All computations are in the formal Laurent series field, and the sum is a power series.
+\section*{Proof by coefficient extraction}
+\begin{proof}
+Set $\theta=x\,d/dx$ and $\mathcal L=\sum_j x^jP_j(\theta+j)$. Acting on $x^k$, the $j$th summand produces $P_j(k+j)x^{k+j}$. Thus the coefficient of $x^n$ in $\mathcal L F$ is the left side of the theorem for $n\ge 5$.
+
+For a rational function $f$, define
+\[
+T_D(f)=xf'+\frac{xD'}{2D}f,\qquad C_D(f)=\sum_j x^jP_j(T_D+j)f.
+\]
+The product rule gives $\theta(f\sqrt D)=T_D(f)\sqrt D$. Iterating, we obtain $\mathcal L F=C_1(U)+\sum_i\sqrt{D_i}C_{D_i}(V_i)$.
+For this sequence, collecting powers in $C_D=\sum_k B_k T_D^k$ gives
+\[
+B_0=- 6 x^{3} - 9 x^{2} - x + 1.
+\]
+\[
+B_1=x^{5} + 3 x^{4} - 3 x^{3} - 11 x^{2} - 5 x + 1.
+\]
+Substituting the displayed rational functions, multiplying through by the common denominator and collecting powers of $x$ yields
+\[
+C_{D_i}(V_i)=0\quad(1\le i\le 1),\qquad C_1(U)=2 x^{3} + 3 x^{2} + 3 x + 1.
+\]
+The polynomial on the right has no coefficient in degrees at least $5$. This proves the assertion.
+\end{proof}
+
+\section*{Reproduction and scope}
+The accompanying \texttt{verify.py} checks each rational identity exactly with SymPy. It also compares the first coefficients with the sequence. The result derives the recurrence from the stated generating function. An independent derivation of a combinatorial interpretation is not required for this implication.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A174808} OEIS Foundation Inc., A174808, \url{https://oeis.org/A174808}.
+
+\end{thebibliography}
+\end{document}

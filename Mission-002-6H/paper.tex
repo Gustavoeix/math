@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Three Coordination Sequences of the 6H Diamond Network}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+The 6H stacking has one hexagonal class and two orientations of cubic sites. We give the three generating numerators and derive a common recurrence from index fifteen.
+\end{abstract}
+\section*{The stacking problem}
+We study the tetrahedral graph underlying the coordination data in \cite{A403066,A401417,A403291}. Use the cyclic sign word \texttt{+++---}, indexed from zero. Its two changes of sign mark hexagonal layers. 
+\section*{Coordinates and reachability}
+Index bilayers by $k\in\mathbb Z$ and let $s_k=\pm1$ encode the two cyclic directions of the next stacking step. A site is $(k,z,u)$, with $z\in\mathbb Z^2$ and $u=0,1$ for the lower and upper atom. Join the two sites at fixed $(k,z)$ and join each upper atom to the three lower atoms $(k+1,z+s_kt,0)$, where $t\in T=\{0,e_1,e_2\}$. These are triangular layer coordinates. Translating each layer origin absorbs the common offset between consecutive triangles. Reversing the stacking direction negates the triangle.
+
+Let $a_n$ count sites at distance $n$ from $(k,0,u)$. Put $m=\lfloor n/2\rfloor$, $r=n-2m$ and define
+\[
+A=\sum_{i=0}^{m+ru-1}s_{k+i},\qquad
+B=\sum_{i=1}^{m+r(1-u)}s_{k-i}.
+\]
+\begin{theorem}
+For any sign sequence, $a_0=1$ and for $n\ge1$,
+\[
+8a_n=21n^2+16-3r-2(A^2+B^2).
+\]
+\end{theorem}
+\begin{proof}
+Start at a lower atom. Two steps to another lower atom move up one layer by $s_jT$, down one by $-s_{j-1}T$, or stay with displacement $T-T$. Here sums are Minkowski sums of lattice sets. For offset $h$, $|h|\le m$, the points reachable in $2m$ steps consist of the direct crossings to $h$ plus $m-|h|$ copies of $T-T$. Indeed every surplus crossing and its return contribute one such difference, and all surplus pairs can be realized by stays. Thus the section is $pT-qT$, where $t=p+q=2m-|h|$ and $p-q$ is the signed sum along the direct crossings.
+
+For $2m+1$ steps the last edge is vertical or descends from offset $h+1$. For $0\le h\le m$ the descending option pairs with a final upward crossing and is contained in the vertical section. For $-m-1\le h<0$ the descending option contains the vertical one, with an extra copy of $T-T$ when both exist. Hence $t=2m-h$ on the nonnegative side and $t=2m+2-|h|$ on the negative side. The directed sum is unchanged.
+
+A point belongs to $pT-qT$ precisely when its positive coordinates sum to at most $p$ and the absolute values of its negative coordinates sum to at most $q$. Removing two corners of the bounding square gives
+\[
+F(p,q)=(t+1)^2-\frac{p(p+1)+q(q+1)}2
+=\frac{3t^2+6t+4-(p-q)^2}{4}.
+\]
+Backtracking allows padding by two edges. Subtracting the sections for $n-2$ therefore gives the exact sphere. Each shared layer contributes $F(p,q)-F(p-1,q-1)=3t$. For $n=2m$ the outer layers have $t=m,m$, and the shared sum of $t$ is $2m+2\sum_{i=1}^{m-1}(2m-i)$. For $n=2m+1$ the outer values are $m,m+1$ and the shared sum is $\sum_{i=0}^{m-1}(2m-i)+\sum_{i=1}^m(2m+2-i)$. The outer directed sums have squares $A^2,B^2$. Substitution proves the formula, including $n=1$ with empty shared sums. Reversing the layer order and interchanging the two atom types exchanges the two sides, proving the upper-atom case.
+\end{proof}
+
+\section*{Periodic stacking}
+Suppose the sign period has length $p$ and sum $S$. Replacing $n$ by $n+2p$ increases both sums by $S$. Taking the second difference gives
+\[
+a_{n+4p}-2a_{n+2p}+a_n=21p^2-S^2\qquad(n\ge1).
+\]
+Since $A,B=nS/(2p)+O(1)$, the limiting ratio $a_n/n^2$ equals $(21-(S/p)^2)/8$. The special value at zero must be kept separate. When $S=0$, the first difference over $2p$ is linear in $n$, so $(1-x)^2(1-x^{2p})\sum a_nx^n$ has degree at most $2p+2$.
+\newpage
+\section*{Generating numerators}
+For each indicated site we give the coefficients in ascending order of $(1-x)^2(1-x^{12})\sum_{n\ge0}a_nx^n$. The sphere formula determines them by multiplication.
+A403066 at $(k,u)=(0,1)$ has vector\[
+(1,2,5,4,6,4,6,7,6,4,6,4,5,2,1).
+\]
+A401417 at $(k,u)=(1,1)$ has vector\[
+(1,2,5,4,7,5,5,5,5,5,7,4,5,2,1).
+\]
+A403291 at $(k,u)=(1,0)$ has vector\[
+(1,2,5,5,5,5,7,3,7,5,5,5,5,2,1).
+\]
+In particular for $n\ge 15$ the recurrence is\[
+a_n=2a_{n-1}-a_{n-2}+a_{n-12}-2a_{n-13}+a_{n-14}.
+\]
+\section*{Independent enumeration}
+The supplied breadth-first search compares 1,850 shell sizes through radius 36 across five stackings, plus 3,276 checks through radius 12 over all sign words of lengths one through six at two starting orientations.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A403066} OEIS Foundation Inc., A403066, \url{https://oeis.org/A403066}.
+\bibitem{A401417} OEIS Foundation Inc., A401417, \url{https://oeis.org/A401417}.
+\bibitem{A403291} OEIS Foundation Inc., A403291, \url{https://oeis.org/A403291}.
+
+\end{thebibliography}
+\end{document}

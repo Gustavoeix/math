@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Four Horizontal Colors at Even Heights in Motzkin Paths}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+For A257388, four colors are available for horizontal steps at even heights only. We derive a recurrence of order 3 from the ordinary generating function. The proof computes the complete polynomial of initial terms, so it also determines the valid starting index.
+\end{abstract}
+\section*{Sequence and conjecture}
+For A257388, four colors are available for horizontal steps at even heights only. The sequence begins
+\[
+\quad 1,4,17,72,306,1304,5573,23888,102702,\ldots
+\]
+Count paths of length $n$ from height zero back to zero without crossing the axis. The final section specializes to four colors by setting $m=4$.
+We use the generating function in the OEIS entry \cite{A257388} as our starting identity. R. J. Mathar's  recurrence is the statement under study. Write $F(x)=\sum_{n\ge0}a_nx^n$.
+\begin{theorem}
+For every integer $n\ge 3$, the proposed identity is
+\[
+\sum_{j=0}^{3}P_j(n)a_{n-j}=0,
+\]
+where the coefficients in order are
+\begin{align*}
+P_{0}(n)&=n + 2 \\
+P_{1}(n)&=- 8 n - 8 \\
+P_{2}(n)&=12 n + 4 \\
+P_{3}(n)&=16 n - 24
+\end{align*}
+\end{theorem}
+\section*{Algebraic form}
+Taking each square root with constant term one and rationalizing the denominator gives
+\[
+F=U+\sum_{i=1}^{1}V_i\sqrt{D_i},\qquad U=\frac{1}{2 x^{2}}.
+\]
+\[
+V_1=\frac{1}{2 x^{2} (4 x - 1)},\qquad D_1=(1 - 4 x) (- 4 x^{2} - 4 x + 1).
+\]
+
+Individual summands may have poles at zero. All computations are in the formal Laurent series field, and the sum is a power series.
+\section*{Proof by coefficient extraction}
+\begin{proof}
+Set $\theta=x\,d/dx$ and $\mathcal L=\sum_j x^jP_j(\theta+j)$. Acting on $x^k$, the $j$th summand produces $P_j(k+j)x^{k+j}$. Thus the coefficient of $x^n$ in $\mathcal L F$ is the left side of the theorem for $n\ge 3$.
+
+For a rational function $f$, define
+\[
+T_D(f)=xf'+\frac{xD'}{2D}f,\qquad C_D(f)=\sum_j x^jP_j(T_D+j)f.
+\]
+The product rule gives $\theta(f\sqrt D)=T_D(f)\sqrt D$. Iterating, we obtain $\mathcal L F=C_1(U)+\sum_i\sqrt{D_i}C_{D_i}(V_i)$.
+For this sequence, collecting powers in $C_D=\sum_k B_k T_D^k$ gives
+\[
+B_0=24 x^{3} + 28 x^{2} - 16 x + 2.
+\]
+\[
+B_1=16 x^{3} + 12 x^{2} - 8 x + 1.
+\]
+Substituting the displayed rational functions, multiplying through by the common denominator and collecting powers of $x$ yields
+\[
+C_{D_i}(V_i)=0\quad(1\le i\le 1),\qquad C_1(U)=2 - 4 x.
+\]
+The polynomial on the right has no coefficient in degrees at least $3$. This proves the assertion.
+\end{proof}
+
+\section*{Arbitrary numbers of colors}
+Let $m$ count horizontal colors, permitted only at even height. For excursions with even and odd bases the first-return equations are $F=1+mxF+x^2GF$ and $G=1+x^2FG$. Thus $G=(1-mx)F$. Substitution into the quadratic and differentiation as above give, for $n\ge3$,
+\begin{align*}
+0={}&(n+2)a_n-2m(n+1)a_{n-1}\\
+&+((m^2-4)n+4)a_{n-2}+2m(2n-3)a_{n-3}.
+\end{align*}
+The initial polynomial is $2-mx$.
+
+\section*{Reproduction and scope}
+The accompanying \texttt{verify.py} checks each rational identity exactly with SymPy. It also compares the first coefficients with the sequence. The result derives the recurrence from the stated generating function. An independent derivation of a combinatorial interpretation is not required for this implication.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A257388} OEIS Foundation Inc., A257388, \url{https://oeis.org/A257388}.
+
+\end{thebibliography}
+\end{document}

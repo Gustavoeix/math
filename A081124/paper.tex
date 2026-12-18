@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{A Recurrence for the Binomial Transform of Half-Index Factorials}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+Parity separates the two factorial contributions after the binomial transform. We establish the relation proposed by R. J. Mathar in OEIS A081124 for every index from three onward. The proof works with the defining coefficients and accounts for the initial terms.
+\end{abstract}
+\section*{The sequence}
+We use the formula in \cite{A081124} for the sequence\[
+a_n=\sum_{j=0}^n\binom nj\lfloor j/2\rfloor!.
+\]
+\begin{theorem}For $n\ge3$ the following identity holds.\[
+2a_n-4a_{n-1}+(2-n)a_{n-2}+(n-1)a_{n-3}=0.
+\]
+\end{theorem}
+\section*{Proof of the recurrence}
+\begin{proof}Let $b_j=\lfloor j/2\rfloor!$ and let $A,B$ be the corresponding exponential series of $a,b$. The binomial transform gives $A=e^xB$. The proposed relation at index $m+3$ is the coefficient of $x^m/m!$ in
+\[
+2A^{(3)}-(4+x)A''+(x-1)A'+2A.
+\]
+Substitute $e^xB$ and divide by $e^x$. The resulting expression is $2B^{(3)}+(2-x)B''-(3+x)B'-B$. Its coefficient at $m$ is
+\[
+2b_{m+3}+2b_{m+2}-(m+3)b_{m+1}-(m+1)b_m.
+\]
+For $m=2r$ division by $r!$ gives $4(r+1)-(2r+3)-(2r+1)=0$. For $m=2r+1$ the quotient is $2(r+2)(r+1)+2(r+1)-(2r+4)(r+1)-(2r+2)=0$.\end{proof}
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A081124} OEIS Foundation Inc., A081124, \url{https://oeis.org/A081124}.
+
+\end{thebibliography}
+\end{document}

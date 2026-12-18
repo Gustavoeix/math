@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Strict Growth of Kimberling's Reciprocal Floor Series}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+For the slope $\sqrt{11}/2$ we prove that consecutive coefficients of the reciprocal alternating floor series grow by a factor greater than $3/2$. A polynomial of degree ten reduces the infinite convolution estimate to a short rational certificate.
+\end{abstract}
+
+\section*{A quantitative monotonicity statement}
+Let $d_j=(-1)^j\lfloor(j+1)\sqrt{11}/2\rfloor$ and $D(x)=\sum_{j\ge0}d_jx^j$. The series $A=1/D$ defines A288237 \cite{A288237}.
+\begin{theorem}
+For every $n\ge1$, $a_n=[x^n]A>(3/2)a_{n-1}$. In particular the sequence is strictly increasing.
+\end{theorem}
+\begin{proof}
+The first eleven coefficients are $1,3,5,9,17,30,52,91,160,281,493$, which give the assertion through index ten. Truncate $(4-7x)A$ through degree ten to get
+\[
+P=4+5x-x^2+x^3+5x^4+x^5-2x^6+3x^8+4x^9+5x^{10}.
+\]
+Write $PD=4-7x+\sum_{j\ge11}e_jx^j$ and $q=2/3$. Direct finite convolution gives
+\[
+\sum_{j=11}^{32}|e_j|q^{j-1}<9/10.
+\]
+This comparison uses integers only after multiplication by $10\cdot3^{31}$. Since the sum of the absolute coefficients of $P$ is 31, we have $|e_j|\le62(j+1)$ for $j>32$. Hence
+\[
+\sum_{j\ge33}|e_j|q^{j-1}\le62q^{32}(34\cdot3+6)<1/50.
+\]
+For $n>10$ read the coefficient of $x^n$ in $(PD)A=P$. Induction gives $a_{n-j}\le q^{j-1}a_{n-1}$, so
+\[
+4a_n=7a_{n-1}-\sum_{j=11}^n e_ja_{n-j}>(7-9/10-1/50)a_{n-1}>6a_{n-1}.
+\]
+This closes the induction.
+\end{proof}
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A288237} OEIS Foundation Inc., A288237, \url{https://oeis.org/A288237}.
+
+\end{thebibliography}
+\end{document}

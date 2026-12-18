@@ -1,0 +1,18 @@
+X, M, após mdc: 100000000000000000000000 860160 57830
+primos, quantidade, máximo: 5 35512 524160
+primos, quantidade, máximo: 9 31587 524160
+primos, quantidade, máximo: 13 30246 524160
+ramo, quantidade, máximo: 16 28470 415800
+ramo, quantidade, máximo: 56 29619 524160
+ramo, quantidade, máximo: 120 29784 524160
+união: 30230 524160
+últimos dez: [327600, 330120, 332640, 342720, 360360, 390600, 405720, 411840, 415800, 524160]
+X, M, após mdc: 1000000000000000000000000 1290240 83000
+primos, quantidade, máximo: 5 51351 685440
+primos, quantidade, máximo: 9 45326 622440
+primos, quantidade, máximo: 13 43354 622440
+ramo, quantidade, máximo: 16 40688 622440
+ramo, quantidade, máximo: 56 42456 622440
+ramo, quantidade, máximo: 120 42745 622440
+união: 43331 622440
+últimos dez: [526680, 531960, 534240, 554400, 556920, 572880, 582120, 597240, 609840, 622440]

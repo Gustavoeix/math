@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Positive Valleys in Hill-Free Dyck Paths}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+For A119012, the statistic counts valleys strictly above the axis in hill-free Dyck paths. We derive a recurrence of order 2 from the ordinary generating function. The proof computes the complete polynomial of initial terms, so it also determines the valid starting index.
+\end{abstract}
+\section*{Sequence and conjecture}
+For A119012, the statistic counts valleys strictly above the axis in hill-free Dyck paths. The sequence begins
+\[
+\quad 0,0,0,1,5,23,98,405,1644,\ldots
+\]
+The coefficients of the recurrence are cubic in the index. The differential calculation therefore requires three iterations, even though only two preceding terms enter the recurrence.
+We use the generating function in the OEIS entry \cite{A119012} as our starting identity. R. J. Mathar's 2016 recurrence is the statement under study. Write $F(x)=\sum_{n\ge0}a_nx^n$. The published offset is one. We adjoin a zero at index zero.
+\begin{theorem}
+For every integer $n\ge 3$, the proposed identity is
+\[
+\sum_{j=0}^{2}P_j(n)a_{n-j}=0,
+\]
+where the coefficients in order are
+\begin{align*}
+P_{0}(n)&=(n + 2) (2 n - 6) (3 n - 2) \\
+P_{1}(n)&=- 21 n^{3} + 50 n^{2} - 13 n - 4 \\
+P_{2}(n)&=(2 - 2 n) (2 n - 1) (3 n + 1)
+\end{align*}
+\end{theorem}
+\section*{Algebraic form}
+Taking each square root with constant term one and rationalizing the denominator gives
+\[
+F=U+\sum_{i=1}^{1}V_i\sqrt{D_i},\qquad U=\frac{x^{3} + 2 x^{2} + x - 1}{2 x^{2} (x + 2)^{2}}.
+\]
+\[
+V_1=- \frac{x^{3} - 2 x^{2} - 3 x + 1}{2 x^{2} (x + 2)^{2} (4 x - 1)},\qquad D_1=1 - 4 x.
+\]
+
+Individual summands may have poles at zero. All computations are in the formal Laurent series field, and the sum is a power series.
+\section*{Proof by coefficient extraction}
+\begin{proof}
+Set $\theta=x\,d/dx$ and $\mathcal L=\sum_j x^jP_j(\theta+j)$. Acting on $x^k$, the $j$th summand produces $P_j(k+j)x^{k+j}$. Thus the coefficient of $x^n$ in $\mathcal L F$ is the left side of the theorem for $n\ge 2$.
+
+For a rational function $f$, define
+\[
+T_D(f)=xf'+\frac{xD'}{2D}f,\qquad C_D(f)=\sum_j x^jP_j(T_D+j)f.
+\]
+The product rule gives $\theta(f\sqrt D)=T_D(f)\sqrt D$. Iterating, we obtain $\mathcal L F=C_1(U)+\sum_i\sqrt{D_i}C_{D_i}(V_i)$.
+For this sequence, collecting powers in $C_D=\sum_k B_k T_D^k$ gives
+\[
+B_0=- 42 x^{2} + 12 x + 24.
+\]
+\[
+B_1=- 88 x^{2} + 24 x - 32.
+\]
+\[
+B_2=- 58 x^{2} - 13 x - 10.
+\]
+\[
+B_3=- 12 x^{2} - 21 x + 6.
+\]
+Substituting the displayed rational functions, multiplying through by the common denominator and collecting powers of $x$ yields
+\[
+C_{D_i}(V_i)=0\quad(1\le i\le 1),\qquad C_1(U)=0.
+\]
+The polynomial on the right has no coefficient in degrees at least $3$. This proves the assertion.
+\end{proof}
+
+\section*{Reproduction and scope}
+The accompanying \texttt{verify.py} checks each rational identity exactly with SymPy. It also compares the first coefficients with the sequence. The result derives the recurrence from the stated generating function. An independent derivation of a combinatorial interpretation is not required for this implication.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A119012} OEIS Foundation Inc., A119012, \url{https://oeis.org/A119012}.
+
+\end{thebibliography}
+\end{document}

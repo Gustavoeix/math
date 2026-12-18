@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{A Pascal Triangle Sum and a Third-Order Recurrence}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+A binomial ratio and a geometric progression satisfy the same recurrence. We establish the relation proposed by R. J. Mathar in OEIS A085781 for every index from three onward. The proof works with the defining coefficients and accounts for the initial terms.
+\end{abstract}
+\section*{The sequence}
+We use the formula in \cite{A085781} for the sequence\[
+a_n=2\binom{2n+1}{n+1}-2^n.
+\]
+\begin{theorem}For $n\ge3$ the following identity holds.\[
+(n+1)a_n-2(4n+1)a_{n-1}+4(5n-3)a_{n-2}+8(3-2n)a_{n-3}=0.
+\]
+\end{theorem}
+\section*{Proof of the recurrence}
+\begin{proof}By linearity consider $2^n$ and $c_n=\binom{2n+1}{n+1}$ separately. For the first sequence division by $2^n$ gives $(n+1)-(4n+1)+(5n-3)+(3-2n)=0$.
+
+For the second sequence cancellation of factorials gives $(n+1)c_n=(4n+2)c_{n-1}$. The first two terms therefore sum to $-4nc_{n-1}$. Applying the same ratio one step earlier and adding the third term gives
+\[
+-4(4n-2)c_{n-2}+4(5n-3)c_{n-2}=4(n-1)c_{n-2}.
+\]
+The last expression equals $8(2n-3)c_{n-3}$ and cancels the fourth term.\end{proof}
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A085781} OEIS Foundation Inc., A085781, \url{https://oeis.org/A085781}.
+
+\end{thebibliography}
+\end{document}

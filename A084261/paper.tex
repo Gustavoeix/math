@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Factorials at Even Positions in a Binomial Transform}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+A differential equation for the even part of a factorial series gives the recurrence. We establish the relation proposed by R. J. Mathar in OEIS A084261 for every index from three onward. The proof works with the defining coefficients and accounts for the initial terms.
+\end{abstract}
+\section*{The sequence}
+We use the formula in \cite{A084261} for the sequence\[
+a_n=\sum_{0\le k\le n/2}\binom n{2k}k!.
+\]
+\begin{theorem}For $n\ge3$ the following identity holds.\[
+2a_n-4a_{n-1}+(2-n)a_{n-2}+(n-2)a_{n-3}=0.
+\]
+\end{theorem}
+\section*{Proof of the recurrence}
+\begin{proof}The exponential generating function is $A(x)=e^x B(x)$ with
+\[
+B(x)=\sum_{k\ge0}\frac{k!}{(2k)!}x^{2k}.
+\]
+Comparison of the coefficients of $x^{2k}/(2k)!$ gives $2B''=xB'+2B$, since $2(k+1)!=(2k+2)k!$. Both series have vanishing odd coefficients. Substituting $B=e^{-x}A$ gives $2A''-(4+x)A'+xA=0$. Read off the coefficient of $x^{n-2}/(n-2)!$ to obtain the claim.\end{proof}
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A084261} OEIS Foundation Inc., A084261, \url{https://oeis.org/A084261}.
+
+\end{thebibliography}
+\end{document}

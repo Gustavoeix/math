@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Even-Level Peaks in Hill-Free Dyck Paths}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+For A114590, the statistic counts peaks at even heights in hill-free Dyck paths. We derive a recurrence of order 4 from the ordinary generating function. The proof computes the complete polynomial of initial terms, so it also determines the valid starting index.
+\end{abstract}
+\section*{Sequence and conjecture}
+For A114590, the statistic counts peaks at even heights in hill-free Dyck paths. The sequence begins
+\[
+\quad 1,2,8,28,103,382,1432,5408,20546,\ldots
+\]
+The semilength is $n+2$. A hill is a peak at height one. The series below retains the shift in the semilength, which matters for the constant term.
+We use the generating function in the OEIS entry \cite{A114590} as our starting identity. R. J. Mathar's 2012 recurrence is the statement under study. Write $F(x)=\sum_{n\ge0}a_nx^n$.
+\begin{theorem}
+For every integer $n\ge 4$, the proposed identity is
+\[
+\sum_{j=0}^{4}P_j(n)a_{n-j}=0,
+\]
+where the coefficients in order are
+\begin{align*}
+P_{0}(n)&=2 n + 4 \\
+P_{1}(n)&=- 7 n - 9 \\
+P_{2}(n)&=-18 \\
+P_{3}(n)&=38 - 14 n \\
+P_{4}(n)&=12 - 8 n
+\end{align*}
+\end{theorem}
+\section*{Algebraic form}
+Taking each square root with constant term one and rationalizing the denominator gives
+\[
+F=U+\sum_{i=1}^{1}V_i\sqrt{D_i},\qquad U=- \frac{2 x + 1}{2 x^{2} (x + 2)^{2}}.
+\]
+\[
+V_1=- \frac{2 x^{2} + 1}{2 x^{2} (x + 2)^{2} (4 x - 1)},\qquad D_1=1 - 4 x.
+\]
+
+Individual summands may have poles at zero. All computations are in the formal Laurent series field, and the sum is a power series.
+\section*{Proof by coefficient extraction}
+\begin{proof}
+Set $\theta=x\,d/dx$ and $\mathcal L=\sum_j x^jP_j(\theta+j)$. Acting on $x^k$, the $j$th summand produces $P_j(k+j)x^{k+j}$. Thus the coefficient of $x^n$ in $\mathcal L F$ is the left side of the theorem for $n\ge 4$.
+
+For a rational function $f$, define
+\[
+T_D(f)=xf'+\frac{xD'}{2D}f,\qquad C_D(f)=\sum_j x^jP_j(T_D+j)f.
+\]
+The product rule gives $\theta(f\sqrt D)=T_D(f)\sqrt D$. Iterating, we obtain $\mathcal L F=C_1(U)+\sum_i\sqrt{D_i}C_{D_i}(V_i)$.
+For this sequence, collecting powers in $C_D=\sum_k B_k T_D^k$ gives
+\[
+B_0=- 20 x^{4} - 4 x^{3} - 18 x^{2} - 16 x + 4.
+\]
+\[
+B_1=- 8 x^{4} - 14 x^{3} - 7 x + 2.
+\]
+Substituting the displayed rational functions, multiplying through by the common denominator and collecting powers of $x$ yields
+\[
+C_{D_i}(V_i)=0\quad(1\le i\le 1),\qquad C_1(U)=4 - 4 x.
+\]
+The polynomial on the right has no coefficient in degrees at least $4$. This proves the assertion.
+\end{proof}
+
+\section*{Reproduction and scope}
+The accompanying \texttt{verify.py} checks each rational identity exactly with SymPy. It also compares the first coefficients with the sequence. The result derives the recurrence from the stated generating function. An independent derivation of a combinatorial interpretation is not required for this implication.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A114590} OEIS Foundation Inc., A114590, \url{https://oeis.org/A114590}.
+
+\end{thebibliography}
+\end{document}

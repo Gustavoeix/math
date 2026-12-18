@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Divisor Windows, Prime Cofactors and Sparse Tests for the Erd\H{o}s--Selfridge Problem 647}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We study the condition $\tau(n-k)\le k+2$ for every positive shift below $n$. Fourteen forced prime cofactors constrain large candidates. We enumerate the local signatures, compute first survivors of short windows and give finite and asymptotic reductions of the shift set. Further results concern the limits of divisor pairing and the density of survivors. The existence of a solution above 24 remains open in this investigation.
+\end{abstract}
+
+\section*{The problem and the scope of this report}
+Let $\tau$ count positive divisors. Define
+\[
+F(n)=\max_{1\le m<n}(m+\tau(m))-n,\quad
+W_H(n)=\max_{1\le k\le\min(H,n-1)}(\tau(n-k)-k).
+\]
+The question in \cite{problem} asks whether $F(n)\le2$ for some $n>24$. We use the term survivor for an integer satisfying a specified subset of the inequalities. For orientation, a separate computational report \cite{c150} excludes $24<n\le 1.25\cdot10^{22}$. Our window computations address other thresholds and do not extend that bound.
+
+This paper brings together sixteen research stages. Sections on the first nine reconstruct the results from surviving calculations and notes. The accompanying files preserve the later technical arguments in Portuguese, including the estimates not expanded here. The asymptotic arguments are proposals for independent review.
+
+\section*{1--4. Local tests and their limits}
+If $d\mid m$ and $m>d^2$, the divisors $e$ of $d$ and the complementary divisors $m/e$ are disjoint. Hence $\tau(m)\ge2\tau(d)$. For fixed $d$ the earliest positive shift with $d\mid n-k$ is $k_d=1+((n-1)\bmod d)$. For $d^2<n-H$, this divisor certifies a failure in the first $H$ positions exactly when $k_d\le H$ and $2\tau(d)>k_d+2$. This is an equivalence for the certificate, not for arbitrary failures.
+
+The size requirement matters. At $n=26$, $n-1=25$ has three divisors although $d=5$ would suggest four without the strict inequality. In fact $W_1(26)=2$ and the next shift fails.
+
+For $n>360360^2+24$, survival through shift 24 forces
+\[
+D=360360=2^3\,3^2\,5\,7\,11\,13\mid n.
+\]
+Start with $M=1$ and multiply successively by $p=2,2,3,2,3,5,7,11,13$. If $M\mid n$ and $n\equiv rM\bmod pM$ with $1\le r<p$, test $d=\gcd(rM-k,pM)$ for $1\le k\le24$. Each residue has a shift with $2\tau(d)>k+2$, as checked in \texttt{verify.py}. The bound on $n$ makes the pairing valid throughout. This is also the reduction used in \cite{c150}.
+
+\paragraph{A conditional limitation.}
+Fix $H$ and take $M=\operatorname{lcm}(1,\ldots,H)^2\prod_{p\le H}p$. For $H\ge2$ each form $Mt/k-1$ for $1\le k\le H$ is integral and nonconstant. No prime divides their product identically since $t=0$ works modulo every prime. Under Dickson's conjecture infinitely many $t$ give simultaneous primes. Then $\tau(Mt-k)=2\tau(k)\le k+2$ for all these shifts, using the bound $k/2$ on proper divisors. Thus, conditionally, a fixed window cannot exclude every large integer.
+
+\paragraph{Density in a progression.}
+For the set $S$ below and primes $p>24$, a sufficiently large survivor avoids thirteen residues. In a progression $a+bt$, for each such prime not dividing $b$ the same number of residues of $t$ is excluded. Any finite collection gives upper relative density at most $\prod_p(1-13/p)$ by the Chinese remainder theorem. This tends to zero by divergence of the prime harmonic series.
+
+\section*{5--6. Fourteen cofactors and their local signatures}
+Put
+\[
+S=\{1,2,3,4,5,6,8,9,10,12,18,20,24\}.
+\]
+Every $k\in S$ divides $D$ and $4\tau(k)>k+2$. Thus $n\equiv k\bmod p$ is impossible for a prime $p>13$ when $n>(kp)^2+k$. There is one further shift $j$. If $16\mid n$, take $j=16$. Otherwise $n\equiv8\bmod16$. Testing $k=8,24$ leaves only $56,120\bmod128$, as checked in the joint sieve. Take $j$ equal to that residue. Then $n-j$ is divisible by $16,896,1920$ in the three respective branches.
+
+For all sufficiently large survivors write $n-k=d_k b_k$ for $k\in S\cup\{j\}$, with $d_k$ the part supported on primes up to 13. We have $\tau(d_k)\le k+2$, so each exponent is bounded independently of $n$. Thus $b_k>1$ for large $n$ and $2\tau(d_k)\le k+2$. In these fourteen positions only $2,3,5,7$ can divide $d_k$, by reduction modulo $D$. The lower bounds just given imply $4\tau(d_k)>k+2$. Consequently $b_k$ is prime or a prime square.
+
+\begin{center}
+\begin{tabular}{crrr}\toprule
+$j$ & range of $v_2(n-j)$ & signatures & guaranteed divisor of $n-j$\\\midrule
+16 & 4--8 & 100 & 16\\
+56 & 7--13 & 180 & 896\\
+120 & 7--14 & 135 & 1920\\\bottomrule
+\end{tabular}
+\end{center}
+Here are details of the enumeration. For each $p=2,3,5,7$, represent $n$ locally by $-z_p$, so that $d_k=\prod_p p^{v_p(k+z_p)}$. For the binary exponent $a$ in the table take $z_2=2^a-j$. The other representatives are
+\[
+z_3\in\{0,18,72,9,63\},\quad z_5\in\{0,20,15,5\},\quad z_7=0.
+\]
+Add $30$ to the list for 5 in branch 120 and allow $z_7=42$ in branch 56. These are representatives of valuation patterns, not constraints fixing $n$ as an integer. To see coverage, divisibility by 9 fixes valuations at shifts divisible by 3 but not 9. At 9 and 18 at most one valuation exceeds two, and the divisor budget bounds either by four. For 5 the shifts $5,10,20$ can have exponent at most two and at most one exceeds one. Shift 120 shares the residue of 20 modulo 25 and its budget also bounds the exponent by two. The only relevant multiple of 7 is 56 in that branch, with exponent at most two. The binary ranges follow by applying the budget at $j$ with the forced odd factors. For the other even shifts, their differences from $j$ determine the binary exponents. Filtering by $2\tau(d_j)\le j+2$ gives the displayed counts.
+
+The script \texttt{signatures.py} checks all 415 vectors. Whenever $3\tau(d_k)\le k+2$, at least one modulus $q$ among $8,9,5,7,11,13$ admits no $y$ with $d_ky^2+k\equiv0\bmod q$. This rules out every remaining square and proves the fourteen prime conditions.
+
+\paragraph{Realization on finite windows, conditional on Dickson.}
+For a fixed representative extend the definition to
+\[
+d(k)=\prod_{p=2,3,5,7}p^{v_p(k+z_p)}
+\prod_{p>7}p^{v_p(k)},
+\]
+where products run over primes. The finite checker verifies $2\tau(d(k))\le k+2$ through 120. Up to $2^{25}-1$ it bounds the four small-prime contributions simultaneously by their separate maxima and uses $\tau(f)\le2\sqrt f$ on the remaining factor. The three exceptional indices $144,180,720$ are checked separately. For $k\ge2^{25}$ the remaining primes are at least 11, so $\tau(f)\le f^{0.3}$ by $e+1\le2^e\le11^{0.3e}$. Each of the other four factors contributes at most $1+\log_2(2k)$. Hence
+\[
+2\tau(d(k))\le 2k^{0.3}(1+\log_2(2k))^4<k.
+\]
+The last inequality holds at $2^{25}$ and the ratio decreases thereafter.
+
+For $H\ge120$ choose $n=A+Mt$ by the Chinese remainder theorem. For each prime up to $H$ prescribe $A\equiv-z_p$ (zero for $p>7$) to one power beyond the largest valuation used through $H$. Take $M$ the product of those powers. Every $(A-k+Mt)/d(k)$ is then a primitive linear form. Primes up to $H$ divide none of their values, and larger primes have at most $H$ forbidden residues. Dickson's conjecture therefore supplies arbitrarily large simultaneous prime values. This does not give an infinite-window solution.
+
+\section*{7. First survivors and the certification threshold}
+Let $N(H)$ be the least $n>24$ passing the first $H$ tests. The finite search in \texttt{erdos647\_windows.py} gives
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr}\toprule
+$H$ & $N(H)$ & $H$ & $N(H)$\\\midrule
+1&26& 9&629992440\\
+2&48&10&17565886800\\
+3&60&11&165332548080\\
+4&720&12--13&604517614941240\\
+5&58680&14--15&4055435825807520\\
+6&7224840&16--17&5220879216167160\\
+7&9339120&&\\
+8&10780560&&\\\bottomrule
+\end{tabular}
+\end{center}
+The search tests small values directly, then forces divisibility by 2520 through shift six. For $j=1,2,3,4,6,12$ in the tested range, $n/j-1$ is coprime to $j$ because $j^2\mid2520$ except for $j=4,12$. In those two cases $n/j$ is still divisible by every prime of $j$. The budget excludes composite cofactors for $j>1$, and $n-1\equiv3\bmod4$ excludes a square for $j=1$. The program uses necessary prime conditions only when the current record requires those shifts. Fermat tests only reject candidates. The final comparison counts divisors.
+
+Let $D(t)$ here denote the least integer with at least $t$ divisors. A survivor through $H$ with $n\le H+D(H+4)$ is a full solution, because any later failure would require $n-k\ge D(H+4)$ but $k\ge H+1$. The thresholds at $H=12,168,1000$ are respectively $132,277368,245045800$.
+
+\section*{8--9. Sparse lists and simultaneous exclusions}
+For $10^{18}<n\le X$ first check shifts through 120. In the remaining shifts $k$, $\gcd(n-k,D)=\gcd(k,D)$. Enumerate the powers of primes dividing $D$ compatible with this gcd. For other primes, maximizing $\tau$ under the bound $X$ permits exponents in decreasing order on the smallest allowed primes, by exchange. A partial product may be discarded if a smaller one has at least as many divisors and the same remaining options.
+
+A second reduction transfers obstructions from shift $s$ to $k$ if a product $P$ of distinct primes above 13 divides $k-s$. Indeed $P\mid n-k$ would imply $P\mid n-s$. If $b\mid n-s$ is already forced and $(b,P)=1$, the certificate is $2\tau(bP)>s+2$ with $(bP)^2<n-s$. For example $41\cdot43\mid5311-22$ and $22\mid n-22$. Divisibility by both primes at shift 5311 forces at least 32 divisors at shift 22. The joint program branches on which prime is absent from each forbidden product, for products of up to three primes among the thirteen from 17 through 67. The three branches for $j$ are combined by union.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$X$ & $\max_{m\le X}\tau(m)$ & single exclusions & joint exclusions\\\midrule
+$10^{23}$ &860160&30230&27761\\
+$10^{24}$ &1290240&43331&39714\\\bottomrule
+\end{tabular}
+\end{center}
+These are counts of shifts in sufficient lists. They are not searches of every integer through $X$.
+
+\section*{10. An asymptotic sparse list}
+Write $M(X)=\max_{m\le X}\tau(m)$. The proposed reduction in the archived note 010 gives a list independent of the candidate of size
+\[
+O(M(X)(\log X)^{-1/25}),
+\]
+which also implies the earlier weaker saving by $(\log\log X)^{14}$. The key exchange replaces a prime power $q^e$ of $n-k$ by an absent $p^{ea_p}$ with $p^{a_p}\le q$. This increases the divisor count by a factor at least $(a_p+1)/2$. Over many absent primes the losses multiply. If too few large factors are available, the shift is already in the short initial list.
+
+The proof uses $L=\log X$, $y=L^{3/10}$ and independent retention of eligible primes with probabilities $1-2/(a_p+1)$, where $a_p=\lfloor0.9\log L/\log p\rfloor$. A prime greater than the window length can hit at most one offset. Replacing that choice by independent indicators increases the probability of avoiding all excessive counts, by $1-ju\le(1-u)^j$ for $j$ critical positions. A weighted count of small divisors on dyadic blocks yields a saving exponent approaching $13(\log2)e^{-2/3}/100>1/25$. The full error estimates and construction of the list are in note 010.
+
+\section*{11. A limitation of divisor pairing}
+The integer $107002055160$ has $n-1=22643\cdot4725613$. Its first positive divisor parameter that certifies any violation by the pairing test is 14918, at shift two. The code in note 011 checks all smaller parameters and all 2990 initial prime supports with nonincreasing positive exponents below $n$, including the empty support. This covers the highly composite numbers, since exchanging a larger prime with a missing smaller one or exchanging inverted exponents would reduce the integer without reducing its divisor count.
+
+Note 011 also gives a proposed infinite construction defeating both small parameters and initial prime supports of arbitrary size. The method builds a multiple of a large least common multiple and forces a large prime into $n-1$.
+
+\section*{12. Dynamics of the divisor excess}
+Adding the new endpoint of the maximum gives
+\[
+F(n+1)=\max(F(n)-1,\tau(n)-1).
+\]
+For $n>24$ with $F(n)\le2$, $n-1$ is prime or a prime square. In the square case $8\mid n-2$ and $n-2>8$ has at least five divisors, a contradiction. The even integer $n-2>4$ has at least four divisors, so $F(n-1)=3$. Conversely any prime $p>23$ with $F(p)=3$ gives $F(p+1)=2$.
+
+For large solutions, $6\mid n-6$ gives $\tau(n-6)\ge8$. The same witness and the recurrence imply $F(n-j)=2+j$ for $0\le j\le5$. Divisibility by 360360 yields $F(n+1)\ge383$. Two implementations with different moduli and block sizes gave the finite bounds
+\[
+F(n)\ge5\ (121\le n\le10^{15}),\qquad
+F(n)\ge7\ (1079\le n\le10^{13}).
+\]
+There were 32 indices from 2 with excess at most four in the first search and 84 with excess at most six in the second. The two programs share the pairing lemma. See the archived instructions for exact command lines.
+
+\section*{13--14. Smooth divisors and prime predecessors}
+Let $S_z(m)$ be the largest divisor supported on primes at most $z$. Note 013 proposes infinitely many $n$ with $\tau(n-1)\ge4$ but
+\[
+2\tau(S_z(n-k))\le k+2\quad(1\le k<n),\qquad
+z=\exp((\log n)^{1/4}/4).
+\]
+The argument truncates a sieve by Bonferroni inequalities and bounds the contribution of large smooth divisors by a weighted Euler product. For very large shifts it groups prime factors into blocks and uses a fixed high moment.
+
+Note 014 imposes primality of $n-1$ at a smaller scale. With $L=\log\log n$ it proposes the same smooth test for $z=\exp(L^{1/4})$, together with $D\mid n$ and $\tau(n-2)\ge2^{L^{3/4}}$. To produce such examples, prescribe $n\equiv0$ modulo a power of a least common multiple and $n\equiv2$ modulo many primes just above the smoothness bound. The class for $n-1$ is reduced. Siegel--Walfisz controls the small moduli, and Brun--Titchmarsh gives upper bounds for the larger ones. Neither construction supplies a solution. In a genuine large solution $(n-2)/2$ would itself have to be prime.
+
+\section*{15. Density in translated intervals}
+For fixed $0<a<\log2<b<1$ put $L=\log X$. The proposed uniform estimate of note 015 bounds the number of integers in any interval of $X$ consecutive integers above $L^b$ satisfying $\tau(n-k)\le2k$ throughout $L^a\le k\le L^b$ by
+\[
+X\exp(-c\sqrt{L/\log L}).
+\]
+The estimate concerns the full interval, including any candidates satisfying extra primality conditions. It does not estimate a conditional probability among prime pairs.
+
+The proof fixes residues at small primes. In a model with independent residues at larger primes, an exponentially tilted count of distinct factors gives many expected violations. Their indicators on distinct shifts are negatively associated because a prime hits at most one position. A second truncation transfers the required intersection sums to actual intervals by the Chinese remainder theorem. Note 015 details both truncations. Related density bounds are reported by Yu \cite{yu}. No claim of an improvement over that work is made.
+
+\section*{16. Distances and progressions}
+For $p=17$ the residues outside $S\bmod17$ are $0,11,13,14,15,16$. Their pairwise differences omit precisely $7,8,9,10$ modulo 17. Hence none of these four classes can be the difference between two large solutions.
+
+More generally, consider $r\ge11$ solutions $n,n+d,\ldots,n+(r-1)d$ with $d>0$, $n>360360^2+24$ and $n>(24(r+12))^2+24$. Then
+\[
+360360\prod_{\substack{17\le p\le r+12\\p\ \mathrm{prime}}}p\mid d.
+\]
+If $p\nmid d$, the first $\min(r,p)$ terms are distinct modulo $p$. Above 23 there are only $p-13$ available classes. For $17,19,23$ there are respectively $6,8,11$. At $p=23,r=11$ the eleven classes would have to form a progression. The finite checker excludes all starts and nonzero steps.
+
+\section*{What remains}
+A fixed finite sieve, a small upper density and restrictions on pairwise differences are compatible with isolated solutions. The work reported here does not decide whether such a solution exists. The accompanying research notes distinguish conditional arguments, finite calculations and proposed asymptotic estimates.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Model reported by the author: Astra 6.3. No independent peer review or Lean certification is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{problem} Erd\H{o}s Problems, Problem 647, \url{https://www.erdosproblems.com/647}.
+\bibitem{c150} juanruizhortal, finite exclusion for Problem 647, Cairn Commons C-150, \url{https://cairn-commons.com/claims/C-150}.
+\bibitem{yu} Yi Yu, Lower- and upper-tail bounds for the divisor window in Erd\H{o}s Problem 647, preprint, \url{https://doi.org/10.5281/zenodo.24765928}.
+\end{thebibliography}
+\end{document}
