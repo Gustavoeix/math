@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{A Stieltjes Continued Fraction for A365794}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+The exponential generating function for A365794 is the moment-generating function of twice a negative-binomial random variable. The Meixner recurrence gives the Jacobi parameters of the moment sequence and proves Peter Bala's proposed Stieltjes continued fraction.
+\end{abstract}
+\section*{Moments and the proposed fraction}
+Define $a_n$ by
+\[
+\sum_{n\ge0}a_n\frac{t^n}{n!}=(3-2e^{2t})^{-3/4}.
+\]
+Bala's comment of 23 October 2025 in A365794 \cite{seq} proposes the following identity for the ordinary generating function.
+\begin{theorem}
+In the ring of formal power series,
+\[
+\sum_{n\ge0}a_nx^n
+=\cfrac{1}{1-\cfrac{3x}{1-\cfrac{6x}{1-\cfrac{7x}{1-\cfrac{12x}{1-\cdots}}}}},
+\qquad \alpha_{2j-1}=4j-1,\quad \alpha_{2j}=6j\quad(j\ge1),
+\]
+where $\alpha_jx$ is the $j$th partial numerator.
+\end{theorem}
+\begin{proof}
+For $\beta=3/4$ and $c=2/3$, let $Y$ take each value $m\ge0$ with probability
+\[
+(1-c)^\beta\frac{(\beta)_m c^m}{m!},\qquad
+(\beta)_m=\prod_{i=0}^{m-1}(\beta+i).
+\]
+The binomial series normalizes these probabilities and gives
+\[
+\mathbb E[e^{t(2Y)}]
+=\left(\frac{1-c}{1-ce^{2t}}\right)^\beta
+=(3-2e^{2t})^{-3/4}.
+\]
+The identity holds analytically near zero, so $a_n=\mathbb E[(2Y)^n]$ for all $n$.
+
+The monic orthogonal polynomials $P_n$ for $Y$ are the monic Meixner polynomials \cite{dlmforth}. Write $yP_n=P_{n+1}+b_nP_n+\lambda_nP_{n-1}$, with $P_0=1$ and the last term omitted at $n=0$. In the standard Meixner normalization the coefficients of $M_{n+1}$ and $M_{n-1}$ in $yM_n$ are respectively $c(n+\beta)/(c-1)$ and $n/(c-1)$ \cite{dlmfrec}. Monic normalization multiplies the latter by the preceding upper coefficient and preserves the middle coefficient. It gives
+\[
+b_n=\frac{\beta c+n(1+c)}{1-c},\qquad
+\lambda_n=\frac{c\,n(n+\beta-1)}{(1-c)^2}\quad(n\ge1).
+\]
+Replacing $Y$ by $2Y$ uses $2^nP_n(y/2)$ as the monic polynomials, scaling these coefficients by $2$ and $4$ respectively. The new coefficients are $B_n=3+10n$ for $n\ge0$ and $\Lambda_n=6n(4n-1)$ for $n\ge1$.
+
+In the recurrence for the scaled polynomials, the coefficient of $P_0=1$ in the expansion of $y^n$ is the $n$th moment by orthogonality. Iterating the recurrence expresses that coefficient as the sum of the weights of paths of $n$ steps on the nonnegative heights, starting and ending at zero. The allowed steps are up with weight $1$, horizontal at height $j$ with weight $B_j$, and down from height $j$ with weight $\Lambda_j$.
+
+A Stieltjes fraction counts paths with only up and down steps, weighting each up step by $1$, each down step from height $j$ by $\alpha_j$, and each up-down pair by $x$. The fraction follows from the first-return decomposition. Grouping the steps in consecutive pairs and halving the heights at pair boundaries recovers the preceding path type. The up-up weight is $1$, and the down-down weight from height $j$ is $\alpha_{2j}\alpha_{2j-1}$. Horizontal steps arise from up-down or down-up, with combined weight $\alpha_{2j+1}+\alpha_{2j}$ for $j\ge1$ and $\alpha_1$ at zero. The proposed $\alpha$ give exactly $B_j$ and $\Lambda_j$, proving equality of every formal coefficient.
+\end{proof}
+\section*{Scope}
+The proof uses classical orthogonal-polynomial theory. The supplied arithmetic regression compares moment and path coefficients through degree eight; it is only a finite check. The separate conjecture in A365794 about modular periodicity is not part of the result.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1; Astra 6.2 High. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{seq} OEIS Foundation Inc., A365794, including Peter Bala's comment of 23 October 2025, \url{https://oeis.org/A365794}.
+\bibitem{dlmforth} NIST Digital Library of Mathematical Functions, Section 18.19, Table 18.19.1, \url{https://dlmf.nist.gov/18.19}.
+\bibitem{dlmfrec} NIST Digital Library of Mathematical Functions, Section 18.22, Table 18.22.1, \url{https://dlmf.nist.gov/18.22}.
+\end{thebibliography}
+\end{document}

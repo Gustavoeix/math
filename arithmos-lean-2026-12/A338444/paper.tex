@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{The Two-Run Greedy Sequence Lists All Squarefree Numbers}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+An invariant for blocks of four reduces the squarefree sequence A338444 to a greedy rule on odd terms. The odd subsequence contains every odd prime and then every odd squarefree integer, proving that the full sequence is a permutation of the positive squarefree integers.
+\end{abstract}
+\section*{The greedy rule}
+Consider the lexicographically earliest infinite sequence of distinct squarefree positive integers in which every maximal run of consecutive multiples of any prime has length two \cite{runs}. If a prime divides just the last term at the end of a prefix, it must divide the next term. If it divides the last two terms, it must not divide the next term. These are the only constraints from the preceding positions. We show that the least choices satisfying them can always be continued infinitely.
+
+\begin{theorem}
+Every positive squarefree integer occurs exactly once in A338444.
+\end{theorem}
+\begin{proof}
+The smallest initial choices are $(1,2,6,3)$. After $1,2$, an unused even squarefree number is required, so the next term is $6$. After $6$ one must drop $2$ and repeat $3$, giving $3$. The argument below supplies an infinite continuation.
+
+At a block boundary assume that the last term $b$ is odd, that each prime divisor of $b$ divides both of the last two terms, and that an odd squarefree number $s$ has been used if and only if $2s$ has been used. This holds for the initial block. The next term must be coprime to $b$. For an even candidate $2s$, the smaller odd number $s$ is unused and also coprime to $b$. Thus the least choice is the least unused odd squarefree $c$ coprime to $b$. At the next step every prime divisor of $c$ is required and none is forbidden. Since $c$ is already used and $2c$ is unused, the smallest admissible multiple is $2c$.
+
+After $2c$, the prime $2$ is required and every factor of $c$ is forbidden. The least choice is $2e$ where $e$ is the least unused odd squarefree number coprime to $c$. The final step forbids $2$ and requires the prime divisors of $e$, so the least choice is the still unused $e$. The block $(c,2c,2e,e)$ restores the boundary properties. The choices of $c$ and $e$ always exist because any prefix is finite and there are infinitely many odd primes. The least local choices therefore define the lexicographically earliest infinite sequence.
+
+From its initial terms $1,3$, the odd subsequence chooses the least unused odd squarefree number coprime to the preceding odd term. Suppose an odd prime $q$ is omitted. Only finitely many choices can be smaller than $q$. Subsequently every predecessor of a new odd choice must be divisible by $q$, since otherwise $q$ would have been an available smaller choice. This contradicts the coprimality of two consecutive predecessors. Thus all odd primes occur.
+
+Suppose an odd squarefree $m$ is omitted. The same least-choice argument forces every sufficiently late predecessor to share a prime factor with $m$. Only finitely many primes divide $m$, but infinitely many odd primes occur as odd terms and hence as predecessors. This is a contradiction. Hence every odd squarefree number occurs, and the block property gives its double. All terms are distinct by construction.
+\end{proof}
+\section*{Attribution}
+Michael De Vlieger recorded the parity pattern, doubling relations and coprimality across blocks in the OEIS entry on 19 June 2026. The argument above derives these properties and uses them to prove eventual occurrence of all squarefree numbers.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1; Astra 6.2 High. Priority has not been established.
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{runs} OEIS Foundation Inc., A338444, \url{https://oeis.org/A338444}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Four Digit Transitions in the Greedy Alternating Sequence A165300}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+We prove Layman's four digit transitions in OEIS A165300 by tracking the smallest unused length for each possible initial digit.
+\end{abstract}
+
+\section*{The greedy rule}
+Start with the digit stream \(121212\ldots\). At each step take the smallest positive integer not previously taken whose decimal word can be read next from that stream \cite{A165300}. Write \(W_s(\ell)\) for the integer represented by the alternating word of length \(\ell\ge1\) that starts with \(s\in\{1,2\}\). For a given required first digit there is only one candidate of each length, and its numerical value strictly increases with length.
+
+\begin{theorem}
+The sequence begins with \(a(1)=1\) and \(a(2)=2\). For every \(k\ge1\),
+\[
+\bigl(a(4k-1),a(4k),a(4k+1),a(4k+2)\bigr)
+=\bigl(W_1(2k),W_1(2k+1),W_2(2k),W_2(2k+1)\bigr).
+\]
+Consequently the four successive transitions are to append \(1\), delete the leading \(1\), append \(2\), and prepend \(1\), respectively. The last rule also applies from \(a(2)\) to \(a(3)\).
+\end{theorem}
+\begin{proof}
+The first step selects \(1\). The next required starting digit is \(2\), so the second step selects \(2\). At that point the smallest unused length for either starting digit is \(2\), and the required digit is again \(1\).
+
+Suppose both smallest unused lengths are \(2k\) and the required digit is \(1\). Reading an even length leaves the same digit required next; reading an odd length switches it. The greedy choices therefore give \(W_1(2k)\), then \(W_1(2k+1)\), followed by \(W_2(2k)\) and \(W_2(2k+1)\). This exhausts exactly the next two lengths for each starting digit and returns to required digit \(1\), proving the block structure by induction.
+
+The first and third transitions in a block append the indicated digit to an alternating word of even length. The second removes the leading digit from \(W_1(2k+1)\), giving \(W_2(2k)\). The transition into the next block prepends \(1\) to \(W_2(2k+1)\). The same operation sends \(2\) to \(12=a(3)\).
+\end{proof}
+
+\section*{Attribution}
+Lava already recorded a formula for the sequence in the OEIS entry \cite{A165300}. The argument here gives a direct derivation from the greedy rule of the four digit operations recorded by Layman.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0. The original batch records Astra 6.2 High. No independent peer review or priority claim is made.
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{A165300} OEIS Foundation Inc., A165300, with contributions by John W. Layman and Lava (2009), \url{https://oeis.org/A165300}.
+\end{thebibliography}
+\end{document}
+

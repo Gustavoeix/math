@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{A Fermat Pseudoprime Criterion for Mersenne Primality}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+We prove Thomas Ordowski's implication in OEIS A090086: if the least Fermat pseudoprime to base \(2^p\) is \(p^2\), for a prime \(p\), then \(2^p-1\) is prime. A single pseudoprime works for every exponent and reduces the proof to seven primes.
+\end{abstract}
+
+\section*{The least pseudoprime}
+For an integer \(b\ge2\), let \(a(b)\) be the least composite integer \(n\) such that \(b^{n-1}\equiv1\pmod n\). In this convention \(n\) need not exceed \(b\). Ordowski stated the implication below in the entry for A090086 on 10 August 2018 \cite{A090086}.
+
+\begin{theorem}
+For every prime \(p\),
+\[
+a(2^p)=p^2 \quad\Longrightarrow\quad 2^p-1\text{ is prime}.
+\]
+\end{theorem}
+\begin{proof}
+Since \(341=11\cdot31\) and \(2^{10}=1024=3\cdot341+1\),
+\[
+(2^p)^{340}=(2^{10})^{34p}\equiv1\pmod{341}.
+\]
+Thus \(a(2^p)\le341\), and \(p\ge19\) is excluded by \(p^2\ge361\).
+
+The remaining primes are \(2,3,5,7,11,13,17\). When \(p\) is odd, any prime divisor \(q\) of \(2^p-1\) has \(\operatorname{ord}_q(2)=p\), because the order divides \(p\) and cannot be one. In particular \(q\equiv1\pmod{2p}\). For \(p=3,5,7\) no such divisor lies below the square root of \(2^p-1\); the case \(p=2\) gives \(3\). For \(p=13,17\) the possible prime divisors up to the square root and their remainders are
+\[
+\begin{array}{ccll}
+p & 2^p-1 & q & (2^p-1)\bmod q\\ \hline
+13 & 8191   & 53,\ 79 & 29,\ 54\\
+17 & 131071 & 103,\ 137,\ 239,\ 307 & 55,\ 99,\ 99,\ 289 .
+\end{array}
+\]
+The short lists are obtained by testing numbers of the form \(2pj+1\) for primality by trial division. The nonzero remainders prove primality in both rows.
+
+The exceptional exponent \(p=11\) gives \(2^{11}-1=23\cdot89\). However, \(2^{11}\equiv1\pmod{23}\) and \(2^{11}\equiv-1\pmod3\). Because \(68\) is even, \(69=3\cdot23\) is a Fermat pseudoprime to base \(2^{11}\). Hence \(a(2^{11})\le69<121\), ruling out the antecedent in this case.
+\end{proof}
+
+\section*{Scope and verification}
+The proof supplies the finite arithmetic needed after the uniform bound. It does not address the separate comparison with A007535 \cite{A007535}, where the least pseudoprime is required to exceed the base.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0. The original batch records Astra 6.2 High. No independent peer review or priority claim is made.
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{A090086} OEIS Foundation Inc., A090086, with a comment of Thomas Ordowski (2018), \url{https://oeis.org/A090086}.
+\bibitem{A007535} OEIS Foundation Inc., A007535, \url{https://oeis.org/A007535}.
+\end{thebibliography}
+\end{document}
+

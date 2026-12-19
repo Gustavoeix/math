@@ -1,0 +1,4 @@
+'A377113.closedCycle' does not depend on any axioms
+'A377113.finiteNonzero' does not depend on any axioms
+'A377113.not_dvd' depends on axioms: [propext, Quot.sound]
+'A377113.noDivisibleRationalCoefficient' depends on axioms: [propext, Quot.sound]

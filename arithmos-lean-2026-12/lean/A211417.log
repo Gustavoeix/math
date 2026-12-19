@@ -1,0 +1,4 @@
+'A211417.summed_layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A211417.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A211417.article_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A211417.numerator_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

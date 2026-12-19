@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Four Is the Maximum Length of a Prime Rotate-and-Add Chain}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+A parity constraint on the central digit rules out five successive prime-preserving rotate-and-add operations. A published four-step chain shows that the bound is sharp.
+\end{abstract}
+\section*{The operation}
+Split a decimal expansion into two blocks of equal length, with one central digit left in place when the total length is odd. Exchange the two blocks, respecting their widths before dropping any leading zeroes, and add the resulting integer to the original one. This is the operation in A086002 \cite{rot}; the five-step question appears in A086004 \cite{target}.
+\begin{theorem}
+There is no chain of six primes $p_0,\ldots,p_5$ in which each $p_{i+1}$ results from rotate-and-add applied to $p_i$. A chain of five primes exists.
+\end{theorem}
+\begin{proof}
+On an even length $2m$, write the integer as $Ad+C$, where $d=10^m$, $A>0$ and $0\le C<d$. Its sum with the rotation is $(d+1)(A+C)$. For prime input $A+C\ne1$, since that would give the nonprime input $d$. A one-digit prime is sent to twice itself and also fails.
+
+Suppose a six-prime chain exists. The first five inputs have odd length at least three by the preceding paragraph. Each step preserves the length or increases it by one, so $p_0,\ldots,p_4$ have the same length $2m+1$. Write $p_i=10d A_i+dB_i+C_i$ with $d=10^m$ and $B_i$ the central digit. The output is
+\[
+S_i=(10d+1)u_i+2dB_i,\qquad u_i=A_i+C_i.
+\]
+For $0\le i\le3$ the length stays $2m+1$, forcing $u_i<d$. Its new blocks and central digit are
+\[
+A_{i+1}=u_i+\lfloor B_i/5\rfloor,\qquad
+B_{i+1}=2B_i\bmod 10,\qquad C_{i+1}=u_i.
+\]
+Since $p_{i+2}=S_{i+1}>2$ is prime, it is odd. From the formula for $S_{i+1}$ this is equivalent to $A_{i+1}+C_{i+1}$ being odd, so $\lfloor B_i/5\rfloor=1$. Thus $B_i\ge5$ for $i=0,1,2,3$, and the digit rule gives $B_{i+1}=2B_i-10$. Starting at $B_0\le9$ yields $B_1\le8$, $B_2\le6$, $B_3\le2$, a contradiction.
+
+A published sharpness example \cite{four}, rechecked by rotation and trial division through the corresponding square roots, is
+\[
+\begin{split}
+10010905789 &\longrightarrow 15800815799\longrightarrow31600631599\\
+            &\longrightarrow63200263199\longrightarrow126399526399 .
+\end{split}
+\]
+\end{proof}
+\section*{Earlier bounds}
+Chai Wah Wu's 2015 comment in A261458 already ruled out six operations by leading-digit growth and supplied the four-operation example. The central-digit argument above addresses the distinct five-operation threshold in Chuck Seggelin's A086004.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Manuscript drafting: Astra 6.2 High. Priority is not claimed.
+\small
+\begin{thebibliography}{9}
+\bibitem{rot} OEIS Foundation Inc., A086002, \url{https://oeis.org/A086002}.
+\bibitem{target} OEIS Foundation Inc., A086004, \url{https://oeis.org/A086004}.
+\bibitem{four} OEIS Foundation Inc., A261458, \url{https://oeis.org/A261458}.
+\end{thebibliography}
+\end{document}

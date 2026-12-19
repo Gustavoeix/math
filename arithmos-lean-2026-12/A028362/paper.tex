@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{The Stieltjes Fraction of A028362 in Two Indexings}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+We prove Peter Bala's proposed Stieltjes fraction for the original series of A028362. Adjoining the present zeroth term changes the fraction, and a rank-one correction to the Hankel determinants gives the new coefficients.
+\end{abstract}
+\section*{The two series}
+The current OEIS entry has $a(0)=1$ and $a(n)=\prod_{j=1}^{n-1}(1+2^j)$ for $n\ge1$ \cite{oeis}. Bala's 2023 fraction starts with coefficient $3$ at $x$, so it pertains to the original moment sequence $m_n=a(n+1)$, not to the current series with coefficient $a(1)=1$ at $x$. By the Stieltjes fraction with coefficients $\alpha_i$ we mean the formal series
+\[
+\cfrac{1}{1-\cfrac{\alpha_1 x}{1-\cfrac{\alpha_2 x}{1-\cdots}}}.
+\]
+\begin{theorem}
+For $\sum_{n\ge0}a(n+1)x^n$, the coefficients are
+\[
+\alpha_{2n-1}=2^{n-1}(1+2^n),\qquad \alpha_{2n}=2^n(2^n-1),\quad n\ge1.
+\]
+For $\sum_{n\ge0}a(n)x^n$, put $R_0=1$ and
+\[
+R_n=1+\prod_{j=1}^{n-1}\frac{2^j+1}{2^j-1}\qquad(n\ge1).
+\]
+Its coefficients are
+\[
+\widetilde\alpha_{2n-1}=2^{n-1}(1+2^{n-1})\frac{R_{n-1}}{R_n},\qquad
+\widetilde\alpha_{2n}=2^{n-1}(2^n-1)\frac{R_{n+1}}{R_n}.
+\]
+\end{theorem}
+\begin{proof}
+Take auxiliary moments $m_i=\prod_{r=0}^{i-1}(A+Bq^r)$, with $A,B>0$, $q>1$. Write $D_n=\det(m_{i+j})_{0\le i,j<n}$ and $E_n=\det(m_{i+j+1})_{0\le i,j<n}$, with both empty determinants equal to $1$. After factoring $m_i$ from row $i$ of $D_n$, column $j$ is the evaluation at $q^i$ of $\prod_{r=0}^{j-1}(A+Bq^r X)$, of degree $j$ and leading coefficient $B^j q^{j(j-1)/2}$. The determinant is the product of these leading coefficients times the Vandermonde and the row factors. For $E_n$ the evaluation points become $q^{i+1}$ and the row factors become $m_{i+1}$. Consequently,
+\[
+\frac{E_n}{D_n}=q^{n(n-1)/2}m_n,\qquad
+\frac{D_{n+1}}{D_n}=m_n B^n q^{n(n-1)}
+                  \prod_{j=1}^n(q^j-1).
+\]
+The Stieltjes determinant formulas \cite[Corollary 3.1]{cigler} are
+\[
+\alpha_{2n-1}=\frac{E_nD_{n-1}}{D_nE_{n-1}},\qquad
+\alpha_{2n}=\frac{D_{n+1}E_{n-1}}{D_nE_n}.
+\]
+The two quotients are $q^{n-1}(A+Bq^{n-1})$ and $Bq^{n-1}(q^n-1)$, giving Bala's fraction at $(A,B,q)=(1,2,2)$.
+
+Now set $(A,B,q)=(1,1,2)$ and denote the resulting auxiliary moments by $M_i$. The current moments are $(M_i+\mathbf 1_{i=0})/2$. Thus $\widetilde E_n=2^{-n}E_n$. For $n\ge1$, the change of the $(0,0)$ entry in the unscaled $D_n$ adds its cofactor $F_{n-1}=\det(M_{i+j+2})_{0\le i,j<n-1}$. The same Vandermonde evaluation, shifting all points by $q^2$ and removing the last degree, gives
+\[
+\frac{F_{n-1}}{D_n}
+=\frac{M_n/M_1}{\prod_{j=1}^{n-1}(2^j-1)}
+=\prod_{j=1}^{n-1}\frac{2^j+1}{2^j-1}.
+\]
+Hence $\widetilde D_n=2^{-n}D_nR_n$, also for $n=0$ by convention. All determinants used in denominators are nonzero, and their substitution proves the two current-index formulas.
+\end{proof}
+\section*{Scope}
+The original-index relation is also connected with the classical Heine continued fraction \cite[Chapter 11, equation (11.1)]{berndt}. The proof here separates the two index conventions and uses the change of the zeroth coefficient explicitly.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Manuscript drafting: Astra 6.2 High. Priority is not claimed.
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., A028362, \url{https://oeis.org/A028362}.
+\bibitem{cigler} J. Cigler, \emph{A special class of Hankel determinants}, preprint, \url{https://homepage.univie.ac.at/johann.cigler/preprints/CF-Hankel.pdf}.
+\bibitem{berndt} B. C. Berndt, \emph{Ramanujan's Notebooks, Part III}, Springer, 1991.
+\end{thebibliography}
+\end{document}

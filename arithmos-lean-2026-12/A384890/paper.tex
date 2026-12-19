@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{The Only Plateau Lengths in the Binary Anti-Run Sequence}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+The maximal constant runs of OEIS A384890 have lengths \(1,2,3\), and all three lengths occur. The proof tracks the count of adjacent \(11\) pairs within each block of four consecutive integers and across the boundaries of these blocks.
+\end{abstract}
+\section*{Binary anti-runs}
+For a nonnegative integer \(n\), read the indices of its nonzero binary digits in increasing order. A maximal anti-run continues across a gap larger than \(1\), and ends at a gap equal to \(1\) or at the end of the list. Let \(a(n)\) be the number of these maximal anti-runs \cite{A384890}. For \(n>0\), the list begins one anti-run; every adjacency of two \(1\)-digits starts one more. Thus
+\[
+a(0)=0,\qquad a(n)=1+g(n)\quad(n>0),
+\]
+where \(g(n)\) counts adjacent \(11\) pairs in the base-two expansion, counting overlaps.
+
+\begin{theorem}
+The lengths of the maximal constant runs of \(a(n)\) are exactly \(1,2,3\).
+\end{theorem}
+\begin{proof}
+For \(m\geq0\), let \(\epsilon=m\bmod2\). Appending, respectively, the two bits \(00,01,10,11\) gives
+\[
+\bigl(g(4m),g(4m+1),g(4m+2),g(4m+3)\bigr)
+ =\bigl(g(m),g(m),g(m)+\epsilon,g(m)+\epsilon+1\bigr).
+\]
+This remains true when \(m=0\), since leading zeros do not count. In particular the final two entries in each block differ, and any internal plateau has length at most three.
+
+A plateau crossing the boundary from block \(m\) to block \(m+1\) must use the last index \(4m+3\), but cannot also use \(4m+2\). If \(m\) is odd, then the last value of block \(m\) equals \(g(m)+2\). Carrying when adding one erases the trailing string of ones and creates at most one new \(11\) adjacency, so \(g(m+1)\leq g(m)+1\). Equality across this boundary is therefore impossible. If \(m\) is even, then \(m+1\) is odd; the first two values of the next block are identical but its third value is larger by one. A plateau crossing the boundary can consequently use at most one value from block \(m\) and two from block \(m+1\).
+
+These arguments apply to \(a(n)\) at all positive indices, and \(a(0)=0<a(1)\) cannot extend a positive plateau. The maximal plateaus at index \(0\), at indices \(1,2\), and at indices \(8,9,10\) have lengths \(1,2,3\), respectively.
+\end{proof}
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0. Model reported in the research record: Astra 6.2 High. No independent peer review is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A384890} Gus Wiseman, OEIS A384890 (OEIS Foundation Inc.), \url{https://oeis.org/A384890}.
+\end{thebibliography}
+\end{document}

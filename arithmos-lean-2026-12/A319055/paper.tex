@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Equal Maximum Products for Two Classes of Integer Partitions}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+We prove the eventual equality of A319054 and A319055. Starting at $n=8$, the maximum product of an aperiodic partition equals the maximum product of a partition whose parts have greatest common divisor one. Explicit extremizers give the common value.
+\end{abstract}
+\section*{The two classes}
+For a partition $\lambda$ of $n$, let $c_j$ be the multiplicity of part $j$. A319054 maximizes the product of the parts under the condition $\gcd\{c_j:c_j>0\}=1$, called aperiodicity in that entry \cite{A319054}. A319055 imposes instead $\gcd\{j:c_j>0\}=1$ \cite{A319055}.
+\begin{theorem}
+For every $n\ge8$ the two maxima are equal. For $n=3m,3m+1,3m+2$, respectively, their common values are
+\[
+8\cdot3^{m-2},\qquad 4\cdot3^{m-1},\qquad 2\cdot3^m.
+\]
+\end{theorem}
+\begin{proof}
+For unconstrained products a part $1$ can be merged with another part to increase the product. A part $t\ge5$ can be split into $3,t-3$, since $3(t-3)>t$. Splitting $4$ into two $2$'s preserves the product, and changing three $2$'s into two $3$'s raises it. Thus for $n\equiv1$ or $2\pmod3$ one can take an unconstrained maximizer of the form $(4,3,\ldots,3)$ or $(2,3,\ldots,3)$, respectively. For the relevant $n\ge8$, both conditions hold because the exceptional part has multiplicity one and is coprime to $3$.
+
+Now suppose $n=3m\ge9$. The unconstrained optimum, the partition containing only $3$'s, is excluded by both conditions. Normalize a part $t$ by the factor $t/3^{t/3}$, so that the normalized product of a partition is its product divided by $3^m$. Each factor is at most one, with equality only at $t=3$. The factor for $1$ is less than $8/9$; the factor for $5$ is less than $8/9$ and the factors decrease for $t\ge5$, since $(t+1)/t\le6/5<3^{1/3}$. Consequently a partition containing $1$ or any $t\ge5$ has normalized product less than $8/9$.
+
+For a partition using only parts $2,3,4$, write $\rho=2/3^{2/3}$. Its normalized product is $\rho^{c_2+2c_4}$. The equation $2c_2+3c_3+4c_4=3m$ makes the exponent a multiple of $3$, and it is positive for any partition other than the partition containing only $3$'s. Its normalized product is therefore at most $\rho^3=8/9$. The partition $(2,4,3,\ldots,3)$, with $m-2$ copies of $3$, attains that bound and satisfies both coprimality conditions. This gives the formula for $3m$.
+\end{proof}
+\section*{Scope}
+This proves the comparison recorded in A319055 for $n>7$. No independent peer review or priority is claimed.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0; the mission report identifies Astra 6.2 High.
+\small
+\begin{thebibliography}{9}
+\bibitem{A319054} OEIS Foundation Inc., A319054, \url{https://oeis.org/A319054}.
+\bibitem{A319055} OEIS Foundation Inc., A319055, \url{https://oeis.org/A319055}.
+\end{thebibliography}
+\end{document}

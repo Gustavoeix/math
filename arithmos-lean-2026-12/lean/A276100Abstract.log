@@ -1,0 +1,12 @@
+'A276100.floor_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A276100.full_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A276100.article_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A276100.recurrence_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'A276100.gamma_integrality_nonmultiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A276100.gamma_integrality' depends on axioms: [propext, Classical.choice, Quot.sound]

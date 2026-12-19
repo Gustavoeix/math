@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{All Primorials from Six Occur as Triple Radicals in A374916}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+In the greedy sequence A374916, a prime larger than all earlier prime factors cannot enter before any smaller prime has entered. Since the prime factors used along the sequence are unbounded, the radicals of consecutive triple products attain precisely the primorials from six onward.
+\end{abstract}
+\section*{The sequence and its radicals}
+Write $p_1=2,p_2=3,\dots$ for the primes and $p_k^\#=\prod_{j=1}^k p_j$ for the $k$th primorial. For a positive integer $m$, write $\operatorname{rad}(m)=\prod_{p\mid m}p$, with $\operatorname{rad}(1)=1$. The sequence A374916 of David James Sycamore and Michael De Vlieger \cite{triples} is the lexicographically earliest infinite sequence of distinct positive integers for which consecutive triples are pairwise coprime and their products have primorial radicals.
+\begin{theorem}
+For $a(n)$ in A374916,
+\[
+\bigl\{\operatorname{rad}\bigl(a(n)a(n+1)a(n+2)\bigr):n\ge1\bigr\}
+=\{p_k^\#:k\ge2\}.
+\]
+For $k\ge2$, the first term with a prime factor greater than $p_k$ completes a triple with radical $p_{k+1}^\#$.
+\end{theorem}
+\begin{proof}
+Given a valid prefix ending in coprime terms $u,v$, choose a prime $Q$ larger than every prime factor seen and let
+\[
+w=\prod_{\substack{p\le Q\\p\nmid uv}}p.
+\]
+Then $w$ is coprime to both predecessors, is unused because it contains $Q$, and completes a triple with radical $Q^\#$. This procedure can be repeated indefinitely. Thus the sequence starts with the least eligible triple $(1,2,3)$ and afterwards always takes the least locally admissible unused integer.
+
+The prime factors appearing along the sequence are unbounded. Otherwise they would all be at most some $p_k$, and the preceding construction with $Q=p_{k+1}$ would always give an admissible candidate at most $Q^\#$. Infinitely many distinct terms at most $Q^\#$ are impossible.
+
+Fix $k\ge2$ and let $w$ be the first term with a prime factor larger than $p_k$. This occurs after the initial triple. Put $Q=p_{k+1}$. The radical of $uvw$ for its two predecessors $u,v$ must be a primorial with largest prime at least $Q$. In particular $Q\mid w$ because $Q\nmid uv$. If the largest prime exceeded $Q$, removing from $w$ the full prime powers for all primes larger than $Q$ would yield a smaller integer still coprime to $u,v$ and completing a triple with radical $Q^\#$. It would still be unused because it contains $Q$. This contradicts the greedy choice, so the radical is $Q^\#$.
+
+The initial triple supplies radical $6$, and the argument supplies each later primorial. Radicals $1$ and $2$ cannot occur: at most one of the three pairwise coprime terms could contain $2$, leaving two terms equal to $1$, contrary to distinctness.
+\end{proof}
+\section*{Scope}
+This resolves the question about radicals of consecutive triples, with the necessary exclusion of the small primorials $1$ and $2$. It does not address the separate permutation conjecture about the individual terms.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1; Astra 6.2 High. Priority has not been established.
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{triples} OEIS Foundation Inc., A374916, \url{https://oeis.org/A374916}.
+\end{thebibliography}
+\end{document}

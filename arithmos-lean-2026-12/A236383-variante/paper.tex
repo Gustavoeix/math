@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{A Quadratic Obstruction to a Decimal Block Difference of Seven}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+No square can be split into two equal-length decimal blocks with the second exceeding the first by seven. Odd block lengths are excluded modulo $11$; even lengths are excluded by quadratic reciprocity.
+\end{abstract}
+\section*{The linear-gap variant}
+OEIS A236383, introduced by Michel Lagneau, asks for the smallest square root when the block difference is $n^2$. Giovanni Resta's comment of 24 June 2019 considers the gap $n$ instead and reports a lower bound conditional on existence at $n=7$ \cite{split}. We show nonexistence at that index in the linear-gap variant. The argument makes no claim about the square-gap existence conjecture.
+
+\begin{theorem}
+There are no integers $d\ge1$ and $u,x$ such that
+\[
+u^2=x10^d+(x+7).
+\]
+In particular there are none with $x$ and $x+7$ both having exactly $d$ decimal digits.
+\end{theorem}
+\begin{proof}
+The equation implies $u^2\equiv7\pmod{10^d+1}$. If $d$ is odd, then $11\mid 10^d+1$. The nonzero squares modulo $11$ are $1,3,4,5,9$, excluding $7$.
+
+Suppose $d=2^t v$ with $t\ge1$ and $v$ odd. The odd integer $D=10^{2^t}+1$ divides $10^d+1$ by the factorization of $X^v+1$ for odd $v$, and satisfies $D\equiv1\pmod4$. Since $10\equiv3\pmod7$, the order of $3$ modulo $7$ is $6$, and $2^t\equiv2$ or $4\pmod6$, we have $D\equiv3$ or $5\pmod7$. Both are nonresidues modulo $7$. In particular $D$ is coprime to $7$. Quadratic reciprocity for the Jacobi symbol gives
+\[
+\left(\frac{7}{D}\right)=\left(\frac{D}{7}\right)=-1.
+\]
+But a square congruent to $7$ modulo $D$ would be a unit modulo $D$ and would have Jacobi symbol $1$. This excludes even lengths. No primality of $D$ is required.
+\end{proof}
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1; Astra 6.2 High. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{split} OEIS Foundation Inc., A236383, including Giovanni Resta's comment of 24 June 2019, \url{https://oeis.org/A236383}.
+\end{thebibliography}
+\end{document}

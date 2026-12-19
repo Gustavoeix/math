@@ -1,0 +1,3 @@
+'A119537Bases.countParts_card_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A119537Bases.denumerant_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A119537Bases.first_seven_determinants' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Divisibility by 24 in the Tail of OEIS A390836}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+The third term of A390836 is $24$, and every term from that position onward is a multiple of $24$. We prove the tail bound using elementary valuations and clarify that the second term is the odd integer $3$.
+\end{abstract}
+\section*{Definition}
+Let $\sigma(n)$ be the sum of the positive divisors of $n$. Write $n!/\sigma(n)=A_n/B_n$ in lowest terms with $A_n,B_n$ positive. A390836 lists $A_n$ in increasing order of input $n$, retaining only the indices with $B_n>1$ \cite{A390836}. Sequence positions and input integers $n$ are thus distinct. The entry records the divisibility by $24$ after the second term as a finite observation.
+\begin{theorem}
+The first three terms of A390836 are $2,3,24$. All terms from the third onward are divisible by $24$.
+\end{theorem}
+\begin{proof}
+For $n\ge24$ we have $\sigma(n)\le n^2$ and
+\[
+n^2<2^{\lfloor n/2\rfloor-2},\qquad n^2<3^{\lfloor n/3\rfloor}.
+\]
+For the first inequality put $r=\lfloor n/2\rfloor$ and use $n\le2r+1$. At $r=12$ the bound is $625<1024$, and the ratio of consecutive squares $(2r+1)^2$ is less than $2$ for $r\ge12$. For the second, put $r=\lfloor n/3\rfloor$ and use $n\le3r+2$. At $r=8$ the bound is $676<6561$, and the corresponding ratio is less than $3$ for $r\ge8$. These comparisons prove both inequalities by induction.
+
+Hence $v_2(\sigma(n))\le\lfloor n/2\rfloor-3$ and $v_3(\sigma(n))\le\lfloor n/3\rfloor-1$. Counting the multiples of $2$ and $3$ in $n!$ gives $v_2(n!)\ge\lfloor n/2\rfloor$ and $v_3(n!)\ge\lfloor n/3\rfloor$. Cancellation therefore leaves $2^3\cdot3$ dividing $A_n$ for every $n\ge24$, including any that are retained.
+
+The exact check for $1\le n<24$ is obtained by summing the divisors, taking $\gcd(n!,\sigma(n))$, and retaining the quotients whose reduced denominator exceeds $1$. The retained data are
+\[
+\begin{array}{c|rrrrr}
+n&2&3&4&9&16\\\hline
+ A_n&2&3&24&362880&20922789888000\\
+ B_n&3&2&7&13&31
+\end{array}
+\]
+The last three listed numerators are multiples of $24$. Together with the bound for all $n\ge24$, this proves the assertion.
+\end{proof}
+\section*{Reproducibility and scope}
+The small table is reproduced by \texttt{verify\_residues.py} using exact rational arithmetic. The proof of the tail does not require a search for all indices where $B_n>1$. The assertion that every sequence term is even, if read literally, is contradicted by the second term $3$. No independent peer review or priority is claimed.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0; the mission report identifies Astra 6.2 High.
+\small
+\begin{thebibliography}{9}
+\bibitem{A390836} OEIS Foundation Inc., A390836, \url{https://oeis.org/A390836}.
+\end{thebibliography}
+\end{document}

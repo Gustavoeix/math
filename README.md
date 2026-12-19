@@ -3,6 +3,10 @@
 
 ## Paper Showcase
 
+### ARITHMOS · 27 Lean-verified papers
+
+See the [27 Lean-verified papers and their first-page previews](arithmos-lean-2026-12/) with LaTeX, Lean sources, axiom logs and replay instructions.
+
 <table>
 <tr>
 <td width="50%" valign="top"><a href="A399993/paper.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/papers/A399993-card-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/papers/A399993-card-light.png"><img src="assets/papers/A399993-card-light.png" alt="First page of A Counterexample to Hussain's Minimum-Square Conjecture" width="100%"></picture></a><br><strong>A Counterexample to Hussain's Minimum-Square Conjecture</strong><br><a href="https://oeis.org/A399993">OEIS A399993</a> · <a href="A399993/paper.pdf">PDF</a><br><em>Lean-verified disproof</em><br>At n = 365, an explicit arithmetic progression of squares has a middle term strictly smaller than the conjectured minimum. The constrained minimum and refutation are formally verified in Lean.</td>

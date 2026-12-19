@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Prime-Power Congruences for OEIS A002104}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+We prove the prime-power congruences recorded by Peter Bala for A002104. The first differences have period dividing the modulus, and their sum over one prime-power block is determined by at most two binomial terms.
+\end{abstract}
+
+\section*{First differences}
+Use the description of A002104 in \cite{A002104} with \(a(0)=0\) and
+\[
+ b(n)=a(n+1)-a(n)=\sum_{j=0}^{n}(n)_j,\qquad
+ (n)_j=n(n-1)\cdots(n-j+1),\quad (n)_0=1.
+\]
+For \(M\ge1\) the terms common to \(b(n+M)\) and \(b(n)\) agree modulo \(M\), factor by factor. Every additional term of \(b(n+M)\) contains the factor \(M\). Thus \(b(n+M)\equiv b(n)\pmod M\), and summing \(m\) consecutive blocks gives
+\[
+ a(n+mM)-a(n)\equiv m a(M)\pmod M
+ \qquad(n,m\ge0).
+\]
+To evaluate the block sum, use \((i)_j=j!\binom{i}{j}\) and sum over \(j\le i<M\). The identity \(\sum_{i=j}^{M-1}\binom{i}{j}=\binom{M}{j+1}\) gives
+\[
+ a(M)=\sum_{j=1}^{M}\binom{M}{j}(j-1)!.
+\]
+
+\section*{The block at a prime power}
+\begin{theorem}
+For every odd prime \(p\), \(k\ge1\) and \(n,m\ge0\),
+\[
+ a(n+mp^k)\equiv a(n)-mp^{k-1}\pmod{p^k}.
+\]
+For \(k\ge2\) and \(n,m\ge0\), \(a(n+m2^k)\equiv a(n)\pmod{2^k}\).
+\end{theorem}
+\begin{proof}
+Set \(M=p^k\). For \(1\le j\le M\),
+\[
+ \binom Mj=\frac{M}{j}\prod_{h=1}^{j-1}\frac{M-h}{h},
+\]
+and \(v_p(M-h)=v_p(h)\) for \(1\le h<M\). Thus the valuation of its contribution to \(a(M)\) is \(k-v_p(j)+v_p((j-1)!)\). Terms with \(p\nmid j\) vanish modulo \(M\). For \(r=v_p(j)>0\) and \(j>p^r\), at least \(p^{r-1}\ge r\) multiples of \(p\) occur below \(j\). For \(j=p^r\), there are \(p^{r-1}-1\) such multiples, at least \(r\) except when \(r=1\) or \((p,r)=(2,2)\).
+
+For odd \(p\), it follows that only \(j=p\) can contribute. Its residue is \(p^{k-1}(p-1)!\equiv-p^{k-1}\pmod{p^k}\): the product in the binomial formula is congruent to \((-1)^{p-1}=1\) modulo \(p\), and Wilson's theorem evaluates the factorial. For \(p=2\) and \(k\ge2\), the terms \(j=2,4\) are both present. Their valuations are each \(k-1\), so each contributes \(2^{k-1}\pmod{2^k}\) and their sum vanishes. Apply the block identity to finish.
+\end{proof}
+
+\section*{Historical note}
+The formulation is due to Peter Bala's 2022 note in \cite{A002104}. The specialization \(a(p)\equiv-1\pmod p\) already appears in Gandhi's 1963 work \cite{Gandhi}, equation (5.13). The proof above is not a claim of priority.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. This manuscript presents a direct argument; no independent peer review is claimed.
+\begin{thebibliography}{99}
+\bibitem{A002104} OEIS Foundation Inc., A002104, \url{https://oeis.org/A002104}.
+\bibitem{Gandhi} J. M. Gandhi, \emph{On logarithmic numbers}, Math. Student \textbf{31} (1963), 73--83, equation (5.13), \url{https://oeis.org/A002741/a002741.pdf#page=9}.
+\end{thebibliography}
+\end{document}

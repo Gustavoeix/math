@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Two Linear Bounds for Shevelev's GCD Recurrence}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+We prove the lower and upper linear bounds asked for by Charles R. Greathouse IV for Shevelev's sequence A167493. A monotonicity argument gives the lower bound, and the parity of consecutive terms gives the upper bound.
+\end{abstract}
+
+\section*{The recurrence}
+Define \(a(1)=2\) and, for \(n\ge2\), set
+\[
+ a(n)=a(n-1)+
+ \begin{cases}
+ \gcd(n,a(n-1)),& n\ \text{odd},\\
+ \gcd(n-2,a(n-1)),& n\ \text{even}.
+ \end{cases}
+\]
+Here \(\gcd(0,2)=2\). The initial values \(2,4,5,6,7\) agree with A167493 \cite{A167493}, the sequence studied by Shevelev \cite{Shevelev}.
+
+\begin{theorem}
+For all integers \(n>4\),
+\[
+ \frac{3n-3}{2}\le a(n)\le 2n-3.
+\]
+\end{theorem}
+\begin{proof}
+Both inequalities hold for \(n=5\), since \(a(5)=7\).
+
+For the lower bound, write \(b(n)=a(n)-n\). Each greatest common divisor in the recurrence is positive, so \(b(n)\) is nondecreasing. The target for \(b(n)\) is \(\lceil(n-3)/2\rceil\), which increases only when \(n=2t\) is even. At such a step, with \(t\ge3\), the previous lower bound is \(b(2t-1)\ge t-2\) and the new one is \(b(2t)\ge t-1\). If \(b(2t-1)>t-2\), monotonicity suffices. In the remaining case, \(a(2t-1)=3(t-1)\), and the recurrence adds \(\gcd(2t-2,3(t-1))=t-1\). Hence \(b(2t)\) increases by \(t-2\ge1\), as required.
+
+For the upper bound, \(a(n)\) has the parity of \(n\) for \(n\ge2\). This holds at \(n=2\); at an odd step the gcd is odd since its first argument is odd, while at an even step the previous value is odd, so the gcd is again odd. Now inductively assume \(a(n-1)\le2(n-1)-3\), and let \(T=2n-a(n-1)\ge5\). At an even step the gcd is \(\gcd(n-2,T-4)\le T-4\), since \(a(n-1)=2(n-2)-(T-4)\). Consequently \(a(n)\le2n-4\). At an odd step the gcd is \(\gcd(n,T)\), an odd divisor of the even integer \(T\ge6\). It is a proper divisor and therefore at most \(T/2\). It follows that \(a(n)\le2n-T/2\le2n-3\).
+\end{proof}
+
+\section*{Scope}
+The bounds are the question recorded by Charles R. Greathouse IV on 22 January 2023 \cite{A167493}. They do not assert primality of the non-unit increments; that separate claim has known counterexamples \cite{A167494}.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Priority is not claimed.
+\small
+\begin{thebibliography}{99}
+\bibitem{A167493} OEIS Foundation Inc., A167493, \url{https://oeis.org/A167493}.
+\bibitem{A167494} OEIS Foundation Inc., A167494, \url{https://oeis.org/A167494}.
+\bibitem{Shevelev} V. Shevelev, \emph{A new generator of primes based on the Rowland idea}, arXiv:0910.4676, \url{https://arxiv.org/abs/0910.4676}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+'A090086.prime_iff_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A090086.universalWitness' depends on axioms: [propext, Quot.sound]
+'A090086.least_exists_for_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A090086.article' depends on axioms: [propext, Quot.sound]

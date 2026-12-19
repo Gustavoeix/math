@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Greedy Divisors of Concatenations in Arbitrary Bases}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+The greedy sequence of divisors of the base-\(B\) concatenations of \(N\) and \(N+h\) is a permutation of the positive integers exactly when \(B\) or \(h\) is even. The decimal case \(h=1\) answers the question posed in OEIS A253253 and completes the divisibility approach recorded there by N.~J.~A.~Sloane.
+\end{abstract}
+\section*{The rule}
+Let \(B\geq2\) and \(h\geq1\) be integers. If \(d_B(t)\) denotes the number of base-\(B\) digits of \(t\), put
+\[
+C(N)=N B^{d_B(N+h)}+N+h\qquad(N\geq1).
+\]
+At stage \(N\), select the smallest positive divisor of \(C(N)\) that has not been selected earlier. The number \(C(N)\) is strictly increasing: \(d_B(N+h)\) is nondecreasing, and \(N\) increases. Earlier selections are therefore strictly smaller than \(C(N)\), so \(C(N)\) itself is always available.
+
+\begin{theorem}
+The resulting sequence is a permutation of the positive integers if and only if \(B\) is even or \(h\) is even.
+\end{theorem}
+\begin{proof}
+If \(B\) and \(h\) are both odd, every \(C(N)\) is odd. No even divisor is selected, so the sequence is not a permutation.
+
+Now assume one of \(B,h\) is even, and fix \(m\geq1\). Write \(m=2^tuv\), where \(u,v\) are odd, every prime divisor of \(u\) divides \(B\), and \(\gcd(v,B)=1\). The factors are pairwise coprime. Choose \(k\) arbitrarily large, even and divisible by \(\varphi(v)\), with \(\varphi(1)=1\). Then \(B^k+1\) is a unit modulo \(u\) because \(B^k\equiv0\pmod u\) for large \(k\); it is a unit modulo \(v\) because \(B^k\equiv1\pmod v\). If \(B\) is even, this coefficient is also odd and hence invertible modulo \(2^t\). If \(B\) is odd, then \(B^2\equiv1\pmod8\), so the coefficient has \(2\)-adic valuation one. In that case \(h\) is even, so the congruence modulo \(2^t\) is solvable: for \(t\geq1\), divide by \(2\) and invert the odd coefficient modulo \(2^{t-1}\). The factor \(2^0\) imposes no condition.
+
+The Chinese remainder theorem gives a class of solutions to
+\[
+(B^k+1)N\equiv-h\pmod m
+\]
+with modulus at most \(m\). For all sufficiently large allowed \(k\), this class meets the interval
+\[
+B^{k-1}\leq N\leq B^k-1-h,
+\]
+whose length tends to infinity. Then \(N+h\) has exactly \(k\) digits, so \(m\mid C(N)\) for arbitrarily large \(N\).
+
+If a positive integer were never selected, let \(m\) be the least such integer. Once every smaller integer has appeared, choose a later \(N\) for which \(m\mid C(N)\). The greedy rule must select \(m\) at that stage, a contradiction. There are no repetitions by definition.
+\end{proof}
+
+\section*{Relation to earlier arguments}
+Sloane's comment of 19 May 2017 already gives the least-missing-integer argument and the key congruence in base ten, treating the cases coprime to \(10\) and powers of \(2\) or \(5\) \cite{A253253}. The decomposition above handles the mixed moduli, and the \(2\)-adic step supplies the criterion for odd bases. A related argument by Robert Israel for the reverse decimal concatenation is recorded separately in \cite{A256285}; the present theorem concerns the forward order.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0. Model reported in the research record: Astra 6.2 High. No independent peer review is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A253253} \'Eric Angelini and Reinhard Zumkeller, OEIS A253253 (OEIS Foundation Inc.), \url{https://oeis.org/A253253}.
+\bibitem{A256285} OEIS Foundation Inc., A256285, comment by Robert Israel, 20 May 2024, \url{https://oeis.org/A256285}.
+\end{thebibliography}
+\end{document}

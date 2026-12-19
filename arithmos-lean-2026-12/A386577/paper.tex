@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Nonunimodal Rows in the Prime-Factor Adjacency Triangle}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+The row at \(n=2^{10}3^3=27648\) of OEIS A386577 has three consecutive entries \(84,72,81\), so the rows are not all unimodal. The same run count yields a strict valley for every \(n=p^a q^3\) with distinct primes \(p,q\) and \(a\geq10\).
+\end{abstract}
+\section*{The triangle and its runs}
+For \(n\geq2\), let \(T(n,k)\) count the distinct permutations of the multiset of prime factors of \(n\) in which exactly \(k\) adjacent pairs contain equal primes \cite{A386577}. For \(n=p^a q^b\) with \(p\ne q\), these permutations are binary words of content \((a,b)\). A run means a maximal constant block. If there are \(R\) runs, the sum of the run lengths is \(a+b\), so exactly \(a+b-R\) adjacent pairs are equal.
+
+An alternating pattern of runs fixes the symbol of each block once its starting symbol has been given. Writing a positive integer \(a\) as an ordered sum of \(r\) positive run lengths gives \(\binom{a-1}{r-1}\) choices. Consequently, if \(R=2j\), the count is
+\[
+2\binom{a-1}{j-1}\binom{b-1}{j-1}.
+\]
+If \(R=2j+1\), the count is
+\[
+\binom{a-1}{j}\binom{b-1}{j-1}
++\binom{a-1}{j-1}\binom{b-1}{j}.
+\]
+Out-of-range lower indices give zero. These formulas count each word once by its run lengths and starting symbol.
+
+\begin{theorem}
+For any distinct primes \(p,q\) and any \(a\geq10\), the row of \(T\) at \(p^a q^3\) is not unimodal.
+\end{theorem}
+\begin{proof}
+Set \(b=3\) and \(H=a-1\). Using \(R=7,6,5\), in that order, gives the consecutive row entries at \(k=a-4,a-3,a-2\):
+\[
+\binom{H}{3},\qquad
+2\binom{H}{2},\qquad
+2\binom{H}{2}+H.
+\]
+The middle entry is below the last since \(H>0\). It is below the first since
+\[
+\binom{H}{3}\Big/\binom{H}{2}=(H-2)/3>2
+\]
+for \(H\geq9\). This strict valley is inconsistent with weak increase up to a peak followed by weak decrease.
+\end{proof}
+
+\section*{The explicit counterexample}
+For \(a=10\), the three positions are \(k=6,7,8\), with the values \(84,72,81\). Taking \(p=2,q=3\) gives \(n=27648\). The proof does not require searching earlier rows and makes no claim that this is the least counterexample.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0. Model reported in the research record: Astra 6.2 High. No independent peer review is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A386577} Gus Wiseman, OEIS A386577 (OEIS Foundation Inc.), \url{https://oeis.org/A386577}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+'A386577Family.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A386577Family.infinite_family_not_unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A386577Family.actual_row_27648' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A386577Family.exact_paper_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A386577Family.actual_prime_factor_family' depends on axioms: [propext, Classical.choice, Quot.sound]

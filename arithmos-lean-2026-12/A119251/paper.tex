@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{An Asymptotic for Integers with One Unitary Prime Divisor}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.36.0; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+The $n$th integer with exactly one prime exponent equal to $1$ is asymptotic to $\zeta(6)n\log n/(\zeta(2)\zeta(3))$. This identifies the constant in Charles R. Greathouse IV's asymptotic conjecture for A119251.
+\end{abstract}
+\section*{Counting by the powerful part}
+In A119251 \cite{oeis}, an integer $u$ is counted if exactly one prime divides it to exponent $1$. Following the factorization observation recorded there by Franklin T. Adams-Watters, write $u=pt$ with $p$ prime, $p\nmid t$, and $t$ powerful. Here a powerful integer is one whose positive prime exponents are all at least $2$; the definition includes $1$. The factorization is unique.
+\begin{theorem}
+If $N(x)$ counts such integers up to $x$ and $a(n)$ is their increasing enumeration, then
+\[
+N(x)\sim\frac{\zeta(2)\zeta(3)}{\zeta(6)}\,\frac{x}{\log x},
+\qquad
+a(n)\sim\frac{\zeta(6)}{\zeta(2)\zeta(3)}\,n\log n .
+\]
+\end{theorem}
+\begin{proof}
+For powerful $t$, let $\pi_t(y)$ count primes at most $y$ not dividing $t$. The unique factorization gives
+\[
+N(x)=\sum_{t\ \mathrm{powerful}}\pi_t(x/t).
+\]
+For fixed $t$, the prime number theorem gives $\pi_t(x/t)/(x/\log x)\to1/t$; excluding the finitely many prime divisors of $t$ has no effect on the limit. For $t\le\sqrt{x}$, the consequence $\pi(y)\ll y/\log y$ supplies a majorant $O(1/t)$ for the summand after normalization, since $\log(x/t)\ge\tfrac12\log x$.
+
+A powerful $t$ is uniquely $a^2b^3$ with $b$ squarefree: an even exponent goes wholly into $a^2$, while an odd exponent at least $3$ contributes one factor to $b$. Thus the counting function for powerful integers is at most $\sqrt y\sum_{b\ge1}b^{-3/2}=O(\sqrt y)$. Partial summation gives $\sum_{t>Y,\ t\text{ powerful}}1/t=O(Y^{-1/2})$. The part $t>\sqrt x$ therefore contributes at most $O(x^{3/4})$ to $N(x)$ by $\pi_t(x/t)\le x/t$. Dominated convergence on the remaining terms yields $N(x)\sim Cx/\log x$, where
+\[
+C=\sum_{t\ \mathrm{powerful}}\frac1t
+=\prod_p\left(1+\sum_{e=2}^\infty p^{-e}\right)
+=\prod_p\frac{1-p^{-6}}{(1-p^{-2})(1-p^{-3})}
+=\frac{\zeta(2)\zeta(3)}{\zeta(6)}.
+\]
+Finally $N(a(n))=n$. Taking logarithms in $n\sim C a(n)/\log a(n)$ shows $\log n\sim\log a(n)$, and substitution gives the claimed formula for $a(n)$.
+\end{proof}
+\section*{Attribution}
+Charles R. Greathouse IV proposed the $n\log n$ asymptotic in December 2025 \cite{oeis}. The Euler product is the known sum of the reciprocals of powerful integers, recorded in A112526 \cite{reciprocal}; the argument identifies its reciprocal as the conjectural constant.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Manuscript drafting: Astra 6.2 High. Priority is not claimed.
+\small
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., A119251, \url{https://oeis.org/A119251}.
+\bibitem{reciprocal} OEIS Foundation Inc., A112526, \url{https://oeis.org/A112526}.
+\end{thebibliography}
+\end{document}

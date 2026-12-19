@@ -1,0 +1,3 @@
+'A006154.periodic_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006154.eventualPeriodicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A006154.explicitPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]

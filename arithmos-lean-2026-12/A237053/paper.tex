@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Infinite Occurrences in a Greedy Prime-Subset Sequence}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+Every nonnegative integer other than \(2\) occurs infinitely often in OEIS A237053. The value \(2\) occurs only at index zero. The proof isolates one primitive linear form and uses the Chinese remainder theorem and Dirichlet's theorem to rule out all earlier forms.
+\end{abstract}
+\section*{The sequence}
+For \(n\geq0\), let \(a(n)\) be the least \(k\geq0\) for which some \(S\subseteq\{1,\ldots,k\}\) gives a prime value of
+\[
+L_S(n)=(1+|S|)n+\sum_{s\in S}s.
+\]
+This is the shifted-subset formulation of \cite{A237053}. The empty subset is allowed. The definition is total: given a prime \(P>2n\), take \(S=\{P-2n\}\).
+
+\begin{theorem}
+Every nonnegative integer other than \(2\) occurs infinitely often among the values of \(a(n)\), and \(a(n)=2\) holds exactly when \(n=0\).
+\end{theorem}
+\begin{proof}
+The value \(0\) occurs at every prime index. At \(n=0\), the forms available before \(k=2\) give only \(0\) and \(1\), while the singleton \(\{2\}\) gives \(2\). For \(n\geq1\), the two new forms at \(k=2\) give \(2n+2\) and \(3n+3\), both composite. Hence \(2\) cannot first occur at a positive index.
+
+Fix \(k\geq1\) with \(k\ne2\). Select a form \(An+B\) using the index \(k\), with \(\gcd(A,B)=1\). If \(k\) is odd, use \(S=\{k\}\), so \((A,B)=(2,k)\). An earlier form of slope \(2\) has smaller constant term. If \(k\) is even, then \(k\geq4\). Use \(\{k,k-1\}\) unless \(3\mid2k-1\), in which case use \(\{k,k-2\}\). The constant term is coprime to \(3\) and is at least \(2k-2\), whereas any earlier form of slope \(3\) has constant term at most \(2k-3\). In either case the target form is distinct from all earlier forms.
+
+Consider an earlier affine form \(an+b\), obtained from a subset of \(\{1,\ldots,k-1\}\). If \(Ab=aB\), primitivity implies that \(an+b\) is an integer multiple of \(An+B\). The multiplier is at least \(2\), since both slopes are positive and the two forms are distinct. This form is therefore composite for large \(n\).
+
+For each remaining earlier form choose a distinct prime \(q\) dividing neither \(a\) nor \(Ab-aB\). Impose \(n\equiv-ba^{-1}\pmod q\). The earlier form vanishes modulo \(q\), but the target does not. By the Chinese remainder theorem, all these conditions give one class \(n\equiv N\pmod Q\), where \(Q\) is the product of the chosen primes. The integer \(AN+B\) is coprime to \(Q\) by construction and to \(A\) because \(\gcd(A,B)=1\). Dirichlet's theorem now supplies infinitely many prime values of
+\[
+AN+B+AQ\,t,\qquad t\geq0.
+\]
+For all sufficiently large such \(t\), every earlier form is composite: the proportional forms were handled above, and each other form is a positive multiple of its assigned prime larger than that prime. Thus \(a(N+Qt)=k\).
+\end{proof}
+
+\section*{Scope}
+The OEIS entry already records the exceptional value \(2\) and the infinite occurrence of \(0\) and \(1\). The argument above treats all other values simultaneously; it does not give their densities.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0. Model reported in the research record: Astra 6.2 High. No independent peer review is claimed. Priority has not been established.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{A237053} Franklin T. Adams-Watters, OEIS A237053 (OEIS Foundation Inc.), \url{https://oeis.org/A237053}.
+\end{thebibliography}
+\end{document}

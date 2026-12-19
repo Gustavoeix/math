@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Exceptional Moduli for a Sum of Jacobi-Positive Representatives}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+For an odd modulus \(m>1\), let \(S(m)\) sum the representatives with Jacobi symbol \(+1\). We prove that \(m\nmid S(m)\) exactly when \(m=3c^2\) and all prime factors of \(c\) are \(3\) or \(5\) modulo \(6\). This proves the termwise identity between A166102 and three times A166103 conjectured by Antti Karttunen.
+\end{abstract}
+
+\section*{Jacobi-positive classes}
+For odd \(m>1\) define
+\[
+H_m=\left\{a\in\{1,\ldots,m-1\}:\left(\frac{a}{m}\right)=1\right\},
+\qquad S(m)=\sum_{a\in H_m}a .
+\]
+Every element of \(H_m\) is a unit, but the condition is on the Jacobi symbol, not on whether \(a\) is a square modulo \(m\). Thus \(S(m)=\mathrm{A166100}((m-1)/2)\) for \(m>1\) \cite{A166100}. The entry has \(\mathrm{A166100}(0)=1\), so modulus \(1\) is not exceptional. The remaining exceptional moduli are listed in A166102 \cite{A166102}.
+
+\begin{theorem}
+Let \(m>1\) be odd. Then \(m\nmid S(m)\) if and only if
+\[
+m=3c^2
+\quad\text{for some }c\ge1
+\quad\text{whose prime factors are all }3\text{ or }5\bmod6.
+\]
+For an exceptional modulus the reduced denominator of \(S(m)/m\) is \(3\).
+\end{theorem}
+\begin{proof}
+Multiplication by any unit \(u\) of Jacobi symbol \(+1\) permutes the residue classes represented by \(H_m\). It follows that
+\[
+(u-1)S(m)\equiv0\pmod m.
+\]
+For a prime power \(q^e\) exactly dividing \(m\), this proves \(q^e\mid S(m)\) whenever one can choose such a \(u\) with \(u\not\equiv1\pmod q\).
+
+If \(q\ge5\), choose a nonidentity quadratic residue modulo \(q\), lift it to a unit modulo \(q^e\), and choose residue \(1\) in all other prime-power components. The Chinese remainder theorem gives a suitable \(u\). For \(q=3\), if \(e\) is even then the local sign of the Jacobi symbol is always \(+1\), so one may choose \(u\equiv-1\pmod3\). If \(e\) is odd and another prime-power exponent of \(m\) is odd, choose a nonresidue in that other component to compensate for the sign at \(3\).
+
+It remains to consider \(m=3^e b^2\), with \(e\) odd and \(3\nmid b\). The condition at \(3\) is exactly \(a\equiv1\pmod3\), and the component modulo \(b^2\) can be any unit. Each residue \(1+3j\) modulo \(3^e\), \(0\le j<3^{e-1}\), therefore occurs \(\varphi(b^2)\) times in the projection of \(H_m\). Putting \(h=3^{e-1}\), we obtain
+\[
+S(m)\equiv \varphi(b^2)\left(h+3\frac{h(h-1)}2\right)
+     \equiv 3^{e-1}\varphi(b^2)\pmod{3^e}.
+\]
+Here \(h\) is odd. All other prime-power components already divide \(S(m)\), so \(m\nmid S(m)\) precisely when \(3\nmid\varphi(b^2)\). For an odd prime \(q\mid b\), \(q\ne3\), the relevant factor of \(\varphi(b^2)\) is \(q^{2v_q(b)-1}(q-1)\). Hence \(3\nmid\varphi(b^2)\) is equivalent to requiring every such \(q\) to be \(5\bmod6\). Writing \(c=3^{(e-1)/2}b\) gives the classification. In those cases the congruence shows that precisely one factor of \(3\) is missing from the divisibility of \(S(m)\) by \(m\), proving the assertion about the reduced denominator.
+\end{proof}
+
+\section*{Identification of the sequences}
+A166104 lists the eligible \(c\) in increasing order, including \(1\), and A166103 lists their squares \cite{A166103,A166104}. Since \(c\mapsto 3c^2\) is strictly increasing on positive integers, the theorem gives \(\mathrm{A166102}(n)=3\,\mathrm{A166103}(n)\) term by term. The related entry A166272 concerns the numerator of the quotient on its nonintegral values and records the reduced-denominator property; the classification above identifies exactly which moduli give a nonintegral quotient \cite{A166272}.
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0. The original batch records Astra 6.2 High. No independent peer review or priority claim is made.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{A166100} OEIS Foundation Inc., A166100, \url{https://oeis.org/A166100}.
+\bibitem{A166102} OEIS Foundation Inc., A166102, entry and conjecture by Antti Karttunen (2009), \url{https://oeis.org/A166102}.
+\bibitem{A166103} OEIS Foundation Inc., A166103, \url{https://oeis.org/A166103}.
+\bibitem{A166104} OEIS Foundation Inc., A166104, \url{https://oeis.org/A166104}.
+\bibitem{A166272} OEIS Foundation Inc., A166272, \url{https://oeis.org/A166272}; see also the related problem record at \url{https://lefttosolve.com/p/oeis-a166272}.
+\end{thebibliography}
+\end{document}
+

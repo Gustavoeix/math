@@ -1,0 +1,2 @@
+'A390836.article' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A390836.reduced_coprime' depends on axioms: [propext, Quot.sound]

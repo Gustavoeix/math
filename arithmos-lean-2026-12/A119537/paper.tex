@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Vanishing Determinants for Matrices of Denumerants}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+The denumerants for parts $1,2,5$ give square matrices whose rank depends on which roots of unity collapse under the row stride. The resulting rank bound proves the proposed vanishing of every determinant from size eight onward.
+\end{abstract}
+\section*{Denumerants and row stride}
+Let $c(m)$ count the solutions of $u+2v+5w=m$ in nonnegative integers, so that $c(m)$ is OEIS A000115 \cite{denumerants}. Let $M_n=(c(ni+j))_{0\le i,j<n}$, obtained by filling the rows of an $n\times n$ matrix with the first $n^2$ terms. The sequence $a(n)=\det M_n$ is OEIS A119537. The vanishing from $n=8$ was conjectured there by R.~G. Wilson~v \cite{determinants}.
+\begin{theorem}
+For every $n\ge1$,
+\[
+\operatorname{rank}M_n\le 3+\mathbf 1_{2\nmid n}+4\mathbf 1_{5\nmid n},
+\]
+where $\mathbf 1_E$ is the indicator of the condition $E$. In particular $a(n)=0$ for all $n\ge8$.
+\end{theorem}
+\begin{proof}
+The generating function is
+\[
+\sum_{m\ge0}c(m)z^m
+=\frac{1}{(1-z)(1-z^2)(1-z^5)}
+=\frac{1}{(1-z)^3(1+z)(1+z+z^2+z^3+z^4)}.
+\]
+The pole at $1$ has order three. The pole at $-1$ and the four poles at nontrivial fifth roots of unity are simple. Partial fractions over $\mathbb C$ give
+\[
+c(m)=P(m)+C(-1)^m+\sum_{\substack{\zeta^5=1\\\zeta\ne1}} C_\zeta\zeta^m
+\]
+with $\deg P\le2$ and constants $C,C_\zeta$. For fixed $j$, the column $i\mapsto c(ni+j)$ lies in the span of the vectors $1,i,i^2,(-1)^{ni}$ and the four vectors $\zeta^{ni}$. The parity vector is constant if $2\mid n$. All four fifth-root vectors are constant if $5\mid n$. This bounds the column rank, which is the same over $\mathbb Q$ and $\mathbb C$ since the entries are integers. It is at most eight for all $n$ and at most seven at $n=8$, so the determinant vanishes in the stated range.
+\end{proof}
+\section*{Initial terms}
+Exact elimination with
+\(
+c(m)=\sum_{w=0}^{\lfloor m/5\rfloor}(1+\lfloor(m-5w)/2\rfloor)
+\)
+gives $(a(1),\ldots,a(7))=(1,0,-3,-3,0,-54,343)$. Thus size seven is the last size with nonzero determinant. The general vanishing follows from the rank argument, not this finite check.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1; Astra 6.2 High. Priority has not been established.
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{denumerants} OEIS Foundation Inc., A000115, \url{https://oeis.org/A000115}.
+\bibitem{determinants} OEIS Foundation Inc., A119537, \url{https://oeis.org/A119537}.
+\end{thebibliography}
+\end{document}

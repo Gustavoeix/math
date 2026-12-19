@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Cube-Sum Permutations of Every Deck of Size at Least 173}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+An interval reflection and an exact finite matching check prove that every deck of size at least $173$ admits a permutation whose position sums are cubes.
+\end{abstract}
+\section*{The card-arranging problem}
+Call $n$ admissible if a permutation $\pi$ of $\{1,\ldots,n\}$ makes $i+\pi(i)$ an integer cube for every $i$. In 2018 Robert Israel recorded the conjectural threshold $173$ and verification through $1000$ in OEIS A006063 \cite{oeis}.
+\begin{lemma}
+Let $c$ be a cube and put $m=c-n-1$. If $0\le m<n$ and the size-$m$ problem is soluble (with the empty permutation allowed at $m=0$), then $n$ is admissible.
+\end{lemma}
+\begin{proof}
+Keep the size-$m$ permutation on $[1,m]$ and put $\pi(i)=c-i$ on $[m+1,n]$. Reflection exchanges the two endpoints of this second interval and preserves it. Every sum on the new interval is $c$.
+\end{proof}
+\begin{theorem}
+Every $n\ge173$ is admissible. The size $172$ is not admissible, and the increasing enumeration $a(j)$ of admissible sizes satisfies $a(j)=j+124$ for $j\ge49$.
+\end{theorem}
+\begin{proof}
+The exact verification below supplies the base interval $173\le n\le364$. For $n\ge365$, let $k$ be the smallest positive integer satisfying $k^3\ge n+174$. Then $k\ge9$ and $m=k^3-n-1\ge173$. If $k=9$, then $k^3=729\le2n$. If $k\ge10$, minimality implies $n\ge(k-1)^3-173$, and
+\[
+2((k-1)^3-173)-k^3=k^3-6k^2+6k-348>0.
+\]
+The polynomial is positive at $10$ and has consecutive differences $3k^2-9k+1>0$ there and thereafter. Thus $m\le n-1$, and the lemma closes strong induction. The same finite check shows there are exactly $48$ admissible sizes below $173$, ending at $171$. Since $a(49)=173$, the stated enumeration follows.
+\end{proof}
+\section*{Finite matching certificate}
+On two copies of $[1,n]$, draw the edge $(u,v)$ precisely if $u+v$ is a cube. A perfect matching is exactly a valid permutation. The following exhaustive check adds left vertices one at a time, seeking an alternating augmenting path by depth-first search. If an augmentation fails, no matching covers the processed prefix, so a perfect matching is impossible. A right vertex is searched once per augmentation; revisits are unnecessary on simple augmenting paths.
+\begin{verbatim}
+def admissible(n):
+    cubes = [k**3 for k in range(2, 10) if k**3 <= 2*n]
+    mate = [0]*(n+1)
+    def augment(u, seen):
+        for c in cubes:
+            v = c-u
+            if not 1 <= v <= n or seen[v]: continue
+            seen[v] = True
+            if not mate[v] or augment(mate[v], seen):
+                mate[v] = u
+                return True
+        return False
+    return all(augment(u,[False]*(n+1)) for u in range(1,n+1))
+small = [n for n in range(1,173) if admissible(n)]
+assert len(small) == 48 and small[-1] == 171
+assert all(admissible(n) for n in range(173,365))
+\end{verbatim}
+The cube loop is complete since $2\le u+v\le728$ over every tested size.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Manuscript drafting: Astra 6.2 High. Priority is not claimed.
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., A006063, \url{https://oeis.org/A006063}.
+\end{thebibliography}
+\end{document}

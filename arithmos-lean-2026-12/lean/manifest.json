@@ -1,0 +1,257 @@
+[
+  {
+    "id": "A245690",
+    "scope": "Dois contraexemplos, primeira ocorrência mínima e não primorial.",
+    "lean": "4.33.1",
+    "files": [
+      "A245690.lean",
+      "A245690.log"
+    ]
+  },
+  {
+    "id": "A319055",
+    "scope": "Fórmula comum das máximas para todas as partições admissíveis e n≥8.",
+    "lean": "4.33.1",
+    "files": [
+      "A319055.lean",
+      "A319055.log"
+    ]
+  },
+  {
+    "id": "A002104",
+    "scope": "Integral e congruências de potências primas, incluindo o caso diádico.",
+    "lean": "4.33.1",
+    "files": [
+      "A002104.lean",
+      "A002104.log"
+    ]
+  },
+  {
+    "id": "A211417",
+    "scope": "Divisibilidade universal e constante exata por MMC.",
+    "lean": "4.33.1",
+    "files": [
+      "A211417.lean",
+      "A211417.log"
+    ]
+  },
+  {
+    "id": "A006154",
+    "scope": "Periodicidade eventual, definição pela série formal; exigir também a cota explícita do artigo.",
+    "lean": "4.33.1",
+    "files": [
+      "A006154.lean",
+      "A006154.log"
+    ]
+  },
+  {
+    "id": "A276100-A276101",
+    "scope": "Integridade da função Gama real para os argumentos n/2, n/3 e n/5, sem hipóteses analíticas externas.",
+    "lean": "4.33.1",
+    "files": [
+      "A211417.lean",
+      "A276100Abstract.lean",
+      "A276100Full.lean",
+      "A211417.log",
+      "A276100Abstract.log",
+      "A276100Full.log"
+    ]
+  },
+  {
+    "id": "A167493",
+    "scope": "Ambas as cotas lineares da recorrência.",
+    "lean": "4.33.1",
+    "files": [
+      "A167493.lean",
+      "A167493.log"
+    ]
+  },
+  {
+    "id": "A390836",
+    "scope": "Prefixo filtrado exato e toda a cauda divisível por 24.",
+    "lean": "4.33.1",
+    "files": [
+      "A390836.lean",
+      "A390836.log"
+    ]
+  },
+  {
+    "id": "A386577",
+    "scope": "Contraexemplo de uma linha e família infinita por contagem de palavras de fatores. Fórmulas para três entradas da família e interpretação por Nat.primeFactorsList certificadas; fórmulas auxiliares para conteúdo binário arbitrário não são reivindicadas.",
+    "lean": "4.33.1",
+    "files": [
+      "A386577.lean",
+      "A386577PrimeFamily.lean",
+      "A386577.log",
+      "A386577PrimeFamily.log"
+    ]
+  },
+  {
+    "id": "A377113",
+    "scope": "Identidades exatas no modelo algébrico e nenhum termo divisível por 167.",
+    "lean": "4.33.1",
+    "files": [
+      "A377113.lean",
+      "A377113.log"
+    ]
+  },
+  {
+    "id": "A167234",
+    "scope": "Mínimo original, valores 1 e 2 únicos e fibras infinitas para cada k≥3 (todos os casos compostos incluídos).",
+    "lean": "4.33.1",
+    "files": [
+      "A167234.lean",
+      "A167234.log"
+    ]
+  },
+  {
+    "id": "A237053",
+    "scope": "Todos os valores não negativos exceto 2 aparecem infinitamente; 2 aparece só no índice zero. Inclui CRT e Dirichlet formalizados.",
+    "lean": "4.33.1",
+    "files": [
+      "A237053.lean",
+      "A237053.log"
+    ]
+  },
+  {
+    "id": "A166102",
+    "scope": "Classificação exata para todo m ímpar e identidade termo a termo A166102(n)=3 A166103(n), com enumerações crescentes certificadas.",
+    "lean": "4.33.1",
+    "files": [
+      "A166102Full.lean",
+      "A166102Full.log"
+    ]
+  },
+  {
+    "id": "A384890",
+    "scope": "Formalização do contador binário e comprimentos maximais exatamente 1, 2, 3.",
+    "lean": "4.33.1",
+    "files": [
+      "A384890.lean",
+      "A384890.log"
+    ]
+  },
+  {
+    "id": "A165300",
+    "scope": "Minimalidade gulosa, transições e alinhamento dos dígitos.",
+    "lean": "4.33.1",
+    "files": [
+      "A165300.lean",
+      "A165300.log"
+    ]
+  },
+  {
+    "id": "A090086",
+    "scope": "Implicação do menor pseudoprimo e prova de sua existência.",
+    "lean": "4.33.1",
+    "files": [
+      "A090086.lean",
+      "A090086.log"
+    ]
+  },
+  {
+    "id": "A253253",
+    "scope": "Permutação original decimal, e condição necessária e suficiente para a generalização em toda base e salto positivo.",
+    "lean": "4.33.1",
+    "files": [
+      "A253253.lean",
+      "A253253General.lean",
+      "A253253.log",
+      "A253253General.log"
+    ]
+  },
+  {
+    "id": "A134460",
+    "scope": "Primeiro salto e único salto congruente a 2 mod 4.",
+    "lean": "4.33.1",
+    "files": [
+      "A134460.lean",
+      "A134460.log"
+    ]
+  },
+  {
+    "id": "A119251",
+    "scope": "Contagem inclusiva no corte real, assíntota da enumeração crescente original e constante zeta literal certificadas numa única execução Lean 4.36.0; nenhum insumo analítico externo assumido.",
+    "lean": "4.36.0",
+    "files": [
+      "analitico436/A119251Exact436.lean",
+      "analitico436/A119251Exact436.log",
+      "analitico436/PIN-ANALYTIC.md",
+      "analitico436/replay436.sh"
+    ]
+  },
+  {
+    "id": "A236383-variante",
+    "scope": "Impossibilidade para todo comprimento de bloco positivo, apenas na variante.",
+    "lean": "4.33.1",
+    "files": [
+      "A236383Variant.lean",
+      "A236383Variant.log"
+    ]
+  },
+  {
+    "id": "A338444",
+    "scope": "Sequência original gulosa inclusa: bloco inicial, corridas de dois, escolha mínima, injetividade e cobertura dos livres de quadrados.",
+    "lean": "4.33.1",
+    "files": [
+      "A338444Bridge.lean",
+      "A338444Bridge.log"
+    ]
+  },
+  {
+    "id": "A374916",
+    "scope": "Escolha gulosa concreta, níveis de suporte e existência de cada primorial desde 6, sem reivindicar a conjectura de bijeção.",
+    "lean": "4.33.1",
+    "files": [
+      "A374916.lean",
+      "A374916.log"
+    ]
+  },
+  {
+    "id": "A365794",
+    "scope": "Igualdade de cada coeficiente do OEIS com os coeficientes de Stieltjes (caminhos de Dyck).",
+    "lean": "4.33.1",
+    "files": [
+      "A365794.lean",
+      "A365794.log"
+    ]
+  },
+  {
+    "id": "A028362",
+    "scope": "Fração deslocada e fórmula correta dos coeficientes da série atual, verificadas exatamente.",
+    "lean": "4.33.1",
+    "files": [
+      "A028362.lean",
+      "A028362.log"
+    ]
+  },
+  {
+    "id": "A086004",
+    "scope": "Impossibilidade de cinco rotações e certificado de quatro rotações, com a operação decimal formalizada.",
+    "lean": "4.33.1",
+    "files": [
+      "A086004.lean",
+      "A086004.log"
+    ]
+  },
+  {
+    "id": "A006063",
+    "scope": "Todos os tamanhos ≥173; classificação menor, bijeção, a(172) inadmissível e fórmula da enumeração.",
+    "lean": "4.33.1",
+    "files": [
+      "A006063.lean",
+      "A006063.log"
+    ]
+  },
+  {
+    "id": "A119537",
+    "scope": "Posto, anulação universal para n≥8 e sete determinantes iniciais em inteiros.",
+    "lean": "4.33.1",
+    "files": [
+      "A119537Rank.lean",
+      "A119537Bases.lean",
+      "A119537Rank.log",
+      "A119537Bases.log"
+    ]
+  }
+]

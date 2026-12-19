@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Two Counterexamples to the First-Occurrence Rules for A245690}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+For the least-divisor residue sequence A245690, the first occurrence of residue $6$ is $7\cdot233\#$, which is not a primorial. The same residue occurs at the squarefree integer $2341\#$, which is not a multiple of the first occurrence.
+\end{abstract}
+\section*{Definition and conjectures}
+For an admissible index $n$, let $p=p(n)$ be the least prime not dividing $n$, and let $d(n)$ be the least divisor of $n$ strictly greater than $p$. Write $a(n)=d(n)\bmod p$ for the least nonnegative residue and $f(x)=\min\{n:a(n)=x\}$ when this set is nonempty. The OEIS entry, attributed to K.~Spage \cite{A245690}, suggests that $f(x)$ is a primorial for $x>2$ and that every occurrence of $x$ is a multiple of $f(x)$. Here $q\#$ is the product of primes at most $q$.
+\begin{theorem}
+One has $f(6)=7\cdot233\#$ and $a(2341\#)=6$, but $7\cdot233\#\nmid2341\#$.
+\end{theorem}
+\begin{proof}
+Let $P=233\#$ and $n_0=7P$. Its least missing prime is $239$. The integers $240,241,242,243,244$ do not divide $n_0$: respectively they require $2^4$, the prime $241$, $11^2$, $3^5$, and $2^2$. In contrast $245=5\cdot7^2$ divides $n_0$, so $a(n_0)=6$.
+
+To prove minimality, a prime $p\le5$ cannot give residue $6$. For every prime $7\le p<239$, the finite certificate \cite{certificate} finds a divisor of the product of primes below $p$ in $[p+1,p+5]$. This product divides every index with least missing prime $p$. Therefore its least divisor above $p$ has residue at most $5$. If $p=239$, every such index is a multiple of $P$ and hence of $246=2\cdot3\cdot41$. The only candidate in $[240,246]$ congruent to $6$ is $245$, whose divisibility forces $7P\mid n$. Finally $p>239$ implies $239P\mid n$, and $239P>n_0$. Thus $f(6)=n_0$; its factor $7^2$ rules out a primorial.
+
+For $n_1=2341\#$ the least missing prime is $2347$. The five integers immediately above it are $4\cdot587$, $3^4\cdot29$, $2\cdot5^2\cdot47$, the prime $2351$, and $2^4\cdot3\cdot7^2$. None divides $n_1$. But $2353=13\cdot181$ does, so $a(n_1)=6$. Since $n_1>n_0$ and $n_1$ is squarefree, it is not a multiple of $n_0$.
+\end{proof}
+\section*{Reproducibility and scope}
+The supplied Python certificate uses trial division for primality and exact integer division for the finite check below $239$ and the two witnesses. The minimality argument covers the unbounded range of indices. No independent peer review or priority is claimed.
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0; the mission report identifies Astra 6.2 High.
+\begin{thebibliography}{9}
+\bibitem{A245690} OEIS Foundation Inc., A245690, \url{https://oeis.org/A245690}.
+\bibitem{certificate} Research supplement, \texttt{verify\_a245690.py}.
+\end{thebibliography}
+\end{document}

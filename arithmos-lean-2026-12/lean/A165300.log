@@ -1,0 +1,6 @@
+'A165300.word_decimal_length' depends on axioms: [propext, Quot.sound]
+'A165300.stream_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A165300.greedy_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A165300.block_paper' depends on axioms: [propext, Quot.sound]
+'A165300.transitions' depends on axioms: [propext, Quot.sound]
+'A165300.boundaryTransition' does not depend on any axioms

@@ -1,0 +1,5 @@
+'A086004.step_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A086004.step_unique' depends on axioms: [propext, Quot.sound]
+'A086004.no_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A086004.sharp' depends on axioms: [propext, Quot.sound]
+'A086004.article' depends on axioms: [propext, Classical.choice, Quot.sound]

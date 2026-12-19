@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{A Family of Positive-Shift Divisibilities for the Chebyshev Factorial Ratio}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+For each \(k\in\{2,3,5\}\) and \(r\ge1\), we give an explicit constant making the product of the positive shifts \(kn+i\), with \(1\le i\le r\) coprime to \(k\), divide the corresponding multiple of the factorial ratio in A211417.
+\end{abstract}
+
+\section*{The ratio and the positive shifts}
+Let
+\[
+ a(n)=\frac{(30n)!\,n!}{(15n)!\,(10n)!\,(6n)!},
+ \qquad
+ P_{k,r}(n)=\prod_{\substack{1\le i\le r\\ \gcd(i,k)=1}}(kn+i).
+\]
+Peter Bala posed the divisibility question for these shifts in the entry A211417 on 28 August 2025 \cite{A211417}.
+
+\begin{theorem}
+For \(k\in\{2,3,5\}\), \(r\ge1\), and all integers \(n\ge0\),
+\[
+ P_{k,r}(n)\ \bigm|\ C_{k,r}\,a(n),\qquad
+ C_{k,r}=\operatorname{lcm}(1,2,\ldots,B)^r,
+ \quad B=(30/k)r.
+\]
+\end{theorem}
+\begin{proof}
+By Legendre's formula, for any prime \(p\),
+\[
+ v_p(a(n))=\sum_{e\ge1} F(30n/p^e),\qquad
+ F(t)=\lfloor t\rfloor-\lfloor t/2\rfloor-\lfloor t/3\rfloor
+ -\lfloor t/5\rfloor+\lfloor t/30\rfloor .
+\]
+The value of \(F(t)\) depends only on \(\lfloor t\rfloor\) modulo \(30\). In fact, replacing \(t\) by \(t+30\) adds \(30-15-10-6+1=0\). A direct evaluation gives the value \(1\) on
+\[
+ \{1,2,3,4,5,7,8,9,11,13,14,17,19,23,29\}
+\]
+and \(0\) on the other residues. In particular \(a(n)\) is an integer.
+
+Write \(q=p^e\). If \(q>B\), then at most one eligible \(i\in[1,r]\) satisfies \(q\mid kn+i\), since the difference of two such \(i\)'s would be a nonzero multiple of \(q>r\). If this \(i\) exists, set \(u=(kn+i)/q\). Since \(kn+i\) is coprime to \(k\), so is \(u\). Furthermore,
+\[
+ \left\lfloor\frac{30n}{q}\right\rfloor
+ =\left\lfloor \frac{30}{k}u-\frac{30i}{kq}\right\rfloor
+ =\frac{30}{k}u-1.
+\]
+Here \(0<30i/(kq)<1\) by the choice of \(B\). The possible residues modulo \(30\) are \(14\) for \(k=2\), \(9,19\) for \(k=3\), and \(5,11,17,23\) for \(k=5\). All lie in the set on which \(F=1\). Thus each demand from a power \(q>B\) in \(v_p(P_{k,r}(n))\) is covered by the matching term of \(v_p(a(n))\).
+
+For \(q\le B\), there are at most \(r\) eligible values of \(i\). The number of positive prime powers \(p^e\le B\) is \(v_p(\operatorname{lcm}(1,\dots,B))\), so \(v_p(C_{k,r})\) covers all these remaining terms. The desired divisibility follows prime by prime.
+\end{proof}
+
+\section*{Scope and checks}
+This proves the full positive-shift family for the three specified values of \(k\). It does not give the least constants in Bala's individual examples or prove the separately stated family with negative shifts. The \(30\)-residue table appears explicitly in the proof and can be checked independently of any experiments on \(a(n)\).
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1. Priority is not claimed.
+\begin{thebibliography}{99}
+\bibitem{A211417} OEIS Foundation Inc., A211417, \url{https://oeis.org/A211417}.
+\end{thebibliography}
+\end{document}

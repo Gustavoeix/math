@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\usepackage{graphicx}
+\title{Infinite Fibres of the Least Modulus Separating the Divisors of an Integer}
+\author{Gustavo Souza Gonçalves}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
+\begin{abstract}
+Let \(a(n)\) be the least positive modulus in which the divisors of \(n\) have distinct residues. We answer the question in OEIS A167234 by proving that \(a(n)=k\) for infinitely many \(n\) for every \(k\ge3\). The values \(1\) and \(2\) occur only at \(n=1\) and \(n=2\), respectively.
+\end{abstract}
+
+\section*{Least separating moduli}
+For a positive integer \(n\), let \(D(n)\) denote its positive divisors. Define \(a(n)\) to be the least positive integer \(m\) for which reduction modulo \(m\) is injective on \(D(n)\). Such a modulus exists, for example \(m=n\). The sequence A167234, introduced by Franklin T. Adams-Watters in 2009, asks whether every value greater than \(2\) occurs infinitely often \cite{A167234}.
+
+\begin{theorem}
+For every integer \(k\ge3\), there are infinitely many \(n\) with \(a(n)=k\). Moreover, \(a(n)=1\) if and only if \(n=1\), and \(a(n)=2\) if and only if \(n=2\).
+\end{theorem}
+\begin{proof}
+A separating modulus must have at least as many residues as \(n\) has divisors. This gives the assertion for \(1\). If \(a(n)=2\), then \(n>1\) and \(n\) has at most two divisors, hence is prime. An odd prime collides with \(1\) modulo \(2\); the prime \(2\) does not.
+
+For the other values, we first describe a construction to be applied either to \(v=k\) or to the odd part \(v=k/2\). For every prime power \(q^a\) exactly dividing \(v\), choose a unit \(r_q\not\equiv1\pmod{q^a}\) with \(r_q\equiv1\pmod{q^{a-1}}\). Such a unit exists for odd \(q\), and for \(q=2\) when \(a\ge2\). By the Chinese remainder theorem and Dirichlet's theorem \cite{dirichlet}, choose distinct primes \(p_q>k\) satisfying
+\[
+p_q\equiv r_q\pmod{q^a},
+\qquad
+p_q\equiv1\pmod{s^j}
+\quad\text{whenever \(s\ne q\) is prime and \(s^j\le k\)}.
+\]
+The congruences for each \(s\) are nested, so they impose only the largest indicated power of \(s\); the resulting class is reduced. Write \(N=\prod_{q\mid v}p_q\). The \(q^a\)-coordinate of a divisor of \(N\) modulo \(v\) is \(r_q\) or \(1\) according as that divisor does or does not include \(p_q\). Thus distinct divisors of \(N\) have distinct residues modulo \(v\). If \(m\le k\) and \(v\nmid m\), choose \(q^a\mid v\) which does not divide \(m\), with \(q^a\) the exact power in \(v\). The imposed congruences then give \(p_q\equiv1\pmod m\): the \(q\)-part of \(m\) divides \(q^{a-1}\), and its other prime powers are covered. This provides a collision between \(1\) and \(p_q\) modulo \(m\).
+
+\smallskip
+\noindent\emph{Odd \(k\), or \(4\mid k\).} Take \(v=k\). All the required units exist. Modulus \(k\) separates \(D(N)\), and every smaller modulus admits the collision just described. Hence \(a(N)=k\).
+
+\smallskip
+\noindent\emph{\(k=2u\), with \(u>3\) odd.} Take \(v=u\). Some exact prime-power factor \(q^a\) of \(u\) is at least \(5\). In that coordinate choose \(r_q\notin\{1,2,2^{-1}\}\) modulo \(q^a\). If \(a=1\), there are at least four units, so this is possible. If \(a\ge2\), any nonidentity unit congruent to \(1\pmod{q^{a-1}}\) works, since neither \(2\) nor \(2^{-1}\) is \(1\) modulo the odd prime \(q\).
+
+Choose a new odd prime \(p\equiv2\pmod u\), and set \(n=2pN\). Modulo \(u\), neither two divisors of \(N\) nor two elements of \(pD(N)\) collide. There is also no collision between \(D(N)\) and \(pD(N)\): in the distinguished \(q^a\)-coordinate the quotient of two divisors of \(N\) lies in \(\{1,r_q,r_q^{-1}\}\), which excludes \(2\). The odd divisors of \(n\) therefore have distinct residues modulo \(u\), and multiplying by \(2\) gives the same result for the even divisors. Parity separates the two groups modulo \(2u\). Every \(m<2u\) with \(u\nmid m\) still has the collision \(1\equiv p_q\pmod m\). The only other \(m<2u\) is \(m=u\), for which the divisors \(p\) and \(2\) collide. This proves \(a(n)=2u\).
+
+\smallskip
+\noindent\emph{\(k=6\).} Take a prime \(p\equiv11\pmod{30}\) and \(n=2p\). The four divisors \(1,2,p,2p\) have residues \(1,2,5,4\) modulo \(6\). No modulus at most \(3\) can separate them; modulo \(4\) the divisors \(2p\) and \(2\) coincide, and modulo \(5\) the divisors \(p\) and \(1\) coincide.
+
+In each case at least one prime can vary through its fixed reduced progression while avoiding the finitely many other primes in the construction. This yields infinitely many distinct \(n\) for each \(k\ge3\).
+\end{proof}
+
+\section*{Scope}
+The argument proves infinite occurrence for every value \(k>2\). It does not address the separate question in A167234 about the asymptotic behavior of \(a(n)\).
+
+\par\medskip
+\noindent\textit{Research record.} ARITHMOS 5.1.0. The original batch records Astra 6.2 High. No independent peer review or priority claim is made.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{A167234} OEIS Foundation Inc., A167234, entry by Franklin T. Adams-Watters (2009), \url{https://oeis.org/A167234}.
+\bibitem{dirichlet} P. G. L. Dirichlet, \emph{Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enth\"alt}, 1837.
+\end{thebibliography}
+\end{document}
+
