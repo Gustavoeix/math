@@ -1,13 +1,12 @@
-# Bala's Eventual-Periodicity Conjecture for Odd-Block Ordered Partitions
+# A006154
 
-**OEIS:** [A006154](https://oeis.org/A006154)
+**Lean 4.33.1 verified.** Periodicidade eventual, definição pela série formal; exigir também a cota explícita do artigo.
 
-**Status:** Deductive proof; Lean verification pending.
+- [Article (PDF)](paper.pdf) · [LaTeX](paper.tex) · [First-page preview](showcase.png)
+- [Exact finite verifier](verify.py) (does not replace the Lean proof)
+- [Lean replay script](verify_lean.py)
+- [A006154.lean](A006154.lean)
+- [A006154.log](A006154.log)
+- [Previous manuscript and verifier](previous/)
 
-Factorial truncation gives explicit periods for arbitrary moduli, while a finite differential algebra supplies an independent proof.
-
-- [Manuscript (PDF)](paper.pdf)
-- [LaTeX source](paper.tex)
-- [Exact finite verifier](verify.py)
-
-Run `python3 verify.py`. Reconstructed from the supplied ARITHMOS 4.1 research archive. Finite diagnostics do not replace the universal arguments. See the manuscript for the scope and priority qualifications.
+Install Lean 4.33.1 and, if the source imports Mathlib, check out [Mathlib 0df444a360eaa60ab8c11dca51a86af692955474](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474) and prepare its build cache. Then run `python3 verify_lean.py --mathlib /path/to/mathlib` (omit the argument if no Mathlib imports are required). The replay checks the exit status and reported axioms.

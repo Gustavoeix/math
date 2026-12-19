@@ -1,0 +1,2 @@
+'A253253.surjective_of_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A253253.article' depends on axioms: [propext, Classical.choice, Quot.sound]

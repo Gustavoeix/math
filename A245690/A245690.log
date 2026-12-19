@@ -1,0 +1,4 @@
+'A245690.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245690.not_primorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245690.candidate' depends on axioms: [propext, Quot.sound]
+'A245690.other' depends on axioms: [propext, Quot.sound]

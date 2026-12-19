@@ -1,0 +1,75 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'_private.A119251Exact436.0.A119251.oneSimple_iff_unique_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.powerful_iff_unique_square_cube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.finite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.A119251Exact436.0.A119251.powerful_count_squarefree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.summable_powerful_reciprocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.powerful_reciprocal_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.summable_powerful_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.powerful_reciprocal_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.A119251Exact436.0.A119251.powerful_reciprocal_riemannZeta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.powerful_count_sqrt_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.finite_count_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.A119251Exact436.0.A119251.normalized_finite_tail_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251Inversion.invert_X_div_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251Inversion.countUpTo_enumerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251Inversion.counting_asymptotic_to_enumeration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.oneSimple_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.A119251Exact436.0.A119251.enumeration_from_counting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.Arithmos.Analytic436.countAP_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.Arithmos.Analytic436.actualPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.A119251Exact436.0.Arithmos.Analytic436.actualEventualPrimeWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.Arithmos.Analytic436.prime_excluding_finite_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.Arithmos.Analytic436.powerfulHead_pointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.Arithmos.Analytic436.powerfulHead_tannery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.Arithmos.Analytic436.powerfulHead_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.Arithmos.Analytic436.powerfulHead_limit_of_reciprocal_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.exact_real_cutoff_asymptotic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.exact_count_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.A119251Exact436.0.A119251.exact_count_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.A119251Exact436.0.A119251.exact_enumeration_asymptotic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.A119251Exact436.0.A119251.exact_constant_literal' depends on axioms: [propext, Classical.choice, Quot.sound]

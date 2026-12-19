@@ -1,0 +1,4 @@
+'A119537.every_det_zero_from_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A119537.direct_denumerant_det_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A119537.integer_denumerant_det_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A119537.exact_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

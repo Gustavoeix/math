@@ -8,69 +8,57 @@
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \setlength{\emergencystretch}{4em}
 \allowdisplaybreaks[2]
-\title{Bala's Eventual-Periodicity Conjecture for Odd-Block Ordered Partitions}
+\usepackage{graphicx}
+\title{Eventual Periodicity of Ordered Odd-Block Partitions Modulo Every Integer}
 \author{Gustavo Souza Gonçalves}
-\date{17 December 2026}
+\date{18 December 2026}
 \begin{document}
 \maketitle
-\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+% Compact display spacing to avoid isolated references on a second page.
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\noindent\textit{AI-assisted research manuscript.}\par
+\noindent\textit{The stated main result is formally verified in Lean 4.33.1; source and audit log accompany this manuscript.}\par
 \begin{abstract}
-We prove the eventual-periodicity assertion recorded in OEIS A006154 for ordered partitions into odd-sized blocks. A factorial truncation yields explicit bounds for arbitrary moduli, including even ones. A finite differential algebra provides a second proof. The least eventual period modulo $10$ is $4$.
+Let \(a(n)\) count ordered partitions of an \(n\)-element labelled set into blocks of odd size. For each positive modulus we prove that \(a(n)\) is eventually periodic, and give a bound for the start and an explicit common period.
 \end{abstract}
-\section*{The conjecture}
-Let $a_n$ count ordered partitions of an $n$-element set into nonempty blocks of odd cardinality, with $a_0=1$. Its exponential generating function is
+
+\section*{Odd blocks and the modulus}
+The ordered block counts form OEIS A006154 \cite{A006154}. Let
 \[
-\sum_{n\ge0}a_n\frac{t^n}{n!}=\frac{1}{1-\sinh t}.
+ c_{n,k}=n![x^n](\sinh x)^k,\qquad
+ a(n)=\sum_{k=0}^{n}c_{n,k}.
 \]
-Peter Bala's conjecture of 12 April 2023 in OEIS A006154 \cite{oeis} states that $(a_n\bmod m)$ is eventually periodic for every positive integer $m$.
+Indeed, \(\sinh x=\sum_{j\ge0}x^{2j+1}/(2j+1)!\) counts a single labelled odd block. Taking its \(k\)-th power counts an ordered list of \(k\) such blocks. Including the empty list gives the exponential generating function \(1/(1-\sinh x)\).
+
 \begin{theorem}
-Let $m\ge2$ and choose $K\ge1$ with $m\mid K!$. Put
+For \(m\ge2\), put \(M=m2^{m-1}\) and \(E=\max_{p\mid M}v_p(M)\), where the maximum ranges over primes. Then
 \[
-M=m2^{K-1},\qquad N=\max_{p\mid M}v_p(M),\qquad T=\varphi(M).
+ a(n+\lambda(M))\equiv a(n)\pmod m\qquad(n\ge E),
 \]
-Then $a_{n+T}\equiv a_n\pmod m$ for every $n\ge N$. For odd $m$ one may take $M=m$. In particular, for any odd prime $p$, $p-1$ is a period from $n=1$. Modulo $10$, the least eventual period is $4$, valid from $n=1$.
+where \(\lambda(M)\) is the exponent of the group of units modulo \(M\). In particular, the sequence is eventually periodic modulo every positive integer.
 \end{theorem}
-\section*{Factorial truncation and explicit bounds}
 \begin{proof}
-Let $b_{n,j}$ count ordered partitions into exactly $j$ odd blocks. Its exponential generating function is $\sinh(t)^j$. The symmetric group on the $j$ blocks acts freely, hence $j!\mid b_{n,j}$. Consequently
-\[
-a_n\equiv\sum_{j=0}^{K-1}b_{n,j}\pmod m.
-\]
-The exponential expansion gives the integral identity
-\[
-2^j b_{n,j}=\sum_{i=0}^{j}(-1)^i\binom ji(j-2i)^n,
-\]
-with $0^0=1$. For every integer $z$ and every $p^e\parallel M$, if $p\mid z$ both $z^n$ and $z^{n+T}$ vanish modulo $p^e$ when $n\ge e$; otherwise Euler's theorem gives equality because $\varphi(p^e)\mid T$. The Chinese remainder theorem gives $z^{n+T}\equiv z^n\pmod M$ for $n\ge N$. Applying this to each summand proves
-\[
-M\mid 2^j(b_{n+T,j}-b_{n,j}).
-\]
-Since $j\le K-1$, cancellation over the integers yields $m\mid b_{n+T,j}-b_{n,j}$. If $m$ is odd, work modulo $m$ directly and invert $2^j$. Summing the truncated terms proves the stated shift.
+The symmetric group on \(k\) letters acts freely by reordering the \(k\) blocks of an ordered partition: the blocks are nonempty and disjoint. Hence \(k!\mid c_{n,k}\). If \(k\ge m\), then \(m\mid k!\), so those terms can be discarded uniformly in \(n\).
 
-For $m=2$, only $j=0,1$ contribute, so $a_n\equiv n\pmod2$ for $n\ge1$. For $m=5$ the odd-prime result yields period $4$ from $n=1$. Combining them gives period $4$ modulo $10$, with cycle $1,2,7,2$. None of its shifts by $1,2,3$ preserve the entire cycle, so its least eventual period is $4$. Modulo $1$ the assertion is immediate.
-\end{proof}
-\section*{An independent finite algebra proof}
-\begin{proof}[Second proof of eventual periodicity]
-Let
+For each fixed \(k<m\), expanding \((e^x-e^{-x})^k\) gives
 \[
-A=(\mathbb Z/m\mathbb Z)[x,y]/(x^m,y^2-1-x^2).
+ 2^kc_{n,k}=\sum_{j=0}^k(-1)^j\binom{k}{j}(k-2j)^n.
 \]
-The derivation $\delta x=y$, $\delta y=x$ descends to $A$, since $\delta(x^m)=mx^{m-1}y=0$ and $\delta(y^2-1-x^2)=0$. Monic reduction gives a unique representative $U(x)+yV(x)$ with both degrees less than $m$. Thus $A$ has $m^{2m}$ elements.
+For every integer \(c\), including zero and negative values, and every prime power \(p^e\) exactly dividing \(M\), the following holds when \(n\ge E\). If \(p\mid c\), both \(c^n\) and \(c^{n+\lambda(M)}\) vanish modulo \(p^e\). If \(p\nmid c\), then \(c^{\lambda(M)}\equiv1\pmod{p^e}\), since the reduction of the unit group onto the \(p^e\)-component is surjective by the Chinese remainder theorem. Thus \(c^n\equiv c^{n+\lambda(M)}\pmod M\).
 
-Put $f=\sum_{j=0}^{m-1}x^j$. Substituting $x=\sinh t$ and $y=\cosh t$, the chain rule identifies $a_n$ with evaluation at $(0,1)$ of $\delta^n(1-x)^{-1}$ in the integer localization
-\[
-\mathbb Z[x,y,(1-x)^{-1}]/(y^2-1-x^2).
-\]
-This ring maps to $A$ because $(1-x)f=1$ there. Reduction commutes with derivation and evaluation, giving $a_n\bmod m=\operatorname{ev}_{(0,1)}(\delta^nf)$. Iterating a fixed map on a finite set is eventually periodic by the pigeonhole principle. Both the preperiod and period are bounded by $m^{2m}$.
+Apply this to the numerator of each \(c_{n,k}\). Since \(2^k\mid M\) and \(M/2^k\) is a multiple of \(m\), division gives \(c_{n+\lambda(M),k}\equiv c_{n,k}\pmod m\). Sum over \(k<m\). The modulus \(1\) is trivial.
 \end{proof}
-\section*{Verification and scope}
-The supplied verifier was executed successfully: 5929 three-way comparisons and 1960 shift checks across 49 moduli. The proofs are independent of these diagnostics. The archive notes related work on the distinct even-block sequence A005046 \cite{related}. Priority for the present result and novelty of the methods have not been established.
+
+\section*{Scope}
+Peter Bala posed the eventual-periodicity question in the OEIS entry on 12 April 2023. The bound above is not asserted to give the least period or the earliest start. The argument is valid for all moduli without a finite numerical search.
 
 \par\medskip
-\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS 4.1 research archive. No independent peer review or Lean certification has been performed. Literature and attribution statements follow the archive and have not been independently rechecked for priority.
-\begin{thebibliography}{9}
-\setlength{\itemsep}{0pt}
-\setlength{\parskip}{0pt}
-\bibitem{oeis} OEIS Foundation Inc., A006154, \url{https://oeis.org/A006154}.
-\bibitem{related} OEIS Foundation Inc., A005046, \url{https://oeis.org/A005046}.
+\noindent\textit{Research record.} ARITHMOS 5.1. Priority is not claimed.
+\small
+\begin{thebibliography}{99}
+\bibitem{A006154} OEIS Foundation Inc., A006154, \url{https://oeis.org/A006154}.
 \end{thebibliography}
 \end{document}

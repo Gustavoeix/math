@@ -1,0 +1,36 @@
+../A338444Bridge.lean:41:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../A338444Bridge.lean:70:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'A338444.every_squarefree_appears_in_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.prime_appears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.odd_squarefree_appears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.oddStream_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.exact_odd_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.boundary_eligibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.second_eligibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.third_eligibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.fourth_eligibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+../A338444Bridge.lean:379:23: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'A338444.block_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.full_block_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.first_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.greedy_after_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.permutation_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.exact_two_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A338444.lexicographic_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'A365794.generic_contraction' depends on axioms: [propext, Quot.sound]
+'A365794.contraction_A365794' depends on axioms: [propext, Quot.sound]
+'A365794.stieltjes_A365794' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A365794.stieltjes_reciprocal_coeff' depends on axioms: [propext, Quot.sound]
+'A365794.stieltjes_series_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A365794.A365794_even_and_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A365794.ordinary_stieltjes_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A365794.A365794_ordinary_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]

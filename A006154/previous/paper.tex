@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{Bala's Eventual-Periodicity Conjecture for Odd-Block Ordered Partitions}
+\author{Gustavo Souza Gonçalves}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. Lean formalization not yet verified.}\par
+\begin{abstract}
+We prove the eventual-periodicity assertion recorded in OEIS A006154 for ordered partitions into odd-sized blocks. A factorial truncation yields explicit bounds for arbitrary moduli, including even ones. A finite differential algebra provides a second proof. The least eventual period modulo $10$ is $4$.
+\end{abstract}
+\section*{The conjecture}
+Let $a_n$ count ordered partitions of an $n$-element set into nonempty blocks of odd cardinality, with $a_0=1$. Its exponential generating function is
+\[
+\sum_{n\ge0}a_n\frac{t^n}{n!}=\frac{1}{1-\sinh t}.
+\]
+Peter Bala's conjecture of 12 April 2023 in OEIS A006154 \cite{oeis} states that $(a_n\bmod m)$ is eventually periodic for every positive integer $m$.
+\begin{theorem}
+Let $m\ge2$ and choose $K\ge1$ with $m\mid K!$. Put
+\[
+M=m2^{K-1},\qquad N=\max_{p\mid M}v_p(M),\qquad T=\varphi(M).
+\]
+Then $a_{n+T}\equiv a_n\pmod m$ for every $n\ge N$. For odd $m$ one may take $M=m$. In particular, for any odd prime $p$, $p-1$ is a period from $n=1$. Modulo $10$, the least eventual period is $4$, valid from $n=1$.
+\end{theorem}
+\section*{Factorial truncation and explicit bounds}
+\begin{proof}
+Let $b_{n,j}$ count ordered partitions into exactly $j$ odd blocks. Its exponential generating function is $\sinh(t)^j$. The symmetric group on the $j$ blocks acts freely, hence $j!\mid b_{n,j}$. Consequently
+\[
+a_n\equiv\sum_{j=0}^{K-1}b_{n,j}\pmod m.
+\]
+The exponential expansion gives the integral identity
+\[
+2^j b_{n,j}=\sum_{i=0}^{j}(-1)^i\binom ji(j-2i)^n,
+\]
+with $0^0=1$. For every integer $z$ and every $p^e\parallel M$, if $p\mid z$ both $z^n$ and $z^{n+T}$ vanish modulo $p^e$ when $n\ge e$; otherwise Euler's theorem gives equality because $\varphi(p^e)\mid T$. The Chinese remainder theorem gives $z^{n+T}\equiv z^n\pmod M$ for $n\ge N$. Applying this to each summand proves
+\[
+M\mid 2^j(b_{n+T,j}-b_{n,j}).
+\]
+Since $j\le K-1$, cancellation over the integers yields $m\mid b_{n+T,j}-b_{n,j}$. If $m$ is odd, work modulo $m$ directly and invert $2^j$. Summing the truncated terms proves the stated shift.
+
+For $m=2$, only $j=0,1$ contribute, so $a_n\equiv n\pmod2$ for $n\ge1$. For $m=5$ the odd-prime result yields period $4$ from $n=1$. Combining them gives period $4$ modulo $10$, with cycle $1,2,7,2$. None of its shifts by $1,2,3$ preserve the entire cycle, so its least eventual period is $4$. Modulo $1$ the assertion is immediate.
+\end{proof}
+\section*{An independent finite algebra proof}
+\begin{proof}[Second proof of eventual periodicity]
+Let
+\[
+A=(\mathbb Z/m\mathbb Z)[x,y]/(x^m,y^2-1-x^2).
+\]
+The derivation $\delta x=y$, $\delta y=x$ descends to $A$, since $\delta(x^m)=mx^{m-1}y=0$ and $\delta(y^2-1-x^2)=0$. Monic reduction gives a unique representative $U(x)+yV(x)$ with both degrees less than $m$. Thus $A$ has $m^{2m}$ elements.
+
+Put $f=\sum_{j=0}^{m-1}x^j$. Substituting $x=\sinh t$ and $y=\cosh t$, the chain rule identifies $a_n$ with evaluation at $(0,1)$ of $\delta^n(1-x)^{-1}$ in the integer localization
+\[
+\mathbb Z[x,y,(1-x)^{-1}]/(y^2-1-x^2).
+\]
+This ring maps to $A$ because $(1-x)f=1$ there. Reduction commutes with derivation and evaluation, giving $a_n\bmod m=\operatorname{ev}_{(0,1)}(\delta^nf)$. Iterating a fixed map on a finite set is eventually periodic by the pigeonhole principle. Both the preperiod and period are bounded by $m^{2m}$.
+\end{proof}
+\section*{Verification and scope}
+The supplied verifier was executed successfully: 5929 three-way comparisons and 1960 shift checks across 49 moduli. The proofs are independent of these diagnostics. The archive notes related work on the distinct even-block sequence A005046 \cite{related}. Priority for the present result and novelty of the methods have not been established.
+
+\par\medskip
+\noindent\textit{Verification status.} Reconstructed from the supplied ARITHMOS 4.1 research archive. No independent peer review or Lean certification has been performed. Literature and attribution statements follow the archive and have not been independently rechecked for priority.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{oeis} OEIS Foundation Inc., A006154, \url{https://oeis.org/A006154}.
+\bibitem{related} OEIS Foundation Inc., A005046, \url{https://oeis.org/A005046}.
+\end{thebibliography}
+\end{document}
