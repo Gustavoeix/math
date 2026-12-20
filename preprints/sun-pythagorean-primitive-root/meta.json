@@ -1,0 +1,30 @@
+{
+  "title": "Sun's Pythagorean Primitive-Root Conjecture under Dirichlet GRH",
+  "author": "Gustavo Souza Gonçalves",
+  "research_model": "GPT 6.2 Astra",
+  "oeis": "A260960",
+  "classification": "Formally verified reduction with additional explicit hypotheses",
+  "theorem": "Sun.reduction",
+  "open_inputs": [
+    "CharacterBounds",
+    "db with Valid db",
+    "FiniteCoverage (db.map Record.p)",
+    "Reciprocity",
+    "Tables",
+    "DecimalBound"
+  ],
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "kernel_replay_modules": 12,
+  "axiom_audits": 42,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "native_decide": false,
+  "checked_runtime_witnesses": 317284,
+  "formal_prefix_exclusive": 100,
+  "hosted_ci_run": false,
+  "latex_supplied": false
+}

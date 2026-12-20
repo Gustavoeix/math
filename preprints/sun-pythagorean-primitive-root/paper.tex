@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\hypersetup{pdfauthor={Gustavo Souza Gonçalves}}
+\title{Sun's Pythagorean primitive-root conjecture under Dirichlet GRH}
+\author{Gustavo Souza Gonçalves}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{Research model: GPT 6.2 Astra\quad Formalization model: GPT 6.3 Astra}\par
+\begin{abstract}
+Let $p>7$ be prime. Sun conjectured that there is a Pythagorean triple with all sides below $p$ and area a primitive root modulo $p$. We present a computer-assisted argument assuming the generalized Riemann hypothesis for Dirichlet $L$-functions and the stated external and finite computational inputs. A triangle constructed from the least quadratic nonresidue is scaled by an integer chosen through a smoothed multiplicative-character sieve. Exact interval inequalities, finite enumeration and published pseudosquare bounds cover the remaining primes. A Lean formalization verifies the reduction with additional explicit hypotheses; a complete formal proof under GRH alone remains unfinished.
+\end{abstract}
+
+\section*{Introduction}
+The following conjecture of Zhi-Wei Sun is recorded in OEIS A260960 \cite{sun}. Wu and Ni \cite{wu} established it for all sufficiently large primes by Burgess-type bounds. Here we give a conditional argument covering every prime, subject to the stated estimates, finite coverage and table inputs.
+\begin{theorem}\label{thm}
+Assume the generalized Riemann hypothesis (GRH) for Dirichlet $L$-functions and the validity of the character estimates, finite coverage and pseudosquare inputs detailed below. For every prime $p>7$, there exist $a,b,c\in\Z\cap(0,p)$ such that
+\[
+ a^2+b^2=c^2,\qquad \ord_p(ab/2)=p-1.
+\]
+\end{theorem}
+The notation $\ord_p$ denotes multiplicative order in $\F_p^\times$. The analytic input from GRH is the explicit bound $r(p)<(\log p)^2$ for the least positive quadratic nonresidue $r(p)$, established by Lamzouri, Li and Soundararajan \cite[Corollary 1.1]{lls}. The proof also uses published computational minima for pseudosquares and the finite certificates described below. All logarithms are natural.
+
+\section*{A base triangle and scaling}
+\begin{lemma}\label{base}
+For $p>2\cdot10^6$, let $r=r(p)$. There exists an integer Pythagorean triple with area $A$ a nonzero quadratic nonresidue modulo $p$ and hypotenuse $c$ satisfying
+\[
+ c\le \max\{17,(r^2+1)/2\}.
+\]
+If $H=\lfloor(p-1)/c\rfloor\ge1$, its scales by $1\le t\le H$ have all sides below $p$ and area $At^2$.
+\end{lemma}
+\begin{proof}
+If $r$ is odd, set $m=(r+1)/2$, $n=(r-1)/2$. Both $m,n$ are positive and less than $r$, so they are quadratic residues modulo $p$. The triple
+\[
+ (r,2mn,m^2+n^2)
+\]
+has area $A=rmn$ and hypotenuse $(r^2+1)/2$. Its area is a nonresidue by multiplicativity of the Legendre symbol. If $r=2$, use one of $(5,12,13)$ and $(8,15,17)$, with respective areas $30$ and $60$. They have opposite, nonzero Legendre symbols because $2$ is a nonresidue and $p>2\cdot10^6$. Scaling proves the last assertion.
+\end{proof}
+Let $Q$ be the set of distinct odd prime factors of $p-1$. Since $At^2$ is already a quadratic nonresidue for $1\le t\le H$, it is primitive precisely when it is not a $q$th power for every $q\in Q$. We exploit the latter characterization in the cyclic group $\F_p^\times$.
+
+\section*{A smoothed multiplicative-character sieve}
+For $E\subseteq Q$, set $\theta(E)=\prod_{q\in E}(1-1/q)$ and $W=2^{|E|}$. Let $C_E$ be the weighted count of $1\le t\le H$ such that $At^2$ is not a $q$th power for each $q\in E$, with weights
+\[
+ \lambda_t=2\left(1-\frac{t}{H+1}\right),\qquad \sum_{t=1}^H\lambda_t=H.
+\]
+Write $T=Q\setminus E$, $s=|T|$, and, when $s\ge1$, put $\delta=1-\sum_{q\in T}1/q$.
+\begin{proposition}\label{sieve}
+Suppose $H\ge1$, and if $s\ge1$ suppose $\delta>0$. A sufficient condition for a primitive-root area is
+\begin{equation}\label{criterion}
+ H>C\sqrt p,\qquad C=\begin{cases}
+ W-1,&s=0,\\
+ W\big((s-1)/\delta+2\big)-1,&s\ge1.
+ \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $x\in\F_p^\times$ the indicator of not being a $q$th power equals
+\[
+ \left(1-\frac1q\right)\left(1-\frac1{q-1}\sum_{\ord\chi=q}\chi(x)\right).
+\]
+Indeed, the sum over the characters of exact order $q$ is $q-1$ on $q$th powers and $-1$ otherwise. Products of nontrivial characters of distinct prime orders have nontrivial odd squarefree order; hence their squares are nonprincipal and even.
+
+For such a product $\psi$, extend the character at zero by $0$. Define the symmetric weight $w(u)=1-|u|/(H+1)$ for $|u|\le H$ and zero elsewhere on $\F_p$. The inequality $2H<p$ follows from $c\ge5$. Thus $w$ is the circular autocorrelation of the indicator of $\{0,\ldots,H\}$ divided by $H+1$. With the unnormalized Fourier transform, $\widehat w$ is nonnegative and $\sum_{\xi\in\F_p}\widehat w(\xi)=p w(0)=p$. The Gauss-sum bound for a nonprincipal multiplicative character gives
+\begin{equation}\label{gauss}
+ \left|\sum_{t=1}^H\lambda_t\psi(t)^2\right|
+ =\left|\sum_{u\in\F_p}w(u)\psi(u)^2\right|\le\sqrt p.
+\end{equation}
+The equality uses evenness and the character value at zero; the inequality follows from Fourier inversion and the magnitude $\sqrt p$ of the nonzero-frequency Gauss sums.
+
+Expanding the indicators, the normalized total absolute coefficient mass is $W$, of which $1$ is the principal contribution. The phase $\psi(A)$ does not change the absolute value. Hence
+\begin{equation}\label{core}
+ \left|C_E/\theta(E)-H\right|\le(W-1)\sqrt p.
+\end{equation}
+For $q\in T$, subtracting the terms without a new nonprincipal character gives
+\[
+ |C_{E\cup\{q\}}-\theta(\{q\})C_E|
+ \le\theta(E)\theta(\{q\})W\sqrt p.
+\]
+If $s=0$, \eqref{core} proves the assertion. Otherwise the pointwise union inequality with nonnegative weights yields
+\[
+ C_Q\ge\sum_{q\in T}C_{E\cup\{q\}}-(s-1)C_E.
+\]
+Since $\sum_{q\in T}\theta(\{q\})=s-1+\delta$, the last two inequalities give
+\[
+ C_Q/\theta(E)\ge\delta H-\big[W(s-1+2\delta)-\delta\big]\sqrt p.
+\]
+Condition \eqref{criterion} makes this positive, so at least one admissible scale exists.
+\end{proof}
+
+\section*{Uniform interval certificates}
+Let $P_1,P_2,\ldots$ be the odd primes in increasing order. For $k=|Q|$ the ordered elements of $Q$ satisfy $q_i\ge P_i$, and $p\ge2\prod_{i=1}^k P_i+1$. For each $0\le j\le k$, take the first $j$ factors as the core. Define $C_k$ as the minimum of the coefficient in \eqref{criterion}, computed with the first $k$ odd primes in place of $Q$, over all such $j$ for which $\delta>0$ (or $j=k$). The actual ordered factors give a $\delta$ no smaller, so the actual coefficient for that choice of $j$ is at most $C_k$.
+
+Suppose $p\in[L,U)$ and $r(p)\le R$ for an integer $R$. Set
+\[
+ c_0=\max\{17,\lfloor(R^2+1)/2\rfloor\},\qquad
+ B_k=\max\left\{L,2\prod_{i=1}^kP_i+1\right\}.
+\]
+Since $H\ge(p-c_0-1)/c_0$, and $(p-c_0-1)/\sqrt p$ is increasing for positive $p$, it is enough to check
+\begin{equation}\label{exact}
+ B_k>c_0+1,\qquad (B_k-c_0-1)^2>c_0^2 C_k^2B_k
+\end{equation}
+for every $k$ with $2\prod_{i=1}^kP_i+1<U$. This involves only integer and rational arithmetic. The supplied scripts generate the odd primes by trial division, optimize the choice of $j$, and test \eqref{exact}. The list of odd primes below $500$ is sufficient for all upper endpoints used in the proof.
+
+\section*{Finite verification below $10^{12}$}
+The finite certificates supplied with this manuscript use the following coverage argument. Their reported output is recorded in Table \ref{finite}; the code and witness tables are supplied separately so that the coverage, not merely the individual witnesses, can be reproduced.
+\subsection*{Primes up to $10^9$}
+For $7<p\le10^6$, enumerate the primes by a sieve and search a pool of scaled Euclidean triples. For $10^6<p\le2\cdot10^6$, use the construction of Lemma \ref{base} (its argument is equally valid for these primes). In both ranges check the Pythagorean identity, side bounds and order by exact modular exponentiation. The two lists cover $148929$ eligible primes.
+
+For $2\cdot10^6<p\le10^9$, enumerate the primes by segmented Eratosthenes. For each prime, compute the least nonresidue using quadratic reciprocity and Euler's criterion, and test \eqref{criterion} using the rational worst-case coefficients for all feasible $k$. If the sieve does not certify the prime, find a scale directly and check the order. The saved run reports $50698601$ primes, of which $50637260$ satisfy the sieve test and $61341$ have explicit witnesses. A separate routine recomputes the orders of these witnesses and checks the total prime count.
+
+\subsection*{Primes between $10^9$ and $10^{12}$}
+For the three intervals $[10^9,10^{10})$, $[10^{10},10^{11})$, $[10^{11},10^{12})$, respectively, \eqref{exact} holds for $R=37,61,109$. It remains to enumerate only primes with $r>R$. Such a prime has $(2/p)=1$, and therefore $p\equiv1$ or $7\pmod8$. Put $x=p$ in the former case and $x=-p$ in the latter. Quadratic reciprocity implies
+\[
+ x\equiv1\pmod8,\qquad \left(\frac{x}{q}\right)=\left(\frac{q}{p}\right)=1
+ \quad(3\le q\le R,\ q\text{ prime}).
+\]
+The Chinese remainder theorem enumerates all residues of $x$ satisfying these conditions for $q\le23$: there are $142560$ classes modulo $892371480$. Enumerate both signs and all blocks meeting the specified intervals, retain those satisfying the further tests up to $R$, and test primality by trial division by primes up to $10^6$. For every prime retained, the supplied search finds a scale for the base triangle; a second program checks each witness's primality, side bounds, identity, uniqueness and multiplicative order. The saved counts are $95616$, $11380$ and $18$ respectively. Completeness here rests on the CRT enumeration and primality tests, not on the witness list alone.
+
+\begin{table}[htbp]
+\centering
+\caption{Reported finite certificate counts.}\label{finite}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Range & Primes covered by sieve & Explicit witnesses\\
+\midrule
+$(7,2\cdot10^6]$ & --- & $148929$\\
+$(2\cdot10^6,10^9]$ & $50637260$ & $61341$\\
+$(10^9,10^{10})$ & $r\le37$ & $95616$\\
+$(10^{10},10^{11})$ & $r\le61$ & $11380$\\
+$(10^{11},10^{12})$ & $r\le109$ & $18$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The decimal-power endpoints are composite. Thus they cause no omitted prime. The recorded finite certificates are not Lean proofs.
+
+\section*{A bridge using pseudosquares}
+For a prime bound $R$, let $L_R$ denote the least positive nonsquare integer congruent to $1$ modulo $8$ which is a nonzero quadratic residue modulo each odd prime $q\le R$. Let $N_R$ be the least positive integer congruent to $7$ modulo $8$ such that $(-N_R/q)=1$ for all the same primes. If $p>R$ and $r(p)>R$, the reciprocity argument of the preceding section gives $p\ge L_R$ or $p\ge N_R$; a prime is not a square. Consequently $p<\min(L_R,N_R)$ implies $r(p)\le R$.
+
+The following positive and negative pseudosquare bounds are the table inputs used in the argument. The later audit matches the positive entries against Sorenson \cite{sorenson}; the transcription and minimality of the negative entries attributed to \cite{lukes} remain unverified. These bounds are explicit external inputs, not independently certified minima.
+\begin{table}[htbp]
+\centering\small
+\caption{Pseudosquare inputs to the interval certificate.}\label{pseudo}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Interval & $R$ & $L_R$ & $N_R$\\
+\midrule
+$[10^{12},10^{13})$ & 157 & 112434732901969 & 47375970146951\\
+$[10^{13},10^{14})$ & 179 & 178936222537081 & 493092541684679\\
+$[10^{14},10^{15})$ & 193 & 2854909648103881 & 1088144332169831\\
+$[10^{15},3\cdot10^{18})$ & 263 & 10198100582046287689 & 3546374752298322551\\
+\bottomrule
+\end{tabular}
+\end{table}
+For every row, the upper endpoint is at most both listed minima. The exact comparisons \eqref{exact} hold for each row, as checked by \texttt{gap\_certificate.py}. Consequently, conditional on the table inputs, reciprocity and the character estimates, the range $[10^{12},10^{17})$ requires no GRH.
+
+\section*{The remaining infinite range under GRH}
+Assume GRH for Dirichlet $L$-functions. By \cite[Corollary 1.1]{lls}, $r(p)<(\log p)^2$ for prime $p\ge5$. If $17\le m\le73$ and $p\in[10^m,10^{m+1})$, then
+\[
+ r(p)\le R_m=\left\lfloor\left(\frac{7(m+1)}3\right)^2\right\rfloor,
+\]
+since $\log 10<7/3$. The latter inequality follows already by summing the Taylor series of $e^{7/3}$ through degree eight. The supplied rational certificate \texttt{final\_analytic\_certificate.py} checks \eqref{exact} with $R=R_m$ in all 57 consecutive intervals, covering $[10^{17},10^{74})$.
+
+It remains to treat $p\ge10^{74}$. Write $\ell=\log p$. We have $c\le\ell^4$ by Lemma \ref{base}, as $\ell>148$. Also $p\ge2(\ell^4+1)$, verified at $10^{74}$ using $\log10<7/3$ and thereafter by monotonicity of $p/(\ell^4+1)$. Therefore $H\ge p/(2c)\ge p/(2\ell^4)$. There are 53 odd primes below $256$. Every larger odd prime $q$ satisfies $2\le q^{1/8}$, so
+\[
+ W=2^{|Q|}\le 2^{53}\prod_{q\in Q}q^{1/8}<2^{53}p^{1/8}.
+\]
+At $p=10^{74}$ we have $p^{3/8}>2^{54}\ell^4$: raising to the eighth power and replacing $\ell$ on the right by $7\cdot74/3$ reduces this to an exact rational comparison. The ratio $p^{3/8}/\ell^4$ increases for $\ell>32/3$. Hence for the whole remaining range,
+\[
+ H\ge\frac{p}{2\ell^4}>2^{53}p^{5/8}>W\sqrt p.
+\]
+Apply Proposition \ref{sieve} with $E=Q$. Together with the preceding intervals this proves Theorem \ref{thm}, conditional on GRH and the stated external and finite computational inputs. \hfill$\square$
+
+\section*{Reproducibility and status}
+The accompanying verification folder contains the standalone finite searches, witnesses, exact inequality scripts and recorded outputs. In particular, the numerical bounds in the interval certificates, pseudosquare bridge and GRH argument can be checked with rational arithmetic rather than floating-point estimation. The large finite enumeration can be regenerated with a C++17 compiler supporting 128-bit integers. See the accompanying README for commands and dependencies. The verification of the completeness of the large finite runs requires running the enumeration itself; the witness audit alone does not establish that completeness.
+
+No external formalization of GRH was authenticated or integrated in the Lean project. The GRH implication for the least-nonresidue bound, and the conversion to the integer decimal bound used in Lean, remain external to the formal proof. No independent academic review or priority determination is claimed.
+
+\par\medskip
+\section*{Formal verification in Lean}
+The accompanying formalization \cite{formal} is classified as a \emph{formally verified reduction with additional explicit hypotheses}. In Lean 4.19.0 and Mathlib v4.19.0, \texttt{Sun.reduction} proves the original existential assertion from the explicit inputs \texttt{CharacterBounds}, a witness database satisfying \texttt{Valid}, \texttt{FiniteCoverage}, \texttt{Reciprocity}, \texttt{Tables} and \texttt{DecimalBound}. These inputs respectively cover the discrepancy estimates, database validity and completeness, signed reciprocity, pseudosquare bounds and the analytic nonresidue cap.
+
+The published logs record a successful build, 42 theorem axiom audits and kernel replay of 12 modules by \texttt{lean4checker}. The algebraic construction, order criterion, sieve positivity conditional on its estimates, 65 numerical bins (including 57 logarithmic intervals), infinite-range growth and CRT inclusion are formalized. A separate runtime check accepted 317,284 individual witness records; that check does not establish kernel-certified database validity or exhaustive coverage below $10^{12}$. The character estimates, full reciprocity and table inputs, and the derivation of the analytic cap from GRH remain to be certified. The principal theorem uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, without custom axioms or \texttt{native\_decide}; the remaining mathematical assumptions are explicit in its type. No complete Lean proof under GRH alone is claimed. Model credits are supplied by the author.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{sun} Z.-W. Sun, conjecture recorded in OEIS A260960, \url{https://oeis.org/A260960}; problem record: \url{https://lefttosolve.com/p/oeis-a260960}.
+\bibitem{wu} H.-L. Wu and H.-X. Ni, \emph{On the Burgess bound and Pythagorean triples involving primitive roots}, arXiv:2608.04391 (2026), \url{https://arxiv.org/abs/2608.04391}.
+\bibitem{lls} Y. Lamzouri, X. Li and K. Soundararajan, \emph{Conditional bounds for the least quadratic non-residue and related problems}, Math. Comp. \textbf{84} (2015), 2391--2412, \url{https://arxiv.org/abs/1309.3595}.
+\bibitem{lukes} R. F. Lukes, C. D. Patterson and H. C. Williams, \emph{Some results on pseudosquares}, Math. Comp. \textbf{65} (1996), 361--372, Tables 4.1--4.2, \url{https://cr.yp.to/bib/1996/lukes.pdf}.
+\bibitem{sorenson} J. P. Sorenson, \emph{Sieving for pseudosquares and pseudocubes in parallel using doubly-focused enumeration and wheel datastructures}, \url{https://arxiv.org/abs/1001.3316}.
+
+\bibitem{formal} G. S. Gonçalves, Lean 4 formalization and verification records for A260960, \url{https://github.com/Gustavoeix/math/tree/main/lean/sun-pythagorean-primitive-root}.
+
+\end{thebibliography}
+\end{document}

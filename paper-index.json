@@ -1,0 +1,660 @@
+[
+  {
+    "id": "A160823",
+    "title": "A Binomially Weighted Schröder Transform",
+    "slug": "binomially-weighted-schroder-transform",
+    "preprint": "preprints/binomially-weighted-schroder-transform",
+    "lean": null
+  },
+  {
+    "id": "A174107",
+    "title": "A Catalan Composition with a Cyclotomic Denominator",
+    "slug": "catalan-composition-cyclotomic-denominator",
+    "preprint": "preprints/catalan-composition-cyclotomic-denominator",
+    "lean": null
+  },
+  {
+    "id": "A184120",
+    "title": "A Catalan Substitution with a Quadratic Denominator",
+    "slug": "catalan-substitution-quadratic-denominator",
+    "preprint": "preprints/catalan-substitution-quadratic-denominator",
+    "lean": null
+  },
+  {
+    "id": "A105865",
+    "title": "A Catalan Transform with an Even Quadratic Denominator",
+    "slug": "catalan-transform-even-quadratic-denominator",
+    "preprint": "preprints/catalan-transform-even-quadratic-denominator",
+    "lean": null
+  },
+  {
+    "id": "A390100",
+    "title": "A Classification of Integers with Exactly Three Repeated Remainder Ratios",
+    "slug": "classification-integers-exactly-three-repeated-remainder-ratios",
+    "preprint": "preprints/classification-integers-exactly-three-repeated-remainder-ratios",
+    "lean": null
+  },
+  {
+    "id": "A268600",
+    "title": "A Common Recurrence for Two Lattice-Path Parity Classes",
+    "slug": "common-recurrence-two-lattice-path-parity-classes",
+    "preprint": "preprints/common-recurrence-two-lattice-path-parity-classes",
+    "lean": null
+  },
+  {
+    "id": "A220119",
+    "title": "A Constant-Term Representation for Chapoton's Binomial Sum",
+    "slug": "constant-term-representation-chapoton-binomial-sum",
+    "preprint": "preprints/constant-term-representation-chapoton-binomial-sum",
+    "lean": null
+  },
+  {
+    "id": "A119967",
+    "title": "A Counterexample and a Corrected Recurrence for Interleaved Central Coefficients",
+    "slug": "counterexample-corrected-recurrence-interleaved-central-coefficients",
+    "preprint": "preprints/counterexample-corrected-recurrence-interleaved-central-coefficients",
+    "lean": null
+  },
+  {
+    "id": "A082250",
+    "title": "A Counterexample and Exact Repair of Murthy's Concatenation Conjecture",
+    "slug": "counterexample-exact-repair-murthy-concatenation-conjecture",
+    "preprint": "preprints/counterexample-exact-repair-murthy-concatenation-conjecture",
+    "lean": null
+  },
+  {
+    "id": "A399993",
+    "title": "A Counterexample to Hussain's Minimum-Square Conjecture",
+    "slug": "hussain-minimum-square-counterexample",
+    "preprint": "preprints/hussain-minimum-square-counterexample",
+    "lean": "lean/hussain-minimum-square-counterexample"
+  },
+  {
+    "id": "Sun-Lucas-3.1",
+    "title": "A Counterexample to Sun's Generalized Lucas Monotonicity Conjecture",
+    "slug": "sun-lucas-monotonicity-counterexample",
+    "preprint": "preprints/sun-lucas-monotonicity-counterexample",
+    "lean": null
+  },
+  {
+    "id": "Sun-Weighted-Cycles-3.4i",
+    "title": "A Counterexample to Sun's Weighted Circular-Ordering Conjecture",
+    "slug": "sun-weighted-circular-ordering-counterexample",
+    "preprint": "preprints/sun-weighted-circular-ordering-counterexample",
+    "lean": null
+  },
+  {
+    "id": "A211417",
+    "title": "A Family of Positive-Shift Divisibilities for the Chebyshev Factorial Ratio",
+    "slug": "family-positive-shift-divisibilities-chebyshev-factorial-ratio",
+    "preprint": "preprints/family-positive-shift-divisibilities-chebyshev-factorial-ratio",
+    "lean": "lean/family-positive-shift-divisibilities-chebyshev-factorial-ratio"
+  },
+  {
+    "id": "A090086",
+    "title": "A Fermat Pseudoprime Criterion for Mersenne Primality",
+    "slug": "fermat-pseudoprime-criterion-mersenne-primality",
+    "preprint": "preprints/fermat-pseudoprime-criterion-mersenne-primality",
+    "lean": "lean/fermat-pseudoprime-criterion-mersenne-primality"
+  },
+  {
+    "id": "A188314",
+    "title": "A Fifth-Order Recurrence for a Weighted Catalan Composition",
+    "slug": "fifth-order-recurrence-weighted-catalan-composition",
+    "preprint": "preprints/fifth-order-recurrence-weighted-catalan-composition",
+    "lean": null
+  },
+  {
+    "id": "A217333",
+    "title": "A Four-Shift Identity for an Exponential Binomial Series",
+    "slug": "four-shift-identity-exponential-binomial-series",
+    "preprint": "preprints/four-shift-identity-exponential-binomial-series",
+    "lean": null
+  },
+  {
+    "id": "A354717",
+    "title": "A Four-Term Counterexample to the Prime-Power Question in OEIS A354717",
+    "slug": "four-term-counterexample-prime-power-question",
+    "preprint": "preprints/four-term-counterexample-prime-power-question",
+    "lean": null
+  },
+  {
+    "id": "A113409",
+    "title": "A Fourth-Order Recurrence for a Central Binomial Transform",
+    "slug": "fourth-order-recurrence-central-binomial-transform",
+    "preprint": "preprints/fourth-order-recurrence-central-binomial-transform",
+    "lean": null
+  },
+  {
+    "id": "A085781",
+    "title": "A Pascal Triangle Sum and a Third-Order Recurrence",
+    "slug": "pascal-triangle-sum-third-order-recurrence",
+    "preprint": "preprints/pascal-triangle-sum-third-order-recurrence",
+    "lean": null
+  },
+  {
+    "id": "A248802-C7",
+    "title": "A Periodic Classification for the Seventh Conjecture of OEIS A248802",
+    "slug": "periodic-exponential-classification",
+    "preprint": "preprints/periodic-exponential-classification",
+    "lean": null
+  },
+  {
+    "id": "A377113",
+    "title": "A Prime Missing from the Divisors of A377113",
+    "slug": "prime-missing-divisors",
+    "preprint": "preprints/prime-missing-divisors",
+    "lean": "lean/prime-missing-divisors"
+  },
+  {
+    "id": "A236383-variante",
+    "title": "A Quadratic Obstruction to a Decimal Block Difference of Seven",
+    "slug": "quadratic-obstruction-decimal-block-difference-seven",
+    "preprint": "preprints/quadratic-obstruction-decimal-block-difference-seven",
+    "lean": "lean/quadratic-obstruction-decimal-block-difference-seven"
+  },
+  {
+    "id": "A174808",
+    "title": "A Quadratic Substitution in the Large Schröder Series",
+    "slug": "quadratic-substitution-large-schroder-series",
+    "preprint": "preprints/quadratic-substitution-large-schroder-series",
+    "lean": null
+  },
+  {
+    "id": "A102882",
+    "title": "A Quartic Radical and a Second-Order Differential Identity",
+    "slug": "quartic-radical-second-order-differential-identity",
+    "preprint": "preprints/quartic-radical-second-order-differential-identity",
+    "lean": null
+  },
+  {
+    "id": "Cazenave-Table1-Row1",
+    "title": "A Randić-Index Bound for the Laplacian Rank and the Second Adjacency Eigenvalue",
+    "slug": "cazenave-randic-laplacian-bound",
+    "preprint": "preprints/cazenave-randic-laplacian-bound",
+    "lean": null
+  },
+  {
+    "id": "A059279",
+    "title": "A Rational Composition of the Catalan Series",
+    "slug": "rational-composition-catalan-series",
+    "preprint": "preprints/rational-composition-catalan-series",
+    "lean": null
+  },
+  {
+    "id": "A132364",
+    "title": "A Reciprocal Catalan Series and Its Fourth-Order Recurrence",
+    "slug": "reciprocal-catalan-series-its-fourth-order-recurrence",
+    "preprint": "preprints/reciprocal-catalan-series-its-fourth-order-recurrence",
+    "lean": null
+  },
+  {
+    "id": "A132900",
+    "title": "A Recurrence for Motzkin Paths with Three Colors per Step",
+    "slug": "recurrence-motzkin-paths-three-colors-per-step",
+    "preprint": "preprints/recurrence-motzkin-paths-three-colors-per-step",
+    "lean": null
+  },
+  {
+    "id": "A081124",
+    "title": "A Recurrence for the Binomial Transform of Half-Index Factorials",
+    "slug": "recurrence-binomial-transform-half-index-factorials",
+    "preprint": "preprints/recurrence-binomial-transform-half-index-factorials",
+    "lean": null
+  },
+  {
+    "id": "A101596",
+    "title": "A Recurrence for the Fourth Power of a Scaled Catalan Series",
+    "slug": "recurrence-fourth-power-scaled-catalan-series",
+    "preprint": "preprints/recurrence-fourth-power-scaled-catalan-series",
+    "lean": null
+  },
+  {
+    "id": "A089324",
+    "title": "A Six-Shift Relation for Paths above the Diagonal",
+    "slug": "six-shift-relation-paths-above-diagonal",
+    "preprint": "preprints/six-shift-relation-paths-above-diagonal",
+    "lean": null
+  },
+  {
+    "id": "A399993-n284",
+    "title": "A Smaller-Index Counterexample to Hussain's Minimum-Square Conjecture",
+    "slug": "hussain-smaller-index-counterexample",
+    "preprint": "preprints/hussain-smaller-index-counterexample",
+    "lean": null
+  },
+  {
+    "id": "A365794",
+    "title": "A Stieltjes Continued Fraction for A365794",
+    "slug": "stieltjes-continued-fraction",
+    "preprint": "preprints/stieltjes-continued-fraction",
+    "lean": "lean/stieltjes-continued-fraction"
+  },
+  {
+    "id": "A374916",
+    "title": "All Primorials from Six Occur as Triple Radicals in A374916",
+    "slug": "all-primorials-six-occur-as-triple-radicals",
+    "preprint": "preprints/all-primorials-six-occur-as-triple-radicals",
+    "lean": "lean/all-primorials-six-occur-as-triple-radicals"
+  },
+  {
+    "id": "A166228",
+    "title": "Alternating Partial Sums of the Large Schröder Numbers",
+    "slug": "alternating-partial-sums-large-schroder-numbers",
+    "preprint": "preprints/alternating-partial-sums-large-schroder-numbers",
+    "lean": null
+  },
+  {
+    "id": "A080243",
+    "title": "Alternating Signs in the Little Schröder Numbers",
+    "slug": "alternating-signs-little-schroder-numbers",
+    "preprint": "preprints/alternating-signs-little-schroder-numbers",
+    "lean": null
+  },
+  {
+    "id": "A119251",
+    "title": "An Asymptotic for Integers with One Unitary Prime Divisor",
+    "slug": "asymptotic-integers-one-unitary-prime-divisor",
+    "preprint": "preprints/asymptotic-integers-one-unitary-prime-divisor",
+    "lean": "lean/asymptotic-integers-one-unitary-prime-divisor"
+  },
+  {
+    "id": "A210496",
+    "title": "An Eighth-Order Recurrence for Partitions Avoiding 1123 and 1211",
+    "slug": "partition-pattern-avoidance-recurrence",
+    "preprint": "preprints/partition-pattern-avoidance-recurrence",
+    "lean": null
+  },
+  {
+    "id": "A166588",
+    "title": "An Interlaced Sequence of Catalan Partial Sums",
+    "slug": "interlaced-sequence-catalan-partial-sums",
+    "preprint": "preprints/interlaced-sequence-catalan-partial-sums",
+    "lean": null
+  },
+  {
+    "id": "A213507",
+    "title": "Antiperiodicity and Nondivisibility of Catalan-Weighted Permutations",
+    "slug": "antiperiodicity-nondivisibility-catalan-weighted-permutations",
+    "preprint": "preprints/antiperiodicity-nondivisibility-catalan-weighted-permutations",
+    "lean": null
+  },
+  {
+    "id": "A403005",
+    "title": "Coordination Shells of Hexagonal Sites in the 4H Diamond Network",
+    "slug": "hexagonal-diamond-coordination-shells",
+    "preprint": "preprints/hexagonal-diamond-coordination-shells",
+    "lean": null
+  },
+  {
+    "id": "Mission-003-Polytypes",
+    "title": "Coordination Spheres in Periodically Stacked Tetrahedral Networks",
+    "slug": "tetrahedral-polytype-coordination-spheres",
+    "preprint": "preprints/tetrahedral-polytype-coordination-spheres",
+    "lean": null
+  },
+  {
+    "id": "A006063",
+    "title": "Cube-Sum Permutations of Every Deck of Size at Least 173",
+    "slug": "cube-sum-permutations-every-deck-size-least",
+    "preprint": "preprints/cube-sum-permutations-every-deck-size-least",
+    "lean": "lean/cube-sum-permutations-every-deck-size-least"
+  },
+  {
+    "id": "A284005",
+    "title": "Deleting the Leading Bit in a Binary Product Recurrence",
+    "slug": "deleting-leading-bit-binary-product-recurrence",
+    "preprint": "preprints/deleting-leading-bit-binary-product-recurrence",
+    "lean": null
+  },
+  {
+    "id": "A191398",
+    "title": "Dispersed Dyck Paths Avoiding a Down, Horizontal, Up Pattern",
+    "slug": "dispersed-dyck-paths-avoiding-down-horizontal-up-pattern",
+    "preprint": "preprints/dispersed-dyck-paths-avoiding-down-horizontal-up-pattern",
+    "lean": null
+  },
+  {
+    "id": "A390836",
+    "title": "Divisibility by 24 in the Tail of OEIS A390836",
+    "slug": "tail-divisibility-by-twenty-four",
+    "preprint": "preprints/tail-divisibility-by-twenty-four",
+    "lean": "lean/tail-divisibility-by-twenty-four"
+  },
+  {
+    "id": "Erdos-647",
+    "title": "Divisor Windows, Prime Cofactors and Sparse Tests for the Erdős–Selfridge Problem 647",
+    "slug": "erdos-selfridge-divisor-windows",
+    "preprint": "preprints/erdos-selfridge-divisor-windows",
+    "lean": null
+  },
+  {
+    "id": "A165433",
+    "title": "Double Factorials with Shifted Binomial Weights",
+    "slug": "double-factorials-shifted-binomial-weights",
+    "preprint": "preprints/double-factorials-shifted-binomial-weights",
+    "lean": null
+  },
+  {
+    "id": "A084189",
+    "title": "Earls's Palindromic Semiprime Conjecture and a Leading-Digit Bound",
+    "slug": "earls-palindromic-semiprime-conjecture-leading-digit-bound",
+    "preprint": "preprints/earls-palindromic-semiprime-conjecture-leading-digit-bound",
+    "lean": null
+  },
+  {
+    "id": "A319055",
+    "title": "Equal Maximum Products for Two Classes of Integer Partitions",
+    "slug": "equal-maximum-products-two-classes-integer-partitions",
+    "preprint": "preprints/equal-maximum-products-two-classes-integer-partitions",
+    "lean": "lean/equal-maximum-products-two-classes-integer-partitions"
+  },
+  {
+    "id": "A114590",
+    "title": "Even-Level Peaks in Hill-Free Dyck Paths",
+    "slug": "even-level-peaks-hill-free-dyck-paths",
+    "preprint": "preprints/even-level-peaks-hill-free-dyck-paths",
+    "lean": null
+  },
+  {
+    "id": "A006154",
+    "title": "Eventual Periodicity of Ordered Odd-Block Partitions Modulo Every Integer",
+    "slug": "odd-block-partition-periodicity",
+    "preprint": "preprints/odd-block-partition-periodicity",
+    "lean": "lean/odd-block-partition-periodicity"
+  },
+  {
+    "id": "A000436",
+    "title": "Exact Prime Periods for Generalized Euler Numbers",
+    "slug": "prime-periods-euler-numbers",
+    "preprint": "preprints/prime-periods-euler-numbers",
+    "lean": null
+  },
+  {
+    "id": "A166102",
+    "title": "Exceptional Moduli for a Sum of Jacobi-Positive Representatives",
+    "slug": "exceptional-moduli-sum-jacobi-positive-representatives",
+    "preprint": "preprints/exceptional-moduli-sum-jacobi-positive-representatives",
+    "lean": "lean/exceptional-moduli-sum-jacobi-positive-representatives"
+  },
+  {
+    "id": "A084261",
+    "title": "Factorials at Even Positions in a Binomial Transform",
+    "slug": "factorials-even-positions-binomial-transform",
+    "preprint": "preprints/factorials-even-positions-binomial-transform",
+    "lean": null
+  },
+  {
+    "id": "A084068",
+    "title": "First Hitting Times of a Quadratic Irrational Sign Sum",
+    "slug": "first-hitting-times-quadratic-irrational-sign-sum",
+    "preprint": "preprints/first-hitting-times-quadratic-irrational-sign-sum",
+    "lean": null
+  },
+  {
+    "id": "A191307",
+    "title": "First-Peak Heights in Dispersed Dyck Paths",
+    "slug": "first-peak-heights-dispersed-dyck-paths",
+    "preprint": "preprints/first-peak-heights-dispersed-dyck-paths",
+    "lean": null
+  },
+  {
+    "id": "A165300",
+    "title": "Four Digit Transitions in the Greedy Alternating Sequence A165300",
+    "slug": "four-digit-transitions-greedy-alternating-sequence",
+    "preprint": "preprints/four-digit-transitions-greedy-alternating-sequence",
+    "lean": "lean/four-digit-transitions-greedy-alternating-sequence"
+  },
+  {
+    "id": "A257388",
+    "title": "Four Horizontal Colors at Even Heights in Motzkin Paths",
+    "slug": "four-horizontal-colors-even-heights-motzkin-paths",
+    "preprint": "preprints/four-horizontal-colors-even-heights-motzkin-paths",
+    "lean": null
+  },
+  {
+    "id": "A086004",
+    "title": "Four Is the Maximum Length of a Prime Rotate-and-Add Chain",
+    "slug": "four-is-maximum-length-prime-rotate-add-chain",
+    "preprint": "preprints/four-is-maximum-length-prime-rotate-add-chain",
+    "lean": "lean/four-is-maximum-length-prime-rotate-add-chain"
+  },
+  {
+    "id": "A253253",
+    "title": "Greedy Divisors of Concatenations in Arbitrary Bases",
+    "slug": "greedy-divisors-concatenations-arbitrary-bases",
+    "preprint": "preprints/greedy-divisors-concatenations-arbitrary-bases",
+    "lean": "lean/greedy-divisors-concatenations-arbitrary-bases"
+  },
+  {
+    "id": "A379202",
+    "title": "Hanna's Bilateral Reversion Conjecture Modulo Four",
+    "slug": "hanna-bilateral-reversion-conjecture-modulo-four",
+    "preprint": "preprints/hanna-bilateral-reversion-conjecture-modulo-four",
+    "lean": null
+  },
+  {
+    "id": "A167234",
+    "title": "Infinite Fibres of the Least Modulus Separating the Divisors of an Integer",
+    "slug": "infinite-fibres-least-modulus-separating-divisors-integer",
+    "preprint": "preprints/infinite-fibres-least-modulus-separating-divisors-integer",
+    "lean": "lean/infinite-fibres-least-modulus-separating-divisors-integer"
+  },
+  {
+    "id": "A237053",
+    "title": "Infinite Occurrences in a Greedy Prime-Subset Sequence",
+    "slug": "infinite-occurrences-greedy-prime-subset-sequence",
+    "preprint": "preprints/infinite-occurrences-greedy-prime-subset-sequence",
+    "lean": "lean/infinite-occurrences-greedy-prime-subset-sequence"
+  },
+  {
+    "id": "A276100-A276101",
+    "title": "Integrality of Half- and Third-Argument Chebyshev Factorial Ratios",
+    "slug": "integrality-half-third-argument-chebyshev-factorial-ratios",
+    "preprint": "preprints/integrality-half-third-argument-chebyshev-factorial-ratios",
+    "lean": "lean/integrality-half-third-argument-chebyshev-factorial-ratios"
+  },
+  {
+    "id": "A062887",
+    "title": "Irvine's Odd-Digit Divisibility Conjecture",
+    "slug": "irvine-odd-digit-divisibility-conjecture",
+    "preprint": "preprints/irvine-odd-digit-divisibility-conjecture",
+    "lean": null
+  },
+  {
+    "id": "A128746",
+    "title": "Last-Peak Heights in Skew Dyck Paths",
+    "slug": "last-peak-heights-skew-dyck-paths",
+    "preprint": "preprints/last-peak-heights-skew-dyck-paths",
+    "lean": null
+  },
+  {
+    "id": "A248802-C2-C3-C5",
+    "title": "Least Prime Factors in Three Exponential Families of OEIS A248802",
+    "slug": "least-prime-factors-exponential-families",
+    "preprint": "preprints/least-prime-factors-exponential-families",
+    "lean": null
+  },
+  {
+    "id": "A386577",
+    "title": "Nonunimodal Rows in the Prime-Factor Adjacency Triangle",
+    "slug": "nonunimodal-rows-prime-factor-adjacency-triangle",
+    "preprint": "preprints/nonunimodal-rows-prime-factor-adjacency-triangle",
+    "lean": "lean/nonunimodal-rows-prime-factor-adjacency-triangle"
+  },
+  {
+    "id": "A119012",
+    "title": "Positive Valleys in Hill-Free Dyck Paths",
+    "slug": "positive-valleys-hill-free-dyck-paths",
+    "preprint": "preprints/positive-valleys-hill-free-dyck-paths",
+    "lean": null
+  },
+  {
+    "id": "A002104",
+    "title": "Prime-Power Congruences for OEIS A002104",
+    "slug": "prime-power-congruences",
+    "preprint": "preprints/prime-power-congruences",
+    "lean": "lean/prime-power-congruences"
+  },
+  {
+    "id": "A077183",
+    "title": "Propper's Reverse-Concatenation Conjecture and Complete Residue Coverage",
+    "slug": "propper-reverse-concatenation-conjecture-complete-residue-coverage",
+    "preprint": "preprints/propper-reverse-concatenation-conjecture-complete-residue-coverage",
+    "lean": null
+  },
+  {
+    "id": "A151483",
+    "title": "Quarter-Plane Walks Ending on the Vertical Axis",
+    "slug": "quarter-plane-walks-ending-vertical-axis",
+    "preprint": "preprints/quarter-plane-walks-ending-vertical-axis",
+    "lean": null
+  },
+  {
+    "id": "A110199",
+    "title": "Repeated Partial Sums of Catalan Numbers",
+    "slug": "repeated-partial-sums-catalan-numbers",
+    "preprint": "preprints/repeated-partial-sums-catalan-numbers",
+    "lean": null
+  },
+  {
+    "id": "A288237",
+    "title": "Strict Growth of Kimberling's Reciprocal Floor Series",
+    "slug": "strict-growth-kimberling-reciprocal-floor-series",
+    "preprint": "preprints/strict-growth-kimberling-reciprocal-floor-series",
+    "lean": null
+  },
+  {
+    "id": "A260960",
+    "title": "Sun's Pythagorean Primitive-Root Conjecture under Dirichlet GRH",
+    "slug": "sun-pythagorean-primitive-root",
+    "preprint": "preprints/sun-pythagorean-primitive-root",
+    "lean": "lean/sun-pythagorean-primitive-root"
+  },
+  {
+    "id": "A355259",
+    "title": "Tebni's Polynomial-Column Conjecture for a Logarithmic Generating Function",
+    "slug": "tebni-polynomial-column",
+    "preprint": "preprints/tebni-polynomial-column",
+    "lean": "lean/tebni-polynomial-column"
+  },
+  {
+    "id": "A100096",
+    "title": "The Inverse Chebyshev Transform of Jacobsthal Numbers",
+    "slug": "inverse-chebyshev-transform-jacobsthal-numbers",
+    "preprint": "preprints/inverse-chebyshev-transform-jacobsthal-numbers",
+    "lean": null
+  },
+  {
+    "id": "A384890",
+    "title": "The Only Plateau Lengths in the Binary Anti-Run Sequence",
+    "slug": "only-plateau-lengths-binary-anti-run-sequence",
+    "preprint": "preprints/only-plateau-lengths-binary-anti-run-sequence",
+    "lean": "lean/only-plateau-lengths-binary-anti-run-sequence"
+  },
+  {
+    "id": "A166694",
+    "title": "The Starting Index of a Schröder Transform Recurrence",
+    "slug": "starting-index-schroder-transform-recurrence",
+    "preprint": "preprints/starting-index-schroder-transform-recurrence",
+    "lean": null
+  },
+  {
+    "id": "A028362",
+    "title": "The Stieltjes Fraction of A028362 in Two Indexings",
+    "slug": "stieltjes-fraction-two-indexings",
+    "preprint": "preprints/stieltjes-fraction-two-indexings",
+    "lean": "lean/stieltjes-fraction-two-indexings"
+  },
+  {
+    "id": "A338444",
+    "title": "The Two-Run Greedy Sequence Lists All Squarefree Numbers",
+    "slug": "two-run-greedy-sequence-lists-all-squarefree-numbers",
+    "preprint": "preprints/two-run-greedy-sequence-lists-all-squarefree-numbers",
+    "lean": "lean/two-run-greedy-sequence-lists-all-squarefree-numbers"
+  },
+  {
+    "id": "A134460",
+    "title": "The Unique Gap Congruent to Two Modulo Four in A134460",
+    "slug": "unique-gap-congruent-two-modulo-four",
+    "preprint": "preprints/unique-gap-congruent-two-modulo-four",
+    "lean": "lean/unique-gap-congruent-two-modulo-four"
+  },
+  {
+    "id": "Mission-002-6H",
+    "title": "Three Coordination Sequences of the 6H Diamond Network",
+    "slug": "diamond-polytype-coordination-sequences",
+    "preprint": "preprints/diamond-polytype-coordination-sequences",
+    "lean": null
+  },
+  {
+    "id": "A225887",
+    "title": "Three Ground-Level Colors in Schröder Paths",
+    "slug": "three-ground-level-colors-schroder-paths",
+    "preprint": "preprints/three-ground-level-colors-schroder-paths",
+    "lean": null
+  },
+  {
+    "id": "A257178",
+    "title": "Three Horizontal Colors at Even Heights in Motzkin Paths",
+    "slug": "three-horizontal-colors-even-heights-motzkin-paths",
+    "preprint": "preprints/three-horizontal-colors-even-heights-motzkin-paths",
+    "lean": null
+  },
+  {
+    "id": "A257290",
+    "title": "Three-Colored Motzkin Paths with Horizontal Steps at Odd Heights",
+    "slug": "three-colored-motzkin-paths-horizontal-steps-odd-heights",
+    "preprint": "preprints/three-colored-motzkin-paths-horizontal-steps-odd-heights",
+    "lean": null
+  },
+  {
+    "id": "A245690",
+    "title": "Two Counterexamples to the First-Occurrence Rules for A245690",
+    "slug": "two-counterexamples-first-occurrence-rules",
+    "preprint": "preprints/two-counterexamples-first-occurrence-rules",
+    "lean": "lean/two-counterexamples-first-occurrence-rules"
+  },
+  {
+    "id": "A167493",
+    "title": "Two Linear Bounds for Shevelev's GCD Recurrence",
+    "slug": "two-linear-bounds-shevelev-gcd-recurrence",
+    "preprint": "preprints/two-linear-bounds-shevelev-gcd-recurrence",
+    "lean": "lean/two-linear-bounds-shevelev-gcd-recurrence"
+  },
+  {
+    "id": "A059970",
+    "title": "Two Nim-Factorial Conjectures via Additive Subspace Polynomials",
+    "slug": "two-nim-factorial-conjectures-additive-subspace-polynomials",
+    "preprint": "preprints/two-nim-factorial-conjectures-additive-subspace-polynomials",
+    "lean": null
+  },
+  {
+    "id": "A250307",
+    "title": "Two-Colored Schröder Paths with a Forbidden Horizontal Level",
+    "slug": "two-colored-schroder-paths-forbidden-horizontal-level",
+    "preprint": "preprints/two-colored-schroder-paths-forbidden-horizontal-level",
+    "lean": null
+  },
+  {
+    "id": "A119537",
+    "title": "Vanishing Determinants for Matrices of Denumerants",
+    "slug": "vanishing-determinants-matrices-denumerants",
+    "preprint": "preprints/vanishing-determinants-matrices-denumerants",
+    "lean": "lean/vanishing-determinants-matrices-denumerants"
+  },
+  {
+    "id": "A119975",
+    "title": "Weighted Central Binomial Coefficients under the Binomial Transform",
+    "slug": "weighted-central-binomial-coefficients-binomial-transform",
+    "preprint": "preprints/weighted-central-binomial-coefficients-binomial-transform",
+    "lean": null
+  },
+  {
+    "id": "A377285",
+    "title": "Zeros of the Ninth Through Twentieth Differences of the Distinct Partition Function",
+    "slug": "zeros-ninth-through-twentieth-differences-distinct-partition-function",
+    "preprint": "preprints/zeros-ninth-through-twentieth-differences-distinct-partition-function",
+    "lean": null
+  }
+]

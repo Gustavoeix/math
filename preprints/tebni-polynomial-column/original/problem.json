@@ -1,0 +1,11 @@
+{
+  "original": "These polynomials generate column k + 1 of A355257.",
+  "references": [
+    "https://oeis.org/A355259",
+    "https://www.trureturing.org/research/tebni355257-logcoef/",
+    "https://oeis.org/A355257",
+    "https://oeis.org/A355259/internal"
+  ],
+  "obstacle": "Audit the preliminary result against the original and all boundary cases.",
+  "sufficient": "Reconstruct the proof or a witness with exact arithmetic."
+}

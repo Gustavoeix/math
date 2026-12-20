@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\hypersetup{pdfauthor={Gustavo Souza Gonçalves}}
+\title{Tebni's polynomial-column conjecture for a logarithmic generating function}
+\author{Gustavo Souza Gonçalves}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{Research model: GPT 6.2 Astra\quad Formalization model: GPT 6.3 Astra}\par
+\begin{abstract}
+We establish the polynomial-column assertion recorded by Mélika Tebni in OEIS A355259. A coefficient extraction from the logarithmic generating function of A355257 gives an explicit formula in rising factorials. The interpolating polynomial of degree at most $k$ agrees with the entire $(k+1)$st column, has nonnegative integer coefficients, and has leading coefficient $k+1$.
+\end{abstract}
+
+\section*{Statement}
+For nonnegative integers $n,r$, define the array of OEIS A355257 \cite{array} by
+\begin{equation}\label{array}
+ A(n,r)=r![t^r]\log\!\left(\frac{1-t}{1-2t}\right)(1-t)^{-n}.
+\end{equation}
+For $k\ge0$, let $p_k(X)\in\Q[X]$ be the polynomial of degree at most $k$ interpolating $A(n,k+1)$ at $n=0,\ldots,k$. The rows of A355259 record its coefficients, in ascending order. The assertion of Tebni \cite{polys} is that interpolation recovers the full column.
+
+Write $X^{\overline d}=\prod_{i=0}^{d-1}(X+i)$ for $d\ge1$, with $X^{\overline0}=1$.
+\begin{theorem}\label{main}
+For every $k\ge0$,
+\begin{equation}\label{formula}
+ p_k(X)=\sum_{j=1}^{k+1}(j-1)!\binom{k+1}{j}(2^j-1)X^{\overline{k+1-j}}.
+\end{equation}
+In particular, $p_k(n)=A(n,k+1)$ for all $n\ge0$. The polynomial $p_k$ has degree exactly $k$, belongs to $\Z_{\ge0}[X]$, and has leading coefficient $k+1$.
+\end{theorem}
+
+\section*{Proof}
+\begin{proof}[Proof of Theorem \ref{main}]
+All series are formal over $\Q$. The logarithmic and binomial expansions give
+\begin{align*}
+\log\!\left(\frac{1-t}{1-2t}\right)&=\sum_{j\ge1}\frac{2^j-1}{j}t^j,\\
+(1-t)^{-n}&=\sum_{d\ge0}\frac{n^{\overline d}}{d!}t^d.
+\end{align*}
+The latter identity includes $n=0$, since $0^{\overline d}=0$ for $d>0$. Substitution in \eqref{array} gives, for $r\ge1$,
+\begin{align*}
+ A(n,r)&=\sum_{j=1}^{r}\frac{r!}{j(r-j)!}(2^j-1)n^{\overline{r-j}}\\
+ &=\sum_{j=1}^{r}(j-1)!\binom{r}{j}(2^j-1)n^{\overline{r-j}}.
+\end{align*}
+Set $r=k+1$ and denote the polynomial on the right of \eqref{formula} by $P_k$. Every summand has nonnegative integral coefficients, and degree at most $k$. Only $j=1$ has degree $k$, with leading coefficient $k+1$. This also gives $P_0=1$.
+
+The coefficient identity establishes $P_k(n)=A(n,k+1)$ for every nonnegative integer $n$. In particular $P_k-p_k$ vanishes at $0,1,\ldots,k$. Since it has degree at most $k$, it is zero. This proves all assertions.
+\end{proof}
+
+\section*{Examples and scope}
+The first polynomials are
+\begin{align*}
+ p_0(X)&=1,\\
+ p_1(X)&=3+2X,\\
+ p_2(X)&=14+12X+3X^2,\\
+ p_3(X)&=90+82X+30X^2+4X^3.
+\end{align*}
+The supplied exact-arithmetic verification checks 31 interpolation orders, 3131 evaluation points and the first nine published rows. The proof above is independent of these checks.
+
+The statement follows directly from the known generating function and should be understood as an explicit derivation of an identity already implicit in the array definition, rather than a claim of a new deep theorem. The related divisibility questions in A355257 are not addressed; see \cite{related}.
+
+\par\medskip
+\noindent\textit{Formal verification.} The result is unconditionally verified in Lean 4.19.0 with Mathlib v4.19.0. The declaration \texttt{Tebni.tebni} proves the original interpolation assertion; \texttt{Tebni.column}, \texttt{Tebni.coefficients} and \texttt{Tebni.shape} establish the evaluation, coefficient and degree properties. The published log records a successful build, 29 axiom audits and kernel replay of both modules by \texttt{lean4checker}. Only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} are used; there are no external mathematical hypotheses or \texttt{native\_decide}. The formalization and verification logs are available in \cite{formal}. Model credits are as supplied by the author; no independent peer review or priority claim is asserted.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{array} OEIS Foundation Inc., \emph{A355257}, \url{https://oeis.org/A355257}.
+\bibitem{polys} OEIS Foundation Inc., \emph{A355259}, polynomial-column assertion of Mélika Tebni, \url{https://oeis.org/A355259}.
+\bibitem{related} trureturing, \emph{Tebni's logarithmic coefficient divisibility conjecture}, \url{https://www.trureturing.org/research/tebni355257-logcoef/}.
+
+\bibitem{formal} G. S. Gonçalves, Lean 4 formalization and verification records for A355259, \url{https://github.com/Gustavoeix/math/tree/main/lean/tebni-polynomial-column}.
+
+\end{thebibliography}
+\end{document}

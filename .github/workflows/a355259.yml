@@ -1,9 +1,9 @@
-name: Verify A355259
+name: Verify Tebni polynomial column
 on:
   push:
-    paths: ['A355259/**', '.github/workflows/a355259.yml']
+    paths: ['lean/tebni-polynomial-column/**', '.github/workflows/a355259.yml']
   pull_request:
-    paths: ['A355259/**', '.github/workflows/a355259.yml']
+    paths: ['lean/tebni-polynomial-column/**', '.github/workflows/a355259.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,12 +14,12 @@ jobs:
       LEAN_NUM_THREADS: "2"
     defaults:
       run:
-        working-directory: A355259
+        working-directory: lean/tebni-polynomial-column
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
-          lake-package-directory: A355259
+          lake-package-directory: lean/tebni-polynomial-column
           build: "true"
           use-mathlib-cache: "true"
           leanchecker: "true"
@@ -41,4 +41,4 @@ jobs:
         if: always()
         with:
           name: verification-A355259
-          path: A355259/audit.txt
+          path: lean/tebni-polynomial-column/audit.txt

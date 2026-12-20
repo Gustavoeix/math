@@ -1,0 +1,11 @@
+{
+"lower_exclusive": 2000000,
+"bound": 1000000000,
+"primes": 50698601,
+"covered_by_sieve": 50637260,
+"exact_witnesses": 61341,
+"r_at_most_11": 49116090,
+"r_above_11": 1582511,
+"max_least_nonresidue": 83,
+"max_scale_for_exceptions": 26
+}

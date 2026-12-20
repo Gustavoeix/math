@@ -1,0 +1,19 @@
+{
+  "title": "A Counterexample to Hussain's Minimum-Square Conjecture",
+  "author": "Gustavo Souza Gon\u00e7alves",
+  "research_model": "GPT 6.2 Astra",
+  "oeis": "https://oeis.org/A399993",
+  "index": 365,
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "theorem": "Hussain.refutation",
+  "status": "verified",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "native_decide": false,
+  "lean4checker": "v4.19.0",
+  "hosted_ci_run": false
+}
