@@ -656,5 +656,12 @@
     "slug": "zeros-ninth-through-twentieth-differences-distinct-partition-function",
     "preprint": "preprints/zeros-ninth-through-twentieth-differences-distinct-partition-function",
     "lean": null
+  },
+  {
+    "id": "Frankl-FC-7",
+    "title": "The Seven-Inequality Test for Frankl-Complete Four-Set Configurations",
+    "slug": "seven-inequality-test-frankl",
+    "preprint": "preprints/seven-inequality-test-frankl",
+    "lean": null
   }
 ]

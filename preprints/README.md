@@ -4,6 +4,7 @@ All manuscripts, PDFs, LaTeX sources and companion materials. The folder titles 
 
 | Work | Original identifier | PDF | Lean |
 | --- | --- | --- | --- |
+| [The Seven-Inequality Test for Frankl-Complete Four-Set Configurations](seven-inequality-test-frankl/) | `Frankl-FC-7` | [PDF](seven-inequality-test-frankl/paper.pdf) | — |
 | [A Binomially Weighted Schröder Transform](binomially-weighted-schroder-transform/) | `A160823` | [PDF](binomially-weighted-schroder-transform/paper.pdf) | — |
 | [A Catalan Composition with a Cyclotomic Denominator](catalan-composition-cyclotomic-denominator/) | `A174107` | [PDF](catalan-composition-cyclotomic-denominator/paper.pdf) | — |
 | [A Catalan Substitution with a Quadratic Denominator](catalan-substitution-quadratic-denominator/) | `A184120` | [PDF](catalan-substitution-quadratic-denominator/paper.pdf) | — |

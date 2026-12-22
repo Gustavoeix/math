@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[2]
+\title{The Seven-Inequality Test for Frankl-Complete Four-Set Configurations}
+\author{Gustavo Souza Gonçalves}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{AI-assisted research manuscript. The finite proof certificates are checked by exact integer arithmetic.}
+\begin{abstract}
+For configurations of distinct four-subsets covering a seven-point ground set, we determine the first size at which the seven inequalities considered by Vaughan and Morris can accept a configuration that is not Frankl-complete. The test is exact through five blocks and fails at six. We give an explicit six-block configuration and supply independently replayable certificates for the finite classification.
+\end{abstract}
+
+\section*{The test}
+Let $X=\{0,\ldots,6\}$ and let $G\subseteq\binom X4$ have union $X$. Call $G$ Frankl-complete (FC) if every finite union-closed family containing $G$ has some point of $X$ in at least half its members. Such families may contain points outside $X$. Let $A$ be the union closure of $G$ with the empty set adjoined. For $j\in X$, put
+\[
+ C_j=\{B\cup D:B\subseteq X\setminus\{j\},\ D\in A\}.
+\]
+For a family $C\subseteq 2^X$, write $v(C)_i=\sum_{S\in C}(2\mathbf{1}_{i\in S}-1)$. The test asks for $w\ge0$ with $\sum_i w_i>0$ and $w\cdot v(C_j)\ge0$ for each $j$.
+
+\begin{theorem}
+For $|G|\le5$, the test is feasible if and only if $G$ is FC. At $|G|=6$ there exists a non-FC configuration passing the test.
+\end{theorem}
+\begin{proof}
+Encode $S\subseteq X$ by $\sum_{i\in S}2^i$. The certificate package exhausts all choices with union $X$ up to permutations. There are six types at sizes two and three combined, 29 at size four, and 122 at size five. The union condition excludes smaller sizes. Nine types at size five are FC. All other types admit a nonnegative integer combination of the seven rows $v(C_j)$ that is strictly negative in every coordinate. Taking its scalar product with any proposed $w$ rules out feasibility. For each positive type, a supplied weight passes the seven tests and a separate certificate proves FC, as explained below.
+
+For six blocks use the masks $53,60,78,90,106,113$. The vector $(19,20,28,30,32,32,29)$ gives the seven scores $(8,10,22,4,0,0,6)$. The file \texttt{boundary.json} supplies two further union-closed families $C_7,C_8$ stable under union with $G$. With rows ordered $C_0,\ldots,C_8$, the multiplicities
+\[
+ (294,644,356,0,622,622,0,846,850)
+\]
+give the sum $(-80,-100,-104,-84,-108,-108,-108)$. The following construction turns this certificate into failure of the local frequency guarantee.
+\end{proof}
+
+\section*{Why the certificates suffice}
+For a positive certificate, partition a union-closed extension by its intersection with the outside of $X$. The traces in any one part form a union-closed family $C$ stable under union with $G$. Give each trace the integer score $s(S)=2\sum_{i\in S}w_i-\sum_i w_i$. A finite decision tree branches on membership of a trace in $C$. The available union operators start in $A$. An affirmative branch adjoins the tested trace and its unions with existing operators. A negative branch excludes the tested trace. The empty operator acts as the identity.
+
+Each leaf lists transfers from negative-score traces to positive-score traces obtained by union with available operators. Every negative trace still allowed has its deficit covered. Each positive trace receives at most its score. Restrict the transfers to origins present in $C$. Their destinations belong to $C$, so the sum of scores in $C$ is nonnegative. Summing over the outside parts gives a weighted mean of frequencies at least half of the family size. Thus some point of $X$ attains half.
+
+For a negative certificate, let $m_j$ be the multiplicities of the stable union-closed families $C_j$, with $\sum_j m_j v(C_j)$ strictly negative coordinatewise. Introduce a set $Y$ of outside points with $129m_j$ distinct labels for each $j$. For each label $e$ of type $j$ include the sets $S\cup(Y\setminus\{e\})$ for $S\in C_j$. Add the whole layer $\{S\cup Y:S\subseteq X\}$ and the family $A$ with empty outside part. There are at least 129 labels. The layers are distinct. Unions across two labels land in the full layer, and the other unions follow from closure and stability. The full layer has zero balance in $X$. The layer $A$ adds at most 128 in each coordinate, and the label layers contribute at most $-129$. Every point of $X$ therefore occurs in strictly fewer than half the sets.
+
+\section*{Reproduction and prior work}
+The companion Python programs exhaust the permutation classes, check the 2,496 leaves of the positive proof trees and verify the negative balance certificates. The finite proof uses exact integer arithmetic. The HORIZON PRISM certificates accompanying the paper check the auxiliary identities for the weighted sums.
+
+Pulaj studied the Vaughan and Morris questions and exhibited a failure for generators of mixed sizes \cite{pulaj}. Pulaj and Wood obtained the universal threshold $FC(4,7)=10$ \cite{wood}. This threshold concerns every configuration of the indicated size. Our result concerns exactness of a feasibility test. The 151 types at sizes four and five, including the positive Fano configuration, match Liu's public catalogue \cite{liu}. We also selected the six-block example from that catalogue. Our focus is the exact five-to-six transition for the seven-row test. We found no explicit statement of that transition in the sources consulted. Priority remains unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{pulaj} J. Pulaj, \emph{Cutting Planes for Union-Closed Families}, PhD thesis, section 3.5. \url{https://doi.org/10.14279/depositonce-6534}.
+\bibitem{wood} J. Pulaj and K. Wood, \emph{Local Configurations in Union-Closed Families}. \url{https://arxiv.org/abs/2301.01331}.
+\bibitem{liu} M. Liu, \emph{Frankl-complete sunflowers and extremal families of four-sets}, V1, certificate index. \url{https://github.com/michaeliu4/frankl-complete-four-sets/releases/tag/V1}.
+\end{thebibliography}
+\end{document}

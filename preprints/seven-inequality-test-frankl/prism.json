@@ -1,0 +1,1163 @@
+[
+ [
+  [
+   15,
+   23,
+   57,
+   90,
+   108
+  ],
+  [
+   19,
+   19,
+   18,
+   23,
+   20,
+   15,
+   15
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -129,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "dd0fad95eadee752910e052f5c53defbdfb3b30c15ba936b981b76dfd603cd35",
+    "receipt": {
+     "contract": "dd0fad95eadee752910e052f5c53defbdfb3b30c15ba936b981b76dfd603cd35",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -129,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.795925,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ],
+ [
+  [
+   15,
+   23,
+   57,
+   99,
+   108
+  ],
+  [
+   103,
+   81,
+   87,
+   93,
+   71,
+   91,
+   69
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -595,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "2fd60c9882a2e633dc21c8ebf2101bd104fd433dc7771ee30b23ebab2df1b203",
+    "receipt": {
+     "contract": "2fd60c9882a2e633dc21c8ebf2101bd104fd433dc7771ee30b23ebab2df1b203",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -595,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.523489,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ],
+ [
+  [
+   15,
+   23,
+   43,
+   60,
+   89
+  ],
+  [
+   225,
+   179,
+   205,
+   237,
+   211,
+   164,
+   95
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -1316,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "76533f682b37f9b9287cd6b090c5d8e7592821c349d3eefb2ea7e8f72c3d64ce",
+    "receipt": {
+     "contract": "76533f682b37f9b9287cd6b090c5d8e7592821c349d3eefb2ea7e8f72c3d64ce",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -1316,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.615302,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ],
+ [
+  [
+   15,
+   23,
+   57,
+   58,
+   92
+  ],
+  [
+   14,
+   14,
+   13,
+   16,
+   16,
+   9,
+   6
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -88,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "65d2425cf9718cd9ea0573fd396d68dc6709259415f62ddc691acc17edda2fde",
+    "receipt": {
+     "contract": "65d2425cf9718cd9ea0573fd396d68dc6709259415f62ddc691acc17edda2fde",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -88,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.536802,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ],
+ [
+  [
+   15,
+   23,
+   57,
+   106,
+   116
+  ],
+  [
+   32,
+   31,
+   31,
+   33,
+   33,
+   32,
+   24
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -216,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "45b2c136199a997cb2b6420114af84c765ecb8f27f8132323742ff5b12e4e718",
+    "receipt": {
+     "contract": "45b2c136199a997cb2b6420114af84c765ecb8f27f8132323742ff5b12e4e718",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -216,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.564375,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ],
+ [
+  [
+   15,
+   23,
+   57,
+   90,
+   101
+  ],
+  [
+   24,
+   21,
+   19,
+   22,
+   22,
+   16,
+   17
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -141,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "acdcb9421d835a7864f91f4dac0f3f708211a313f71fe66b3d0412a186c7d856",
+    "receipt": {
+     "contract": "acdcb9421d835a7864f91f4dac0f3f708211a313f71fe66b3d0412a186c7d856",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -141,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.749757,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ],
+ [
+  [
+   15,
+   23,
+   57,
+   90,
+   99
+  ],
+  [
+   9,
+   9,
+   5,
+   8,
+   8,
+   6,
+   6
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -51,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "bb903656765839aeec1f9370390ec3de2dab43cbaaa6dc5dbbe8c2f3c9890f33",
+    "receipt": {
+     "contract": "bb903656765839aeec1f9370390ec3de2dab43cbaaa6dc5dbbe8c2f3c9890f33",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -51,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.765637,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ],
+ [
+  [
+   15,
+   51,
+   60,
+   85,
+   106
+  ],
+  [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -13,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "106103fee9ef339a2054c081c23e909c49f38f937b4bb974d5c05a0eb5c3eae3",
+    "receipt": {
+     "contract": "106103fee9ef339a2054c081c23e909c49f38f937b4bb974d5c05a0eb5c3eae3",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -13,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.850386,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ],
+ [
+  [
+   15,
+   51,
+   60,
+   85,
+   90
+  ],
+  [
+   4,
+   4,
+   4,
+   4,
+   4,
+   3,
+   3
+  ],
+  {
+   "kind": "polynomial_path_sum",
+   "degree": 1,
+   "branches": [
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       -26,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "next": [
+      [
+       [
+        1,
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "cost": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "work": 4,
+   "certificate": {
+    "kind": "forge_extensible_discovery/1",
+    "problem": "aa4665694601106d3a663bf02f15e964d0ed5b1f4059ff454491f2b71eedfcea",
+    "receipt": {
+     "contract": "aa4665694601106d3a663bf02f15e964d0ed5b1f4059ff454491f2b71eedfcea",
+     "potential": [
+      [
+       2,
+       1,
+       0,
+       1
+      ],
+      [
+       -26,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "status": "verified",
+   "budget": 10000,
+   "replay": {
+    "accepted": true,
+    "polarity": "proof",
+    "work": 2,
+    "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q"
+   },
+   "engine": "PRISM 1.1",
+   "wall_seconds": 0.62653,
+   "host_tokens": null,
+   "host_calls": 0,
+   "evaluation": true,
+   "library_version": null
+  },
+  {
+   "accepted": true,
+   "polarity": "proof",
+   "work": 2,
+   "scope": "sum of pre-step costs equals P(end) - P(start) on every finite declared path over Q",
+   "reason": "replayed against the original contract"
+  }
+ ]
+]
