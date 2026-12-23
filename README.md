@@ -1,4 +1,4 @@
-# Number Theory
+# Mathematics
 
 ## Repository
 
@@ -10,7 +10,7 @@ The [article index](preprints/) preserves the original sequence and problem iden
 
 ## Paper Showcase
 
-### ARITHMOS · 27 Lean-verified papers
+### 27 Lean-verified papers
 
 See the [27 Lean-verified papers and their first-page previews](lean/verified-batch.md) with LaTeX, Lean sources, axiom logs and replay instructions.
 
